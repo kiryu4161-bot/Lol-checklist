@@ -282,6 +282,8 @@
 </head>
 <body>
 <audio id="yuumi-sound" preload="auto" src="yuumi-where-s-my-fishy-fish-fish-dish-meow.mp3"></audio>
+<!-- Eigener Sieges-Sound bei 100 % (Datei victory.mp3 in denselben Ordner legen) -->
+<audio id="victory-sound" preload="auto" src="victory.mp3"></audio>
 
 
 <div class="site-logo"><img src="logo.PNG" alt="Kiryu Dedication Logo"></div>
@@ -600,14 +602,45 @@ function playYuumiSound(name) {
   audio.play().catch(() => {});
 }
 
+// ===== EIGENER SIEGES-SOUND BEI 100 % =====
+let victoryUnlocked = false;
+
+// Wird bei Berührungen aufgerufen, damit iPhone/Safari den Sound später erlaubt
+function unlockAudio() {
+  if (victoryUnlocked) return;
+  const a = document.getElementById('victory-sound');
+  if (!a) return;
+  a.muted = true;
+  a.play().then(() => {
+    a.pause();
+    a.currentTime = 0;
+    a.muted = false;
+    victoryUnlocked = true;
+  }).catch(() => { a.muted = false; });
+}
+
+function playVictorySound() {
+  const a = document.getElementById('victory-sound');
+  if (!a) return;
+  a.muted = false;
+  a.currentTime = 0;
+  a.play().catch(() => {});
+}
+
+// Beim ersten Tippen/Klicken irgendwo auf der Seite Audio freischalten
+document.addEventListener('pointerdown', unlockAudio);
+
 function toggle(name) {
+  unlockAudio();
   playYuumiSound(name);
+  const wasComplete = checked.size === champions.length;
   if (checked.has(name)) checked.delete(name);
   else checked.add(name);
   save();
   updateStats();
   const el = document.querySelector(`.champion[data-name="${CSS.escape(name)}"]`);
   if (el) el.classList.toggle('checked', checked.has(name));
+  if (!wasComplete && checked.size === champions.length) playVictorySound();
 }
 
 function setSort(mode) {
@@ -687,6 +720,8 @@ function makeCard(c) {
 }
 
 function checkAll() {
+  unlockAudio();
+  const wasComplete = checked.size === champions.length;
   const search = document.getElementById('search').value.toLowerCase();
   const roleFilter = document.getElementById('role-filter').value;
   champions.filter(c => {
@@ -695,6 +730,7 @@ function checkAll() {
     return true;
   }).forEach(c => checked.add(c.name));
   save(); updateStats(); render();
+  if (!wasComplete && checked.size === champions.length) playVictorySound();
 }
 
 function uncheckAll() {
@@ -719,14 +755,17 @@ function uncheckAll() {
 let kiryuChecked = new Set();
 
 function switchTab(tab) {
+  unlockAudio();
   document.getElementById('tab-own').classList.toggle('active', tab === 'own');
   document.getElementById('tab-kiryu').classList.toggle('active', tab === 'kiryu');
   document.getElementById('tab-own-btn').classList.toggle('active', tab === 'own');
   document.getElementById('tab-kiryu-btn').classList.toggle('active', tab === 'kiryu');
-  if (tab === 'kiryu') loadKiryuProgress();
+  if (tab === 'kiryu') loadKiryuProgress(true);
 }
 
-async function loadKiryuProgress() {
+// fromTab = true, wenn der Kiryu-Tab gerade bewusst geöffnet wurde.
+// Nur dann darf der Sieges-Sound spielen (nicht beim stillen Laden der Seite).
+async function loadKiryuProgress(fromTab) {
   // Die komplette Champion-Liste immer anzeigen.
   // progress.json bestimmt NUR, welche Champions grün abgehakt sind.
   kiryuChecked = new Set();
@@ -743,6 +782,14 @@ async function loadKiryuProgress() {
 
     kiryuChecked = new Set(savedChampions);
     renderKiryu();
+
+    // Sieges-Sound: einmal pro Besuch, wenn alle Champions abgehakt sind
+    if (fromTab === true
+        && kiryuChecked.size >= champions.length
+        && !sessionStorage.getItem('kiryu_100_played')) {
+      try { sessionStorage.setItem('kiryu_100_played', '1'); } catch(e) {}
+      playVictorySound();
+    }
   } catch (error) {
     console.error(error);
     // Bei einem Fehler bleibt die komplette Liste sichtbar, nur ohne Haken.
