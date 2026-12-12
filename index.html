@@ -364,6 +364,36 @@
     max-width: 90vw; text-align: center;
   }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* ===== Katzen-Modus ===== */
+  body.cat-mode { background: radial-gradient(circle at 75% 85%, #2b1a45 0%, #0a0a14 62%); }
+  #cat-bg {
+    display: none; position: fixed; right: -2vw; bottom: -2vh;
+    width: min(78vw, 560px); opacity: 0.30; z-index: -1; pointer-events: none;
+  }
+  #cat-bg svg, #cat-bg img { width: 100%; height: auto; display: block; }
+  body.cat-mode #cat-bg { display: block; }
+  #cat-layer { position: fixed; inset: 0; pointer-events: none; z-index: 900; overflow: hidden; }
+  .fly-cat {
+    position: absolute; left: 0;
+    animation-name: catfly; animation-timing-function: linear; animation-fill-mode: forwards;
+  }
+  .fly-cat.rtl { animation-name: catflyrtl; }
+  .fly-cat .cat-flip { display: block; }
+  .fly-cat.rtl .cat-flip { transform: scaleX(-1); }
+  .fly-cat svg { width: 100%; height: auto; display: block; animation: catbob 0.5s ease-in-out infinite alternate; }
+  @keyframes catfly    { from { transform: translateX(-240px); } to { transform: translateX(calc(100vw + 20px)); } }
+  @keyframes catflyrtl { from { transform: translateX(calc(100vw + 20px)); } to { transform: translateX(-240px); } }
+  @keyframes catbob    { from { transform: translateY(-7px); } to { transform: translateY(7px); } }
+  .cat-box {
+    max-width: 520px; margin: 30px auto; padding: 22px 24px; text-align: center;
+    background: #0d1117cc; border: 1px solid #785a28; border-radius: 14px;
+  }
+  .cat-box h2 { color: #ff9fd6; margin-bottom: 8px; letter-spacing: 1px; }
+  .cat-box p { color: #c8aa6e; font-size: 0.9em; line-height: 1.5; margin-bottom: 14px; }
+  .cat-switch { color: #c8aa6e; font-size: 0.85em; cursor: pointer; user-select: none; }
+  .cat-switch input { margin-right: 6px; accent-color: #ff9fd6; }
+  .ach-card.cat-ach.done { border-color: #ff9fd6; box-shadow: 0 0 14px #ff9fd633; }
 </style>
 <link rel="icon" type="image/png" href="logo.PNG">
 <link rel="apple-touch-icon" href="logo.PNG">
@@ -382,6 +412,7 @@
   <button class="tab-btn active" id="tab-own-btn" onclick="switchTab('own')">✓ Eigene Checkliste</button>
   <button class="tab-btn" id="tab-kiryu-btn" onclick="switchTab('kiryu')">👑 Kiryu Dedication</button>
   <button class="tab-btn" id="tab-ach-btn" onclick="switchTab('ach')">🏆 Achievements</button>
+  <button class="tab-btn" id="tab-cat-btn" onclick="switchTab('cat')" style="display:none">🐱 Katzen-Modus</button>
 </div>
 
 <section class="tab-panel active" id="tab-own">
@@ -497,6 +528,20 @@
   <div class="ach-summary" id="ach-summary"></div>
   <div id="ach-content"></div>
 </section>
+
+<section class="tab-panel" id="tab-cat">
+  <div class="cat-box">
+    <h2>🐱 Katzen-Modus</h2>
+    <p>Du hast alle Mausigen Champions abgehakt – willkommen in der Katzenwelt! Die Regenbogen-Katzen fliegen, solange du hier bist.</p>
+    <div class="ach-source">
+      <button class="action-btn primary" onclick="playYuumiSound('Yuumi')">🐟 Miau</button>
+    </div>
+    <label class="cat-switch"><input type="checkbox" id="cat-everywhere" onchange="setCatEverywhere(this.checked)"> 🌈 Katzen auch auf allen anderen Tabs</label>
+  </div>
+</section>
+
+<div id="cat-bg"></div>
+<div id="cat-layer"></div>
 
 <div class="toast" id="toast"></div>
 
@@ -921,6 +966,10 @@ function switchTab(tab) {
   document.getElementById('tab-kiryu-btn').classList.toggle('active', tab === 'kiryu');
   document.getElementById('tab-ach').classList.toggle('active', tab === 'ach');
   document.getElementById('tab-ach-btn').classList.toggle('active', tab === 'ach');
+  document.getElementById('tab-cat').classList.toggle('active', tab === 'cat');
+  document.getElementById('tab-cat-btn').classList.toggle('active', tab === 'cat');
+  document.body.classList.toggle('cat-mode', tab === 'cat');
+  updateCats();
   if (tab === 'kiryu') { loadKiryuProgress(true); startPolling(); }
   else { stopPolling(); }
   if (tab === 'ach') openAchievements();
@@ -1306,6 +1355,8 @@ const ICONS = {
   'region:Ixtal': '<path d="M9 39C9 20 21 9 39 9c0 18-11 30-30 30z"/><path d="M9 39L31 17"/>',
   'region:Leere': '<path d="M4 24s8-13 20-13 20 13 20 13-8 13-20 13S4 24 4 24z"/><circle cx="24" cy="24" r="5"/>',
   'region:Ohne Region': '<circle cx="24" cy="24" r="16"/><path d="M24 11l5 13-5 13-5-13z"/>',
+  'special:mouse': '<circle cx="24" cy="28" r="11"/><circle cx="12" cy="14" r="7"/><circle cx="36" cy="14" r="7"/><path d="M20 27v2M28 27v2M22 33h4"/>',
+  'special:cat': '<path d="M9 16L12 5l10 6h4l10-6 3 11v13c0 8-8 12-18 12S9 37 9 29z"/><path d="M18 26v3M30 26v3M21 33l3 2 3-2"/>',
   'fallback': '<circle cx="24" cy="24" r="14"/>'
 };
 
@@ -1319,6 +1370,74 @@ function emblem(id) {
   if (CUSTOM_IMAGES[id]) return '<img src="' + CUSTOM_IMAGES[id] + '" alt="">';
   return '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">' +
          (ICONS[id] || ICONS.fallback) + '</svg>';
+}
+
+// ===== KATZEN-MODUS =====
+const CAT_CHAMPS = ['Yuumi', 'Nami', 'Sona', 'Lux', 'Caitlyn', "Cho'Gath", 'Lulu', 'Soraka'];
+const CAT_KEY = 'cat_mode_unlocked';
+const CAT_EVERYWHERE_KEY = 'cat_everywhere';
+
+// Optional: eigenes Yuumi-Bild (z. B. 'img/yuumi.png'). Leer = selbstgezeichnete Katze.
+const YUUMI_IMAGE = '';
+
+const YUUMI_SVG = '<svg viewBox="0 0 440 430"><defs><radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffd86b" stop-opacity=".9"/><stop offset="1" stop-color="#ffd86b" stop-opacity="0"/></radialGradient></defs><path d="M300 335c70 15 95-55 55-100" fill="none" stroke="#d9c9f7" stroke-width="24" stroke-linecap="round"/><path d="M345 245c-6-8-6-14 0-20" fill="none" stroke="#8a6bd8" stroke-width="24" stroke-linecap="round" opacity=".0"/><ellipse cx="225" cy="340" rx="105" ry="80" fill="#eee4ff"/><ellipse cx="225" cy="352" rx="58" ry="48" fill="#fff"/><ellipse cx="180" cy="405" rx="36" ry="20" fill="#f6f0ff" stroke="#d9c9f7" stroke-width="3"/><ellipse cx="270" cy="405" rx="36" ry="20" fill="#f6f0ff" stroke="#d9c9f7" stroke-width="3"/><polygon points="128,160 142,66 208,122" fill="#f6f0ff" stroke="#d9c9f7" stroke-width="3" stroke-linejoin="round"/><polygon points="142,142 150,92 188,123" fill="#f4a6c8"/><polygon points="322,160 308,66 242,122" fill="#f6f0ff" stroke="#d9c9f7" stroke-width="3" stroke-linejoin="round"/><polygon points="308,142 300,92 262,123" fill="#f4a6c8"/><ellipse cx="225" cy="208" rx="112" ry="96" fill="#f6f0ff" stroke="#d9c9f7" stroke-width="3"/><path d="M225 118l-15 32h30z" fill="#8a6bd8"/><path d="M225 150l-9 18h18z" fill="#b79cf0"/><ellipse cx="180" cy="212" rx="17" ry="24" fill="#2b2252"/><ellipse cx="270" cy="212" rx="17" ry="24" fill="#2b2252"/><circle cx="174" cy="202" r="7" fill="#fff"/><circle cx="264" cy="202" r="7" fill="#fff"/><circle cx="186" cy="223" r="3.5" fill="#fff"/><circle cx="276" cy="223" r="3.5" fill="#fff"/><ellipse cx="148" cy="240" rx="13" ry="8" fill="#f4a6c8" opacity=".55"/><ellipse cx="302" cy="240" rx="13" ry="8" fill="#f4a6c8" opacity=".55"/><polygon points="217,238 233,238 225,248" fill="#f08fb8"/><path d="M225 248q-12 14-26 6M225 248q12 14 26 6" fill="none" stroke="#5b3d7a" stroke-width="3" stroke-linecap="round"/><path d="M135 242l-58-9M135 256l-58 11M315 242l58-9M315 256l58 11" stroke="#cfc3ea" stroke-width="3" stroke-linecap="round"/><g transform="rotate(-12 70 330)"><circle cx="70" cy="320" r="62" fill="url(#glow)"/><rect x="22" y="262" width="102" height="134" rx="10" fill="#3b64c8" stroke="#f3c85a" stroke-width="6"/><rect x="22" y="262" width="16" height="134" rx="6" fill="#2a4aa0"/><path d="M78 300l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z" fill="#f3c85a"/></g><path d="M370 110l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#f3c85a"/><path d="M60 150l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#b79cf0"/><path d="M395 300l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#b79cf0"/></svg>';
+const CAT_SVG = '<svg viewBox="0 0 120 46"><rect x="0" y="9" width="66" height="5" fill="#ff4d4d"/><rect x="0" y="14" width="66" height="5" fill="#ff9f43"/><rect x="0" y="19" width="66" height="5" fill="#ffe14d"/><rect x="0" y="24" width="66" height="5" fill="#4ddb6a"/><rect x="0" y="29" width="66" height="5" fill="#4d9fff"/><rect x="0" y="34" width="66" height="5" fill="#9b6bff"/><path d="M66 18L68 5l12 7h20l12-7 2 13c2 3 3 6 3 10 0 7-11 11-27 11S64 33 64 26c0-3 1-6 2-8z" fill="#c9c9d6" stroke="#2b2b3a" stroke-width="2.5" stroke-linejoin="round"/><path d="M71 14l-1-5 6 4zM109 14l1-5-6 4z" fill="#f4a6c8"/><circle cx="82" cy="26" r="3" fill="#1a1a2a"/><circle cx="102" cy="26" r="3" fill="#1a1a2a"/><circle cx="81" cy="25" r="1" fill="#fff"/><circle cx="101" cy="25" r="1" fill="#fff"/><path d="M89 31h6l-3 3z" fill="#f08fb8"/><path d="M92 34q-5 4-9 1M92 34q5 4 9 1" fill="none" stroke="#2b2b3a" stroke-width="1.8" stroke-linecap="round"/><path d="M72 30l-8-1M72 34l-8 2M112 30l8-1M112 34l8 2" stroke="#555" stroke-width="1.5" stroke-linecap="round"/></svg>';
+
+let catFlag = false;          // Merker, falls localStorage nicht geht
+let catEverywhere = false;
+let catTimer = null;
+
+function catEarned(set) { return CAT_CHAMPS.every(n => set.has(n)); }
+
+function catUnlocked() {
+  if (catFlag) return true;
+  try { return localStorage.getItem(CAT_KEY) === '1'; } catch (e) { return false; }
+}
+
+function applyCatUnlock() {
+  catFlag = true;
+  try { catEverywhere = localStorage.getItem(CAT_EVERYWHERE_KEY) === '1'; } catch (e) {}
+  document.getElementById('tab-cat-btn').style.display = '';
+  document.getElementById('cat-everywhere').checked = catEverywhere;
+  updateCats();
+}
+
+function setCatEverywhere(on) {
+  catEverywhere = !!on;
+  try { localStorage.setItem(CAT_EVERYWHERE_KEY, on ? '1' : '0'); } catch (e) {}
+  updateCats();
+}
+
+function updateCats() {
+  const want = catUnlocked() && (document.body.classList.contains('cat-mode') || catEverywhere);
+  if (want && !catTimer) { spawnCat(); catTimer = setInterval(spawnCat, 1400); }
+  if (!want && catTimer) {
+    clearInterval(catTimer);
+    catTimer = null;
+    document.querySelectorAll('.fly-cat').forEach(e => e.remove());
+  }
+}
+
+function spawnCat() {
+  if (document.hidden) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const layer = document.getElementById('cat-layer');
+  if (!layer || layer.children.length >= 8) return;
+  const el = document.createElement('div');
+  const size = 70 + Math.random() * 80;
+  const dur = 7 + Math.random() * 7;
+  el.className = 'fly-cat' + (Math.random() < 0.3 ? ' rtl' : '');
+  el.style.cssText = 'top:' + (Math.random() * 85).toFixed(1) + 'vh;width:' + size.toFixed(0) +
+                     'px;animation-duration:' + dur.toFixed(1) + 's;';
+  el.innerHTML = '<span class="cat-flip">' + CAT_SVG + '</span>';
+  el.addEventListener('animationend', (e) => { if (e.target === el) el.remove(); });
+  layer.appendChild(el);
+}
+
+function initCatMode() {
+  document.getElementById('cat-bg').innerHTML =
+    YUUMI_IMAGE ? '<img src="' + YUUMI_IMAGE + '" alt="">' : YUUMI_SVG;
+  if (catUnlocked()) applyCatUnlock();
 }
 
 let achSource = 'own';
@@ -1345,6 +1464,7 @@ function achGroups() {
   Object.keys(byRegion)
     .sort((a, b) => byRegion[b].length - byRegion[a].length || a.localeCompare(b))
     .forEach(r => groups.push({ sec: 'Regionen', id: 'region:' + r, name: r, names: byRegion[r] }));
+  groups.push({ sec: 'Spezial', id: 'special:mouse', name: 'Mausige Champions', names: CAT_CHAMPS.slice() });
   return groups;
 }
 
@@ -1385,6 +1505,11 @@ function checkNewAchievements() {
                 (fresh.length > 1 ? '  (+' + (fresh.length - 1) + ')' : ''));
     }
   }
+  if (catEarned(checked) && !catUnlocked()) {
+    try { localStorage.setItem(CAT_KEY, '1'); } catch (e) {}
+    applyCatUnlock();
+    if (knownAch) showToast('🐱 Katzen-Modus freigeschaltet! Du findest ihn neben „Achievements“.');
+  }
   knownAch = now;
   const tab = document.getElementById('tab-ach');
   if (tab && tab.classList.contains('active') && achSource === 'own') renderAch();
@@ -1418,6 +1543,17 @@ function renderAch() {
         ).join('') +
       '</div></div>';
   });
+  // Spezial-Achievement: Katzen
+  const catOn = catEarned(set);
+  unlocked += catOn ? 1 : 0;
+  totalAch += 1;
+  html += '<div class="ach-card cat-ach' + (catOn ? ' done' : '') + '">' +
+    '<div class="ach-head"><span class="ach-emblem" style="color:#ff9fd6">' + emblem('special:cat') + '</span>' +
+    '<span class="ach-name">Katzen-Achievement</span><span class="ach-count">' + (catOn ? '✓' : '🔒') + '</span></div>' +
+    '<div style="font-size:0.78em;color:#785a28;margin-bottom:10px;line-height:1.4">Hake alle ' + CAT_CHAMPS.length +
+    ' Mausigen Champions ab, um den <strong style="color:#c8aa6e">Katzen-Modus</strong> freizuschalten.</div>' +
+    (catUnlocked() ? '<button class="action-btn primary" onclick="switchTab(\'cat\')">🐱 Zum Katzen-Modus</button>' : '') +
+    '</div>';
   if (sec) html += '</div>';
   document.getElementById('ach-content').innerHTML = html;
   document.getElementById('ach-summary').innerHTML =
@@ -1438,6 +1574,7 @@ function setAchSource(src) {
 
 loadKiryuProgress();
 checkAdmin();
+initCatMode();
 
 render();
 updateStats();
