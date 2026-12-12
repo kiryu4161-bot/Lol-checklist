@@ -276,6 +276,42 @@
 .site-logo img{width:190px;max-width:55vw;height:auto;border-radius:18px;display:block}
   .karim-shoutout { text-align:center; margin:28px auto 8px; color:#785a28; font-size:0.82em; letter-spacing:1px; }
   .karim-shoutout strong { color:#c8aa6e; }
+
+  input[type="password"] {
+    padding: 7px 13px;
+    border-radius: 6px;
+    border: 1px solid #2a1e0e;
+    background: #0d1117;
+    color: #c8aa6e;
+    font-size: 0.9em;
+    width: 220px;
+    outline: none;
+  }
+  input[type="password"]::placeholder { color: #3a2e1a; }
+  input[type="password"]:focus { border-color: #785a28; }
+
+  .action-btn.primary { border-color: #c8aa6e; color: #c8aa6e; background: #1a1208; }
+  .modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.72);
+    display: none;
+    align-items: center; justify-content: center;
+    z-index: 1000;
+    padding: 20px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: #0d1117;
+    border: 1px solid #785a28;
+    border-radius: 12px;
+    padding: 22px 24px;
+    max-width: 360px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 0 30px #c8aa6e22;
+  }
+  .modal p { color: #c8aa6e; margin-bottom: 18px; line-height: 1.4; }
+  .modal-btns { display: flex; gap: 10px; justify-content: center; }
 </style>
 <link rel="icon" type="image/png" href="logo.PNG">
 <link rel="apple-touch-icon" href="logo.PNG">
@@ -354,6 +390,20 @@
     <strong>Kiryu Dedication</strong>
   </div>
 
+  <div class="admin-box" id="admin-box">
+    <div class="admin-row" id="admin-login-row">
+      <button class="action-btn" id="admin-open-btn" onclick="showLogin()">🔒 Admin-Login</button>
+      <input type="password" id="admin-pass" placeholder="GitHub-Token" autocomplete="off"
+             style="display:none" onkeydown="if(event.key==='Enter') doLogin()">
+      <button class="action-btn primary" id="admin-login-btn" onclick="doLogin()" style="display:none">Anmelden</button>
+    </div>
+    <div class="admin-row" id="admin-logged-row" style="display:none">
+      <span style="color:#4caf50;font-size:0.85em">✓ Eingeloggt – ein Klick auf einen Champion hakt ihn für alle ab</span>
+      <button class="action-btn" onclick="doLogout()">Abmelden</button>
+    </div>
+    <div class="admin-status" id="admin-status"></div>
+  </div>
+
   <div class="stats">
     <div class="stat-box">
       <div class="num" id="kiryu-total">173</div>
@@ -385,6 +435,16 @@
 </section>
 
 <div class="karim-shoutout"><strong>كريم جمعة</strong></div>
+
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal" role="dialog" aria-modal="true">
+    <p id="modal-text"></p>
+    <div class="modal-btns">
+      <button class="action-btn" id="modal-cancel">Abbrechen</button>
+      <button class="action-btn primary" id="modal-ok">OK</button>
+    </div>
+  </div>
+</div>
 
 <script>
 const roleColors = {
@@ -604,31 +664,46 @@ function playYuumiSound(name) {
 
 // ===== EIGENER SIEGES-SOUND BEI 100 % =====
 let victoryUnlocked = false;
+let victoryRequested = false;   // verhindert, dass die Freischaltung den echten Sound abbricht
 
 // Wird bei Berührungen aufgerufen, damit iPhone/Safari den Sound später erlaubt
 function unlockAudio() {
-  if (victoryUnlocked) return;
+  if (victoryUnlocked || victoryRequested) return;
   const a = document.getElementById('victory-sound');
   if (!a) return;
   a.muted = true;
-  a.play().then(() => {
-    a.pause();
-    a.currentTime = 0;
-    a.muted = false;
-    victoryUnlocked = true;
-  }).catch(() => { a.muted = false; });
+  const p = a.play();
+  if (p && p.then) {
+    p.then(() => {
+      if (victoryRequested) return;   // echter Sound läuft schon -> nicht anhalten
+      a.pause();
+      a.currentTime = 0;
+      a.muted = false;
+      victoryUnlocked = true;
+    }).catch(() => { a.muted = false; });
+  }
 }
 
 function playVictorySound() {
   const a = document.getElementById('victory-sound');
   if (!a) return;
+  victoryRequested = true;
   a.muted = false;
+  a.volume = 1;
   a.currentTime = 0;
-  a.play().catch(() => {});
+  const p = a.play();
+  if (p && p.catch) {
+    p.catch((err) => {
+      console.warn('Sieges-Sound konnte nicht abgespielt werden:', err);
+      victoryRequested = false;
+    });
+  }
+  a.onended = () => { victoryRequested = false; victoryUnlocked = true; };
 }
 
-// Beim ersten Tippen/Klicken irgendwo auf der Seite Audio freischalten
-document.addEventListener('pointerdown', unlockAudio);
+// iPhone/Safari zählt nur Klick bzw. touchend als "Berührung" für Audio
+document.addEventListener('click', unlockAudio);
+document.addEventListener('touchend', unlockAudio);
 
 function toggle(name) {
   unlockAudio();
@@ -719,11 +794,22 @@ function makeCard(c) {
   return div;
 }
 
-function checkAll() {
+async function checkAll() {
   unlockAudio();
-  const wasComplete = checked.size === champions.length;
   const search = document.getElementById('search').value.toLowerCase();
   const roleFilter = document.getElementById('role-filter').value;
+  const open = champions.filter(c => {
+    if (search && !c.name.toLowerCase().includes(search)) return false;
+    if (roleFilter && c.role !== roleFilter) return false;
+    return !checked.has(c.name);
+  });
+  if (open.length === 0) return;
+  const ok = await askConfirm(
+    `Wirklich ${open.length} Champion${open.length === 1 ? '' : 's'} abhaken?`,
+    'Ja, abhaken'
+  );
+  if (!ok) return;
+  const wasComplete = checked.size === champions.length;
   champions.filter(c => {
     if (search && !c.name.toLowerCase().includes(search)) return false;
     if (roleFilter && c.role !== roleFilter) return false;
@@ -733,9 +819,17 @@ function checkAll() {
   if (!wasComplete && checked.size === champions.length) playVictorySound();
 }
 
-function uncheckAll() {
+async function uncheckAll() {
   const search = document.getElementById('search').value.toLowerCase();
   const roleFilter = document.getElementById('role-filter').value;
+  if (checked.size === 0) return;
+  const ok = await askConfirm(
+    (!search && !roleFilter)
+      ? 'Wirklich deinen kompletten Fortschritt zurücksetzen?'
+      : 'Wirklich die gefilterten Champions zurücksetzen?',
+    'Ja, zurücksetzen'
+  );
+  if (!ok) return;
   if (!search && !roleFilter) {
     checked.clear();
   } else {
@@ -760,25 +854,34 @@ function switchTab(tab) {
   document.getElementById('tab-kiryu').classList.toggle('active', tab === 'kiryu');
   document.getElementById('tab-own-btn').classList.toggle('active', tab === 'own');
   document.getElementById('tab-kiryu-btn').classList.toggle('active', tab === 'kiryu');
-  if (tab === 'kiryu') loadKiryuProgress(true);
+  if (tab === 'kiryu') { loadKiryuProgress(true); startPolling(); }
+  else { stopPolling(); }
 }
 
 // fromTab = true, wenn der Kiryu-Tab gerade bewusst geöffnet wurde.
 // Nur dann darf der Sieges-Sound spielen (nicht beim stillen Laden der Seite).
 async function loadKiryuProgress(fromTab) {
+  // Ungespeicherte Admin-Änderungen nicht durch Serverdaten überschreiben
+  if (typeof dirty !== 'undefined' && (dirty || saveInFlight)) { renderKiryu(); return; }
+
   // Die komplette Champion-Liste immer anzeigen.
   // progress.json bestimmt NUR, welche Champions grün abgehakt sind.
   kiryuChecked = new Set();
   renderKiryu();
 
   try {
-    const response = await fetch('progress.json?ts=' + Date.now(), { cache: 'no-store' });
-    if (!response.ok) throw new Error('progress.json nicht gefunden');
-
-    const data = await response.json();
-    const savedChampions = Array.isArray(data.checked_champions)
-      ? data.checked_champions
-      : [];
+    let savedChampions = [];
+    try {
+      // bevorzugt direkt aus dem Repository (immer aktuell)
+      if (!ghConfigured()) throw new Error('GitHub nicht eingerichtet');
+      savedChampions = (await ghRead()).list;
+    } catch (e) {
+      // Ersatz: die ausgelieferte progress.json (kann bis zu ein paar Minuten alt sein)
+      const response = await fetch('progress.json?ts=' + Date.now(), { cache: 'no-store' });
+      if (!response.ok) throw new Error('progress.json nicht gefunden');
+      const data = await response.json();
+      savedChampions = Array.isArray(data.checked_champions) ? data.checked_champions : [];
+    }
 
     kiryuChecked = new Set(savedChampions);
     renderKiryu();
@@ -806,6 +909,7 @@ function renderKiryu() {
   document.getElementById('kiryu-progress-fill').style.width = (n / total * 100) + '%';
 
   const grid = document.getElementById('kiryu-grid');
+  grid.classList.toggle('admin-mode', isAdmin);
   grid.innerHTML = '';
   const kiryuSearchEl = document.getElementById('kiryu-search');
   const kiryuSearch = kiryuSearchEl ? kiryuSearchEl.value.toLowerCase().trim() : '';
@@ -825,14 +929,272 @@ function renderKiryu() {
     group.sort((a,b) => a.name.localeCompare(b.name)).forEach(c => {
       const div = document.createElement('div');
       div.className = 'champion' + (kiryuChecked.has(c.name) ? ' checked' : '');
-      div.style.cursor = 'default';
+      if (isAdmin) {
+        div.style.cursor = 'pointer';
+        div.onclick = () => adminToggle(c.name);
+      } else {
+        div.style.cursor = 'default';
+      }
       div.innerHTML = `<span class="role-dot" style="background:${roleColors[c.role]}" title="${c.role}"></span><span class="champ-name">${c.name}</span><div class="checkbox"></div>`;
       grid.appendChild(div);
     });
   });
 }
 
+// ===== BESTÄTIGUNGS-FENSTER =====
+function askConfirm(text, okLabel) {
+  return new Promise(resolve => {
+    const ov = document.getElementById('modal-overlay');
+    const okBtn = document.getElementById('modal-ok');
+    const cancelBtn = document.getElementById('modal-cancel');
+    document.getElementById('modal-text').textContent = text;
+    okBtn.textContent = okLabel || 'OK';
+    ov.classList.add('open');
+
+    const done = (val) => {
+      ov.classList.remove('open');
+      okBtn.onclick = cancelBtn.onclick = ov.onclick = null;
+      document.removeEventListener('keydown', onKey);
+      resolve(val);
+    };
+    const onKey = (e) => { if (e.key === 'Escape') done(false); };
+    okBtn.onclick = () => done(true);
+    cancelBtn.onclick = () => done(false);
+    ov.onclick = (e) => { if (e.target === ov) done(false); };
+    document.addEventListener('keydown', onKey);
+    cancelBtn.focus();
+  });
+}
+
+// ===== GITHUB-SPEICHER (Admin-Login = GitHub-Token) =====
+// >>> HIER DEINE GITHUB-DATEN EINTRAGEN <<<
+const GH = {
+  owner:  'kiryu4161-bot',
+  repo:   'Lol-checklist',
+  branch: 'main',               // meist 'main' (manchmal 'master')
+  path:   'progress.json'
+};
+const TOKEN_KEY = 'kiryu_gh_token';
+
+let ghToken = '';
+try { ghToken = localStorage.getItem(TOKEN_KEY) || ''; } catch (e) {}
+let isAdmin = !!ghToken;
+
+let dirty = false;          // es gibt ungespeicherte Änderungen
+let saveInFlight = false;   // Speichern läuft gerade
+let saveTimer = null;
+let lastSaveAt = 0;
+
+function ghConfigured() {
+  return GH.owner && GH.repo && !GH.owner.startsWith('DEIN-') && !GH.repo.startsWith('DEIN-');
+}
+function ghUrl() {
+  return `https://api.github.com/repos/${GH.owner}/${GH.repo}/contents/${GH.path}`;
+}
+function ghHeaders(extra) {
+  const h = Object.assign({ 'Accept': 'application/vnd.github+json' }, extra || {});
+  if (ghToken) h['Authorization'] = 'Bearer ' + ghToken;
+  return h;
+}
+function b64enc(str) { return btoa(unescape(encodeURIComponent(str))); }
+function b64dec(str) { return decodeURIComponent(escape(atob(str.replace(/\s/g, '')))); }
+
+function ghError(status) {
+  const e = new Error(
+    status === 401 ? 'Token ungültig oder abgelaufen – bitte neu einloggen'
+    : status === 403 ? 'GitHub lehnt ab (Rechte des Tokens oder Anfrage-Limit prüfen)'
+    : status === 404 ? 'Datei/Repository nicht gefunden oder keine Schreibrechte (Token-Rechte prüfen)'
+    : 'GitHub-Fehler ' + status
+  );
+  e.status = status;
+  return e;
+}
+
+// progress.json aus dem Repository lesen
+async function ghRead() {
+  const res = await fetch(ghUrl() + '?ref=' + encodeURIComponent(GH.branch), {
+    headers: ghHeaders(),
+    cache: 'no-cache'      // fragt bei GitHub nach, ob sich etwas geändert hat (ETag)
+  });
+  if (!res.ok) throw ghError(res.status);
+  const j = await res.json();
+  let data = {};
+  try { data = JSON.parse(b64dec(j.content)); } catch (e) {}
+  const list = Array.isArray(data.checked_champions)
+    ? data.checked_champions.filter(n => typeof n === 'string')
+    : [];
+  return { list, data, sha: j.sha };
+}
+
+// komplette Liste ins Repository schreiben
+async function ghWrite(list) {
+  for (let attempt = 0; attempt < 3; attempt++) {
+    let cur = { data: {}, sha: null };
+    try { cur = await ghRead(); }
+    catch (e) { if (e.status !== 404) throw e; }    // 404 = Datei gibt es noch nicht
+
+    const data = Object.assign({}, cur.data, {
+      checked_champions: list,
+      updated: Math.floor(Date.now() / 1000)
+    });
+    const body = {
+      message: 'Kiryu Dedication: Fortschritt aktualisiert',
+      content: b64enc(JSON.stringify(data, null, 2)),
+      branch: GH.branch
+    };
+    if (cur.sha) body.sha = cur.sha;
+
+    const res = await fetch(ghUrl(), {
+      method: 'PUT',
+      headers: ghHeaders({ 'Content-Type': 'application/json' }),
+      body: JSON.stringify(body)
+    });
+    if (res.ok) return;
+    if (res.status === 409 || res.status === 422) continue;   // Konflikt -> neu versuchen
+    throw ghError(res.status);
+  }
+  throw new Error('Speichern wegen Konflikt fehlgeschlagen – bitte nochmal klicken');
+}
+
+function setAdminStatus(msg) {
+  const el = document.getElementById('admin-status');
+  if (el) el.textContent = msg || '';
+}
+
+function updateAdminUI() {
+  document.getElementById('admin-login-row').style.display = isAdmin ? 'none' : 'flex';
+  document.getElementById('admin-logged-row').style.display = isAdmin ? 'flex' : 'none';
+}
+
+function showLogin() {
+  document.getElementById('admin-open-btn').style.display = 'none';
+  document.getElementById('admin-pass').style.display = '';
+  document.getElementById('admin-login-btn').style.display = '';
+  document.getElementById('admin-pass').focus();
+}
+
+async function doLogin() {
+  const input = document.getElementById('admin-pass');
+  const token = input.value.trim();
+  if (!token) return;
+  if (!ghConfigured()) {
+    setAdminStatus('⚠ In index.html fehlen GitHub-Name und Repository (Block „GH“ im Script).');
+    return;
+  }
+  setAdminStatus('Prüfe Token …');
+  try {
+    const res = await fetch(`https://api.github.com/repos/${GH.owner}/${GH.repo}`, {
+      headers: { 'Accept': 'application/vnd.github+json', 'Authorization': 'Bearer ' + token },
+      cache: 'no-store'
+    });
+    if (res.status === 401) throw new Error('Token ungültig');
+    if (!res.ok) throw new Error('Kein Zugriff auf das Repository (Status ' + res.status + ')');
+    ghToken = token;
+    try { localStorage.setItem(TOKEN_KEY, token); } catch (e) {}
+    isAdmin = true;
+    input.value = '';
+    setAdminStatus('');
+    updateAdminUI();
+    renderKiryu();
+  } catch (err) {
+    setAdminStatus('⚠ ' + err.message);
+  }
+}
+
+function doLogout() {
+  ghToken = '';
+  try { localStorage.removeItem(TOKEN_KEY); } catch (e) {}
+  isAdmin = false;
+  setAdminStatus('');
+  updateAdminUI();
+  renderKiryu();
+}
+
+function checkAdmin() {
+  isAdmin = !!ghToken;
+  updateAdminUI();
+  renderKiryu();
+}
+
+// Klick eines Admins auf einen Champion im Kiryu-Tab
+function adminToggle(name) {
+  if (!isAdmin) return;
+  unlockAudio();
+  const wasComplete = kiryuChecked.size >= champions.length;
+  if (kiryuChecked.has(name)) kiryuChecked.delete(name); else kiryuChecked.add(name);
+  renderKiryu();
+  if (!wasComplete && kiryuChecked.size >= champions.length) playVictorySound();
+  scheduleSave();
+}
+
+// Mehrere schnelle Klicks werden zu einem Speichern zusammengefasst
+function scheduleSave() {
+  dirty = true;
+  setAdminStatus('Speichern …');
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(flushSave, 700);
+}
+
+async function flushSave() {
+  if (saveInFlight || !dirty) return;
+  saveInFlight = true;
+  dirty = false;
+  const snapshot = [...kiryuChecked];
+  try {
+    await ghWrite(snapshot);
+    lastSaveAt = Date.now();
+    setAdminStatus('✓ Gespeichert – für alle sichtbar');
+  } catch (err) {
+    dirty = true;   // beim nächsten Klick erneut versuchen
+    setAdminStatus('⚠ ' + err.message);
+    if (err.status === 401) doLogout();
+  } finally {
+    saveInFlight = false;
+    if (dirty && isAdmin && !document.getElementById('admin-status').textContent.startsWith('⚠')) flushSave();
+  }
+}
+
+// Warnung, falls die Seite mit ungespeicherten Änderungen geschlossen wird
+window.addEventListener('beforeunload', (e) => {
+  if (dirty || saveInFlight) { e.preventDefault(); e.returnValue = ''; }
+});
+
+// ===== LIVE-AKTUALISIERUNG FÜR ALLE =====
+let pollTimer = null;
+
+function startPolling() {
+  stopPolling();
+  pollTimer = setInterval(pollKiryu, 20000);   // alle 20 Sekunden
+}
+
+function stopPolling() {
+  if (pollTimer) clearInterval(pollTimer);
+  pollTimer = null;
+}
+
+async function pollKiryu() {
+  if (dirty || saveInFlight || document.hidden) return;
+  if (Date.now() - lastSaveAt < 20000) return;     // direkt nach dem Speichern nicht überschreiben
+  if (!ghConfigured()) return;
+  try {
+    const cur = await ghRead();
+    const list = cur.list;
+    const wasComplete = kiryuChecked.size >= champions.length;
+    const same = list.length === kiryuChecked.size && list.every(n => kiryuChecked.has(n));
+    if (same) return;
+    kiryuChecked = new Set(list);
+    renderKiryu();
+    if (!wasComplete && kiryuChecked.size >= champions.length) playVictorySound();
+  } catch (e) {}
+}
+
+// Beim Zurückkehren auf die Seite sofort aktualisieren
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && pollTimer) pollKiryu();
+});
+
 loadKiryuProgress();
+checkAdmin();
 
 render();
 updateStats();
