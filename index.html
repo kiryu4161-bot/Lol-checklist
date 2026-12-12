@@ -312,6 +312,58 @@
   }
   .modal p { color: #c8aa6e; margin-bottom: 18px; line-height: 1.4; }
   .modal-btns { display: flex; gap: 10px; justify-content: center; }
+
+  .ach-source { display: flex; gap: 8px; justify-content: center; margin-bottom: 12px; }
+  .ach-summary { text-align: center; color: #785a28; font-size: 0.85em; margin-bottom: 4px; }
+  .ach-summary strong { color: #c8aa6e; font-size: 1.2em; }
+  .ach-section {
+    max-width: 1400px; margin: 22px auto 10px;
+    font-size: 0.78em; letter-spacing: 2px; text-transform: uppercase;
+    color: #785a28; border-bottom: 1px solid #1a1208; padding-bottom: 4px;
+  }
+  .ach-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 10px; max-width: 1400px; margin: 0 auto;
+  }
+  .ach-card { background: #0d1117; border: 1px solid #1a1208; border-radius: 10px; padding: 12px 14px; }
+  .ach-card.done { border-color: #c8aa6e; box-shadow: 0 0 14px #c8aa6e22; }
+  .ach-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .ach-name { font-weight: 600; font-size: 0.9em; flex: 1; }
+  .ach-count { font-size: 0.75em; color: #785a28; }
+  .ach-bar { height: 6px; background: #1a1208; border-radius: 6px; overflow: hidden; margin-bottom: 10px; }
+  .ach-bar > div { height: 100%; background: linear-gradient(90deg, #785a28, #c8aa6e); transition: width 0.3s; }
+  .ach-badges { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .badge {
+    text-align: center; padding: 6px 2px; border-radius: 8px;
+    border: 1px solid #1a1208; background: #0a0a14;
+    opacity: 0.35; filter: grayscale(1); transition: all 0.2s;
+  }
+  .badge.t25  { --c: #cd7f32; }
+  .badge.t50  { --c: #c9d1d9; }
+  .badge.t75  { --c: #ffd24a; }
+  .badge.t100 { --c: #6be4ff; }
+  .badge .medal {
+    width: 40px; height: 40px; margin: 0 auto 4px;
+    border-radius: 50%; border: 2px solid var(--c); color: var(--c);
+    background: radial-gradient(circle at 50% 35%, #231a0c, #0a0a14);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .badge .medal svg, .badge .medal img { width: 24px; height: 24px; object-fit: contain; }
+  .badge.on .medal { box-shadow: 0 0 10px color-mix(in srgb, var(--c) 45%, transparent); }
+  .badge.t100.on .medal { box-shadow: 0 0 16px var(--c); }
+  .badge .pct { font-size: 0.68em; color: var(--c, #c8aa6e); }
+  .ach-emblem { width: 30px; height: 30px; flex-shrink: 0; display: flex; }
+  .ach-emblem svg, .ach-emblem img { width: 100%; height: 100%; object-fit: contain; }
+  .badge.on { opacity: 1; filter: none; border-color: #785a28; background: #1a1208; }
+  .toast {
+    position: fixed; left: 50%; bottom: 24px;
+    transform: translateX(-50%) translateY(30px);
+    background: #1a1208; border: 1px solid #c8aa6e; color: #c8aa6e;
+    padding: 10px 18px; border-radius: 10px; font-size: 0.85em;
+    opacity: 0; transition: all 0.3s; z-index: 1100; pointer-events: none;
+    max-width: 90vw; text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 </style>
 <link rel="icon" type="image/png" href="logo.PNG">
 <link rel="apple-touch-icon" href="logo.PNG">
@@ -329,6 +381,7 @@
 <div class="top-tabs">
   <button class="tab-btn active" id="tab-own-btn" onclick="switchTab('own')">✓ Eigene Checkliste</button>
   <button class="tab-btn" id="tab-kiryu-btn" onclick="switchTab('kiryu')">👑 Kiryu Dedication</button>
+  <button class="tab-btn" id="tab-ach-btn" onclick="switchTab('ach')">🏆 Achievements</button>
 </div>
 
 <section class="tab-panel active" id="tab-own">
@@ -435,6 +488,17 @@
 </section>
 
 <div class="karim-shoutout"><strong>كريم جمعة</strong></div>
+
+<section class="tab-panel" id="tab-ach">
+  <div class="ach-source">
+    <button class="sort-btn active" id="ach-src-own" onclick="setAchSource('own')">Meine Liste</button>
+    <button class="sort-btn" id="ach-src-kiryu" onclick="setAchSource('kiryu')">👑 Kiryu</button>
+  </div>
+  <div class="ach-summary" id="ach-summary"></div>
+  <div id="ach-content"></div>
+</section>
+
+<div class="toast" id="toast"></div>
 
 <div class="modal-overlay" id="modal-overlay">
   <div class="modal" role="dialog" aria-modal="true">
@@ -652,6 +716,7 @@ function updateStats() {
   document.getElementById('percent').textContent = Math.round(n / total * 100) + '%';
   document.getElementById('progress-fill').style.width = (n / total * 100) + '%';
   document.getElementById('total-count').textContent = total;
+  checkNewAchievements();
 }
 
 function playYuumiSound(name) {
@@ -854,8 +919,11 @@ function switchTab(tab) {
   document.getElementById('tab-kiryu').classList.toggle('active', tab === 'kiryu');
   document.getElementById('tab-own-btn').classList.toggle('active', tab === 'own');
   document.getElementById('tab-kiryu-btn').classList.toggle('active', tab === 'kiryu');
+  document.getElementById('tab-ach').classList.toggle('active', tab === 'ach');
+  document.getElementById('tab-ach-btn').classList.toggle('active', tab === 'ach');
   if (tab === 'kiryu') { loadKiryuProgress(true); startPolling(); }
   else { stopPolling(); }
+  if (tab === 'ach') openAchievements();
 }
 
 // fromTab = true, wenn der Kiryu-Tab gerade bewusst geöffnet wurde.
@@ -1010,13 +1078,22 @@ function ghError(status) {
   return e;
 }
 
+// Fehler inkl. GitHubs eigener Begründung bauen
+async function ghFail(res) {
+  let detail = '';
+  try { const j = await res.json(); detail = (j && j.message) ? j.message : ''; } catch (e) {}
+  const e = ghError(res.status);
+  if (detail) e.message += ' – GitHub sagt: ' + detail;
+  return e;
+}
+
 // progress.json aus dem Repository lesen
 async function ghRead() {
   const res = await fetch(ghUrl() + '?ref=' + encodeURIComponent(GH.branch), {
     headers: ghHeaders(),
     cache: 'no-cache'      // fragt bei GitHub nach, ob sich etwas geändert hat (ETag)
   });
-  if (!res.ok) throw ghError(res.status);
+  if (!res.ok) throw await ghFail(res);
   const j = await res.json();
   let data = {};
   try { data = JSON.parse(b64dec(j.content)); } catch (e) {}
@@ -1051,7 +1128,7 @@ async function ghWrite(list) {
     });
     if (res.ok) return;
     if (res.status === 409 || res.status === 422) continue;   // Konflikt -> neu versuchen
-    throw ghError(res.status);
+    throw await ghFail(res);
   }
   throw new Error('Speichern wegen Konflikt fehlgeschlagen – bitte nochmal klicken');
 }
@@ -1192,6 +1269,172 @@ async function pollKiryu() {
 document.addEventListener('visibilitychange', () => {
   if (!document.hidden && pollTimer) pollKiryu();
 });
+
+// ===== ACHIEVEMENTS =====
+// Daten pro Champion: [Geschlecht, Region]  (M = männlich, W = weiblich, A = andere; '?' = unbekannt, wird übersprungen)
+const CH_META = {"Aatrox":["M","Shurima"],"Ahri":["W","Ionia"],"Akali":["W","Ionia"],"Akshan":["M","Shurima"],"Alistar":["M","Noxus"],"Ambessa":["W","Noxus"],"Amumu":["M","Shurima"],"Anivia":["W","Freljord"],"Annie":["W","Noxus"],"Aphelios":["M","Targon"],"Ashe":["W","Freljord"],"Aurelion Sol":["M","Targon"],"Aurora":["W","Freljord"],"Azir":["M","Shurima"],"Bard":["M","Ohne Region"],"Bel'Veth":["W","Leere"],"Blitzcrank":["A","Zaun"],"Brand":["M","Ohne Region"],"Braum":["M","Freljord"],"Briar":["W","Noxus"],"Caitlyn":["W","Piltover"],"Camille":["W","Piltover"],"Cassiopeia":["W","Noxus"],"Cho'Gath":["A","Leere"],"Corki":["M","Bandle City"],"Darius":["M","Noxus"],"Diana":["W","Targon"],"Dr. Mundo":["M","Zaun"],"Draven":["M","Noxus"],"Ekko":["M","Zaun"],"Elise":["W","Schatteninseln"],"Evelynn":["W","Ohne Region"],"Ezreal":["M","Piltover"],"Fiddlesticks":["A","Ohne Region"],"Fiora":["W","Demacia"],"Fizz":["M","Bilgewater"],"Galio":["M","Demacia"],"Gangplank":["M","Bilgewater"],"Garen":["M","Demacia"],"Gnar":["M","Freljord"],"Gragas":["M","Freljord"],"Graves":["M","Bilgewater"],"Gwen":["W","Schatteninseln"],"Hecarim":["M","Schatteninseln"],"Heimerdinger":["M","Piltover"],"Hwei":["M","Ionia"],"Illaoi":["W","Bilgewater"],"Irelia":["W","Ionia"],"Ivern":["M","Ionia"],"Janna":["W","Zaun"],"Jarvan IV":["M","Demacia"],"Jax":["M","Ohne Region"],"Jayce":["M","Piltover"],"Jhin":["M","Ionia"],"Jinx":["W","Zaun"],"K'Sante":["M","Shurima"],"Kai'Sa":["W","Leere"],"Kalista":["W","Schatteninseln"],"Karma":["W","Ionia"],"Karthus":["M","Schatteninseln"],"Kassadin":["M","Leere"],"Katarina":["W","Noxus"],"Kayle":["W","Demacia"],"Kayn":["M","Ionia"],"Kennen":["M","Ionia"],"Kha'Zix":["A","Leere"],"Kindred":["A","Ohne Region"],"Kled":["M","Noxus"],"Kog'Maw":["A","Leere"],"LeBlanc":["W","Noxus"],"Lee Sin":["M","Ionia"],"Locke":["?","?"],"Leona":["W","Targon"],"Lillia":["W","Ionia"],"Lissandra":["W","Freljord"],"Lucian":["M","Demacia"],"Lulu":["W","Bandle City"],"Lux":["W","Demacia"],"Malphite":["M","Ixtal"],"Malzahar":["M","Leere"],"Maokai":["M","Schatteninseln"],"Master Yi":["M","Ionia"],"Mel":["W","Noxus"],"Miss Fortune":["W","Bilgewater"],"Mordekaiser":["M","Noxus"],"Milio":["M","Ixtal"],"Morgana":["W","Demacia"],"Naafiri":["W","Shurima"],"Nami":["W","Ohne Region"],"Nasus":["M","Shurima"],"Nautilus":["M","Bilgewater"],"Neeko":["W","Ixtal"],"Nidalee":["W","Ixtal"],"Nilah":["W","Bilgewater"],"Nocturne":["A","Ohne Region"],"Nunu & Willump":["M","Freljord"],"Olaf":["M","Freljord"],"Orianna":["W","Piltover"],"Ornn":["M","Freljord"],"Pantheon":["M","Targon"],"Poppy":["W","Demacia"],"Pyke":["M","Bilgewater"],"Qiyana":["W","Ixtal"],"Quinn":["W","Demacia"],"Rakan":["M","Ionia"],"Rammus":["A","Shurima"],"Rek'Sai":["W","Leere"],"Rell":["W","Noxus"],"Renata Glasc":["W","Zaun"],"Renekton":["M","Shurima"],"Rengar":["M","Ixtal"],"Riven":["W","Noxus"],"Rumble":["M","Bandle City"],"Ryze":["M","Ohne Region"],"Samira":["W","Shurima"],"Sejuani":["W","Freljord"],"Senna":["W","Schatteninseln"],"Seraphine":["W","Piltover"],"Sett":["M","Ionia"],"Shaco":["M","Ohne Region"],"Shen":["M","Ionia"],"Shyvana":["W","Demacia"],"Singed":["M","Zaun"],"Sion":["M","Noxus"],"Sivir":["W","Shurima"],"Skarner":["M","Ixtal"],"Smolder":["M","Targon"],"Sona":["W","Demacia"],"Soraka":["W","Targon"],"Swain":["M","Noxus"],"Sylas":["M","Demacia"],"Syndra":["W","Ionia"],"Tahm Kench":["M","Bilgewater"],"Taliyah":["W","Shurima"],"Talon":["M","Noxus"],"Taric":["M","Targon"],"Teemo":["M","Bandle City"],"Thresh":["M","Schatteninseln"],"Tristana":["W","Bandle City"],"Trundle":["M","Freljord"],"Tryndamere":["M","Freljord"],"Twisted Fate":["M","Bilgewater"],"Twitch":["M","Zaun"],"Udyr":["M","Freljord"],"Urgot":["M","Noxus"],"Varus":["M","Ionia"],"Vayne":["W","Demacia"],"Veigar":["M","Bandle City"],"Vel'Koz":["A","Leere"],"Vex":["W","Schatteninseln"],"Vi":["W","Piltover"],"Viego":["M","Schatteninseln"],"Viktor":["M","Zaun"],"Vladimir":["M","Noxus"],"Volibear":["M","Freljord"],"Warwick":["M","Zaun"],"Wukong":["M","Ionia"],"Xayah":["W","Ionia"],"Xerath":["M","Shurima"],"Xin Zhao":["M","Demacia"],"Yasuo":["M","Ionia"],"Yone":["M","Ionia"],"Yorick":["M","Schatteninseln"],"Yuumi":["W","Bandle City"],"Yunara":["W","Ionia"],"Zac":["A","Zaun"],"Zaahen":["?","?"],"Zed":["M","Ionia"],"Zeri":["W","Zaun"],"Ziggs":["M","Bandle City"],"Zilean":["M","Ohne Region"],"Zoe":["W","Targon"],"Zyra":["W","Ixtal"]};
+const GENDER_LABEL = { M: 'Männlich', W: 'Weiblich', A: 'Andere' };
+const MILESTONES = [
+  { pct: 25,  ico: '🥉' },
+  { pct: 50,  ico: '🥈' },
+  { pct: 75,  ico: '🥇' },
+  { pct: 100, ico: '👑' }
+];
+// Eigene Symbole (selbst gezeichnet, 48x48). Schlüssel = Gruppen-ID.
+const ICONS = {
+  'all': '<path d="M16 8h16v10a8 8 0 0 1-16 0z"/><path d="M16 12H9c0 6 3 9 7 9M32 12h7c0 6-3 9-7 9M24 26v8M17 41h14M20 34h8v7h-8z"/>',
+  'role:Fighter': '<path d="M13 35L37 11M10 32l6 6M35 35L11 11M38 32l-6 6"/>',
+  'role:Tank': '<path d="M24 6l14 5v11c0 10-6 16-14 20C16 38 10 32 10 22V11z"/><path d="M24 14v22"/>',
+  'role:Marksman': '<circle cx="24" cy="24" r="14"/><circle cx="24" cy="24" r="4"/><path d="M24 5v9M24 34v9M5 24h9M34 24h9"/>',
+  'role:Mage': '<path d="M24 5l4 15 15 4-15 4-4 15-4-15-15-4 15-4z"/>',
+  'role:Assassin': '<path d="M24 5l5 22H19z"/><path d="M15 27h18M24 27v12M20 41h8"/>',
+  'role:Support': '<path d="M24 41S7 30 7 18a8.5 8.5 0 0 1 17-3 8.5 8.5 0 0 1 17 3c0 12-17 23-17 23z"/>',
+  'gender:M': '<circle cx="20" cy="28" r="10"/><path d="M28 20l12-12M30 8h10v10"/>',
+  'gender:W': '<circle cx="24" cy="18" r="10"/><path d="M24 28v14M17 36h14"/>',
+  'gender:A': '<circle cx="24" cy="25" r="8"/><path d="M30 19l10-10M33 9h7v7M24 33v10M19 38h10"/>',
+  'region:Demacia': '<path d="M9 42V15h7v6h4v-6h8v6h4v-6h7v27z"/><path d="M20 42v-9h8v9"/>',
+  'region:Noxus': '<path d="M24 5v38"/><path d="M24 10l15-4v17l-15-4"/><path d="M24 10L9 6v17l15-4"/><path d="M19 43h10"/>',
+  'region:Ionia': '<path d="M24 40c-9-4-14-11-14-19 7 2 11 6 14 12 3-6 7-10 14-12 0 8-5 15-14 19z"/><path d="M24 33c-5-7-5-16 0-26 5 10 5 19 0 26z"/>',
+  'region:Freljord': '<path d="M24 5v38M8 14l32 20M40 14L8 34"/><path d="M19 8l5 4 5-4M19 40l5-4 5 4"/>',
+  'region:Piltover': '<circle cx="24" cy="24" r="13"/><circle cx="24" cy="24" r="5"/><path d="M24 5v6M24 37v6M5 24h6M37 24h6M11 11l4 4M33 33l4 4M37 11l-4 4M15 33l-4 4"/>',
+  'region:Zaun': '<path d="M19 6h10M21 6v12L9 38a3 3 0 0 0 3 5h24a3 3 0 0 0 3-5L27 18V6"/><path d="M14 31h20"/>',
+  'region:Shurima': '<path d="M5 41L22 15l17 26z"/><circle cx="37" cy="11" r="4"/><path d="M22 41v-9"/>',
+  'region:Targon': '<path d="M4 41l14-22 8 12 6-8 12 18z"/><path d="M36 6l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z"/>',
+  'region:Bilgewater': '<circle cx="24" cy="9" r="4"/><path d="M24 13v28M16 22h16M9 31c0 7 7 10 15 10s15-3 15-10"/>',
+  'region:Schatteninseln': '<path d="M11 28C7 15 14 6 24 6s17 9 13 22l-2 2v8H13v-8z"/><circle cx="18" cy="23" r="2.5"/><circle cx="30" cy="23" r="2.5"/><path d="M21 38v-5M27 38v-5"/>',
+  'region:Bandle City': '<path d="M7 25C7 14 14 7 24 7s17 7 17 18z"/><path d="M19 25v13a3 3 0 0 0 3 3h4a3 3 0 0 0 3-3V25"/><circle cx="17" cy="17" r="1.5"/><circle cx="30" cy="15" r="1.5"/>',
+  'region:Ixtal': '<path d="M9 39C9 20 21 9 39 9c0 18-11 30-30 30z"/><path d="M9 39L31 17"/>',
+  'region:Leere': '<path d="M4 24s8-13 20-13 20 13 20 13-8 13-20 13S4 24 4 24z"/><circle cx="24" cy="24" r="5"/>',
+  'region:Ohne Region': '<circle cx="24" cy="24" r="16"/><path d="M24 11l5 13-5 13-5-13z"/>',
+  'fallback': '<circle cx="24" cy="24" r="14"/>'
+};
+
+// Eigene Bilder (optional): Datei in den Ordner "img" legen und hier eintragen, z. B.
+//   'region:Demacia': 'img/demacia.png',
+// Dann wird statt des selbstgezeichneten Symbols dein Bild angezeigt.
+const CUSTOM_IMAGES = {
+};
+
+function emblem(id) {
+  if (CUSTOM_IMAGES[id]) return '<img src="' + CUSTOM_IMAGES[id] + '" alt="">';
+  return '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">' +
+         (ICONS[id] || ICONS.fallback) + '</svg>';
+}
+
+let achSource = 'own';
+let knownAch = null;
+let toastTimer = null;
+
+function achGroups() {
+  const roleOrder = ['Fighter', 'Tank', 'Marksman', 'Mage', 'Assassin', 'Support'];
+  const byRole = {}, byGender = {}, byRegion = {};
+  champions.forEach(c => {
+    (byRole[c.role] = byRole[c.role] || []).push(c.name);
+    const m = CH_META[c.name];
+    if (!m) return;
+    if (m[0] !== '?') (byGender[m[0]] = byGender[m[0]] || []).push(c.name);
+    if (m[1] !== '?') (byRegion[m[1]] = byRegion[m[1]] || []).push(c.name);
+  });
+  const groups = [{ sec: 'Gesamt', id: 'all', name: 'Alle Champions', names: champions.map(c => c.name) }];
+  roleOrder.forEach(r => {
+    if (byRole[r]) groups.push({ sec: 'Rollen', id: 'role:' + r, name: r, color: roleColors[r], names: byRole[r] });
+  });
+  ['M', 'W', 'A'].forEach(g => {
+    if (byGender[g]) groups.push({ sec: 'Geschlecht', id: 'gender:' + g, name: GENDER_LABEL[g], names: byGender[g] });
+  });
+  Object.keys(byRegion)
+    .sort((a, b) => byRegion[b].length - byRegion[a].length || a.localeCompare(b))
+    .forEach(r => groups.push({ sec: 'Regionen', id: 'region:' + r, name: r, names: byRegion[r] }));
+  return groups;
+}
+
+function evalGroup(g, set) {
+  const total = g.names.length;
+  const done = g.names.filter(n => set.has(n)).length;
+  const levels = MILESTONES.map(m => {
+    const need = Math.ceil(total * m.pct / 100);
+    return { pct: m.pct, ico: m.ico, need: need, on: total > 0 && done >= need };
+  });
+  return { total, done, levels };
+}
+
+function unlockedMap(set) {
+  const map = new Map();
+  achGroups().forEach(g => evalGroup(g, set).levels.forEach(l => {
+    if (l.on) map.set(g.id + ':' + l.pct, g.name + ' · ' + l.pct + ' %');
+  }));
+  return map;
+}
+
+function showToast(text) {
+  const t = document.getElementById('toast');
+  if (!t) return;
+  t.textContent = text;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+// Wird bei jeder Änderung der eigenen Liste aufgerufen (über updateStats)
+function checkNewAchievements() {
+  const now = unlockedMap(checked);
+  if (knownAch) {
+    const fresh = [...now.keys()].filter(id => !knownAch.has(id));
+    if (fresh.length) {
+      showToast('🏆 Achievement freigeschaltet: ' + now.get(fresh[fresh.length - 1]) +
+                (fresh.length > 1 ? '  (+' + (fresh.length - 1) + ')' : ''));
+    }
+  }
+  knownAch = now;
+  const tab = document.getElementById('tab-ach');
+  if (tab && tab.classList.contains('active') && achSource === 'own') renderAch();
+}
+
+function renderAch() {
+  const set = achSource === 'own' ? checked : kiryuChecked;
+  let unlocked = 0, totalAch = 0, html = '', sec = '';
+  achGroups().forEach(g => {
+    const ev = evalGroup(g, set);
+    const on = ev.levels.filter(l => l.on).length;
+    unlocked += on;
+    totalAch += ev.levels.length;
+    if (g.sec !== sec) {
+      if (sec) html += '</div>';
+      sec = g.sec;
+      html += '<div class="ach-section">' + sec + '</div><div class="ach-grid">';
+    }
+    const pct = ev.total ? ev.done / ev.total * 100 : 0;
+    html += '<div class="ach-card' + (on === ev.levels.length ? ' done' : '') + '">' +
+      '<div class="ach-head">' +
+        '<span class="ach-emblem" style="color:' + (g.color || '#c8aa6e') + '">' + emblem(g.id) + '</span>' +
+        '<span class="ach-name">' + g.name + '</span>' +
+        '<span class="ach-count">' + ev.done + '/' + ev.total + '</span>' +
+      '</div>' +
+      '<div class="ach-bar"><div style="width:' + pct + '%"></div></div>' +
+      '<div class="ach-badges">' +
+        ev.levels.map(l =>
+          '<div class="badge t' + l.pct + (l.on ? ' on' : '') + '" title="' + l.need + ' von ' + ev.total + ' Champions">' +
+          '<span class="medal">' + emblem(g.id) + '</span><span class="pct">' + l.pct + ' %</span></div>'
+        ).join('') +
+      '</div></div>';
+  });
+  if (sec) html += '</div>';
+  document.getElementById('ach-content').innerHTML = html;
+  document.getElementById('ach-summary').innerHTML =
+    '<strong>' + unlocked + '</strong> von ' + totalAch + ' Achievements freigeschaltet';
+}
+
+async function openAchievements() {
+  document.getElementById('ach-src-own').classList.toggle('active', achSource === 'own');
+  document.getElementById('ach-src-kiryu').classList.toggle('active', achSource === 'kiryu');
+  if (achSource === 'kiryu') await loadKiryuProgress();
+  renderAch();
+}
+
+function setAchSource(src) {
+  achSource = src;
+  openAchievements();
+}
 
 loadKiryuProgress();
 checkAdmin();
