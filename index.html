@@ -369,7 +369,7 @@
   body.cat-mode { background: radial-gradient(circle at 75% 85%, #2b1a45 0%, #0a0a14 62%); }
   #cat-bg {
     display: none; position: fixed; right: -2vw; bottom: -2vh;
-    width: min(78vw, 560px); opacity: 0.30; z-index: -1; pointer-events: none;
+    width: min(78vw, 560px); opacity: 0.16; z-index: -1; pointer-events: none;
   }
   #cat-bg svg, #cat-bg img { width: 100%; height: auto; display: block; }
   body.cat-mode #cat-bg { display: block; }
@@ -394,6 +394,8 @@
   .cat-switch { color: #c8aa6e; font-size: 0.85em; cursor: pointer; user-select: none; }
   .cat-switch input { margin-right: 6px; accent-color: #ff9fd6; }
   .ach-card.cat-ach.done { border-color: #ff9fd6; box-shadow: 0 0 14px #ff9fd633; }
+  .cat-bar { text-align: center; margin: 0 auto 14px; }
+  .cat-loading { text-align: center; color: #785a28; padding: 40px 10px; }
 </style>
 <link rel="icon" type="image/png" href="logo.PNG">
 <link rel="apple-touch-icon" href="logo.PNG">
@@ -530,14 +532,10 @@
 </section>
 
 <section class="tab-panel" id="tab-cat">
-  <div class="cat-box">
-    <h2>🐱 Katzen-Modus</h2>
-    <p>Du hast alle Mausigen Champions abgehakt – willkommen in der Katzenwelt! Die Regenbogen-Katzen fliegen, solange du hier bist.</p>
-    <div class="ach-source">
-      <button class="action-btn primary" onclick="playYuumiSound('Yuumi')">🐟 Miau</button>
-    </div>
-    <label class="cat-switch"><input type="checkbox" id="cat-everywhere" onchange="setCatEverywhere(this.checked)"> 🌈 Katzen auch auf allen anderen Tabs</label>
+  <div class="cat-bar">
+    <label class="cat-switch"><input type="checkbox" id="cat-everywhere" onchange="setCatEverywhere(this.checked)"> 🌈 Regenbogen-Katzen auch auf allen anderen Tabs</label>
   </div>
+  <div id="cat-game-root"><div class="cat-loading">Lade Yuumis Fischfabrik …</div></div>
 </section>
 
 <div id="cat-bg"></div>
@@ -970,6 +968,8 @@ function switchTab(tab) {
   document.getElementById('tab-cat-btn').classList.toggle('active', tab === 'cat');
   document.body.classList.toggle('cat-mode', tab === 'cat');
   updateCats();
+  if (tab === 'cat') openCatGame();
+  else if (window.CatGame) window.CatGame.hide();
   if (tab === 'kiryu') { loadKiryuProgress(true); startPolling(); }
   else { stopPolling(); }
   if (tab === 'ach') openAchievements();
@@ -1432,6 +1432,26 @@ function spawnCat() {
   el.innerHTML = '<span class="cat-flip">' + CAT_SVG + '</span>';
   el.addEventListener('animationend', (e) => { if (e.target === el) el.remove(); });
   layer.appendChild(el);
+}
+
+let catGameLoading = false;
+function openCatGame() {
+  if (window.CatGame) { window.CatGame.init(document.getElementById('cat-game-root')); window.CatGame.show(); return; }
+  if (catGameLoading) return;
+  catGameLoading = true;
+  const root = document.getElementById('cat-game-root');
+  const sc = document.createElement('script');
+  sc.src = 'catgame.js?v=1';
+  sc.onload = () => {
+    catGameLoading = false;
+    window.CatGame.init(root);
+    if (document.body.classList.contains('cat-mode')) window.CatGame.show();
+  };
+  sc.onerror = () => {
+    catGameLoading = false;
+    root.innerHTML = '<div class="cat-loading">⚠ Die Datei <b>catgame.js</b> konnte nicht geladen werden. Bitte lade sie ins Repository hoch (neben die index.html).</div>';
+  };
+  document.head.appendChild(sc);
 }
 
 function initCatMode() {
