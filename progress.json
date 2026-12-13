@@ -170,15 +170,23 @@
     "Nunu & Willump",
     "Jhin",
     "Bel'Veth",
-    "Tryndamere"
+    "Tryndamere",
+    "Renekton",
+    "Illaoi"
   ],
   "updated_at": "2026-08-19",
-  "updated": 1797199669,
+  "updated": 1797199682,
   "details": {
     "Bel'Veth": {
       "d": "2026-12-13"
     },
     "Tryndamere": {
+      "d": "2026-12-13"
+    },
+    "Renekton": {
+      "d": "2026-12-13"
+    },
+    "Illaoi": {
       "d": "2026-12-13"
     }
   }
