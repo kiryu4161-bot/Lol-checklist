@@ -394,6 +394,120 @@
   .cat-switch { color: #c8aa6e; font-size: 0.85em; cursor: pointer; user-select: none; }
   .cat-switch input { margin-right: 6px; accent-color: #ff9fd6; }
   .ach-card.cat-ach.done { border-color: #ff9fd6; box-shadow: 0 0 14px #ff9fd633; }
+  .fab { position: fixed; top: 8px; right: 8px; z-index: 1200; display: flex; gap: 6px; }
+  .fab button {
+    position: relative; width: 38px; height: 38px; border-radius: 50%;
+    border: 1px solid #785a28; background: #0d1117e6; color: #c8aa6e;
+    font-size: 1.1em; line-height: 1; cursor: pointer; padding: 0;
+    -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+    box-shadow: 0 2px 10px #0008;
+  }
+  .fab button:hover { border-color: #c8aa6e; }
+  .fab button.off { opacity: 0.6; border-color: #a14040; }
+  .fab button.slash::after {
+    content: ''; position: absolute; left: 7px; right: 7px; top: 50%; height: 3px;
+    background: #ff6b6b; border-radius: 2px; transform: rotate(-45deg);
+  }
+  /* ===== Datum + Stat Anvil an den Champion-Karten ===== */
+  .champion { position: relative; }
+  .cdate {
+    display: none; position: absolute; right: 4px; bottom: 0;
+    padding: 3px 3px 2px; font-size: 8.5px; line-height: 9px; letter-spacing: 0.2px;
+    color: #5f9a5f; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  }
+  .champion.checked .cdate { display: block; }
+  .cdate.nodate { opacity: 0.55; }
+  .cdate.ro { cursor: default; pointer-events: none; }
+  .cdate:hover { color: #8fd18f; }
+  .canvil {
+    display: none; flex: 0 0 auto; width: 26px; height: 26px; margin: -6px -2px -6px 0;
+    align-items: center; justify-content: center; color: #3a3a2a; cursor: pointer;
+    transition: color 0.12s, filter 0.12s; -webkit-tap-highlight-color: transparent;
+  }
+  .champion.checked .canvil { display: flex; }
+  .canvil svg { width: 15px; height: 15px; }
+  .canvil:hover { color: #c9732a; }
+  .canvil.on { color: #ff8a2b; filter: drop-shadow(0 0 4px #ff8a2b99); }
+  .canvil.ro { pointer-events: none; }
+  .champion.checked.anvil { border-color: #a35e24; box-shadow: inset 0 0 14px #ff8a2b18, 0 0 8px #ff8a2b1a; }
+
+  .date-input {
+    width: 100%; padding: 9px 12px; margin-bottom: 14px; border-radius: 8px;
+    border: 1px solid #785a28; background: #0a0a14; color: #c8aa6e; font-size: 1em; color-scheme: dark;
+  }
+  .date-anvil {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    margin-bottom: 16px; color: #ffb347; font-size: 0.92em; cursor: pointer; user-select: none;
+  }
+  .date-anvil input { accent-color: #ff8a2b; width: 18px; height: 18px; }
+  .date-anvil svg { width: 18px; height: 18px; color: #ff8a2b; }
+
+  /* ===== Stat-Anvil-Achievements ===== */
+  #ach-content.sa .ach-section { color: #c9732a; border-color: #3a2412; }
+  #ach-content.sa .ach-card { background: linear-gradient(#150d07, #0d0905); border-color: #3a2412; }
+  #ach-content.sa .ach-card.done { border-color: #ff8a2b; box-shadow: 0 0 16px #ff8a2b33; }
+  #ach-content.sa .ach-bar > div { background: linear-gradient(90deg, #8a3d12, #ff8a2b); }
+  #ach-content.sa .ach-count { color: #c98a52; }
+  #ach-content.sa .badge.t25  { --c: #cd7f32; }
+  #ach-content.sa .badge.t50  { --c: #d5dbe3; }
+  #ach-content.sa .badge.t75  { --c: #ffb347; }
+  #ach-content.sa .badge.t100 { --c: #ff6a2b; }
+  #ach-content.sa .badge .medal { position: relative; background: radial-gradient(circle at 50% 30%, #3a1f0e, #0d0905); }
+  #ach-content.sa .badge .medal::after {
+    content: ''; position: absolute; right: -4px; bottom: -4px; width: 17px; height: 17px;
+    border-radius: 50%; border: 1px solid var(--c);
+    background: #150d07 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='%23ff8a2b' d='M5 19C9 19 12 15 17 15H41V22H31C31 27 33 30 36 33V38H12V33C15 30 17 27 17 22H15C12 22 8 21 5 19Z'/%3E%3C/svg%3E") center / 12px no-repeat;
+  }
+  .sa-hero {
+    position: relative; overflow: hidden; max-width: 1400px; margin: 0 auto 6px; padding: 18px 16px 14px;
+    border-radius: 16px; border: 1px solid #7a4a1f;
+    background: radial-gradient(circle at 12% 18%, #3d1e0c 0%, #1a0f08 55%, #0d0905 100%);
+    box-shadow: 0 0 30px #ff8a2b1a, inset 0 0 40px #ff8a2b0d;
+  }
+  .sa-top { position: relative; z-index: 2; display: flex; gap: 16px; align-items: center; }
+  .sa-big { width: 88px; height: 88px; flex: 0 0 auto; color: #ff9a3c; animation: saglow 2.4s ease-in-out infinite alternate; }
+  .sa-big svg { width: 100%; height: 100%; stroke-width: 2.2; }
+  @keyframes saglow { from { filter: drop-shadow(0 0 8px #ff8a2b55); } to { filter: drop-shadow(0 0 20px #ffb347aa); } }
+  .sa-info { flex: 1; min-width: 0; }
+  .sa-title { font-size: 0.72em; letter-spacing: 4px; text-transform: uppercase; color: #ffb347; }
+  .sa-count { font-size: 2em; font-weight: 800; color: #fff; line-height: 1.1; }
+  .sa-count span { font-size: 0.42em; color: #c98a52; font-weight: 600; }
+  .sa-bar { height: 8px; border-radius: 6px; background: #2a170b; overflow: hidden; margin: 8px 0 6px; }
+  .sa-bar > div { height: 100%; border-radius: 6px; transition: width 0.4s; background: linear-gradient(90deg, #8a3d12, #ff8a2b, #ffd24a); }
+  .sa-next { font-size: 0.78em; color: #c98a52; }
+  .sa-next b { color: #ffd24a; }
+  .sa-track { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; margin-top: 16px; }
+  .sa-medal { text-align: center; opacity: 0.35; filter: grayscale(1); transition: all 0.2s; }
+  .sa-medal.on { opacity: 1; filter: none; }
+  .sa-ring {
+    width: 46px; height: 46px; margin: 0 auto 4px; border-radius: 50%; border: 2px solid var(--c); color: var(--c);
+    display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 30%, #2b160a, #0d0905);
+  }
+  .sa-medal.on .sa-ring { box-shadow: 0 0 14px var(--c); }
+  .sa-ring svg { width: 26px; height: 26px; }
+  .sa-medal b { display: block; font-size: 0.8em; color: var(--c); }
+  .sa-medal span { display: block; font-size: 0.62em; color: #8b6c4a; line-height: 1.2; }
+  .sa-embers { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
+  .sa-embers i {
+    position: absolute; bottom: -8px; width: 4px; height: 4px; border-radius: 50%; background: #ff9a3c;
+    box-shadow: 0 0 6px #ff8a2b; opacity: 0; animation: saember 4.5s linear infinite;
+  }
+  .sa-embers i:nth-child(1) { left: 6%;  animation-delay: 0s; }
+  .sa-embers i:nth-child(2) { left: 17%; animation-delay: 1.3s; }
+  .sa-embers i:nth-child(3) { left: 29%; animation-delay: 2.6s; }
+  .sa-embers i:nth-child(4) { left: 42%; animation-delay: 0.7s; }
+  .sa-embers i:nth-child(5) { left: 55%; animation-delay: 3.2s; }
+  .sa-embers i:nth-child(6) { left: 68%; animation-delay: 1.9s; }
+  .sa-embers i:nth-child(7) { left: 80%; animation-delay: 0.4s; }
+  .sa-embers i:nth-child(8) { left: 92%; animation-delay: 2.2s; }
+  @keyframes saember { 0% { opacity: 0; transform: translate(0, 0); } 15% { opacity: 0.9; } 100% { opacity: 0; transform: translate(14px, -150px); } }
+  @media (max-width: 700px) {
+    .sa-track { grid-template-columns: repeat(4, 1fr); row-gap: 12px; }
+    .sa-big { width: 64px; height: 64px; }
+    .sa-count { font-size: 1.6em; }
+  }
+  @media (prefers-reduced-motion: reduce) { .sa-embers i, .sa-big { animation: none; } }
+
   .cat-bar { text-align: center; margin: 0 auto 14px; }
   .cat-loading { text-align: center; color: #785a28; padding: 40px 10px; }
 </style>
@@ -435,6 +549,10 @@
       <div class="num" id="percent">0%</div>
       <div class="label">Fortschritt</div>
     </div>
+    <div class="stat-box">
+      <div class="num" id="anvil-count" style="color:#ff9a3c">0</div>
+      <div class="label">⚒ Stat Anvil</div>
+    </div>
   </div>
 
   <div class="progress-bar">
@@ -465,7 +583,8 @@
     <button class="action-btn" onclick="uncheckAll()">Zurücksetzen</button>
   </div>
   <p style="text-align:center;font-size:0.72em;color:#4caf50;margin-top:-8px;margin-bottom:14px;">
-    ✓ Dein Fortschritt wird nur in deinem Browser gespeichert
+    ✓ Dein Fortschritt wird nur in deinem Browser gespeichert<br>
+    ⚒ = Sieg mit Stat Anvil (antippen) · Datum in der Ecke antippen zum Ändern
   </p>
 
   <div class="grid" id="grid"></div>
@@ -484,7 +603,7 @@
       <button class="action-btn primary" id="admin-login-btn" onclick="doLogin()" style="display:none">Anmelden</button>
     </div>
     <div class="admin-row" id="admin-logged-row" style="display:none">
-      <span style="color:#4caf50;font-size:0.85em">✓ Eingeloggt – ein Klick auf einen Champion hakt ihn für alle ab</span>
+      <span style="color:#4caf50;font-size:0.85em">✓ Eingeloggt – Klick hakt ab · ⚒ = Stat Anvil · Datum antippen zum Ändern</span>
       <button class="action-btn" onclick="doLogout()">Abmelden</button>
     </div>
     <div class="admin-status" id="admin-status"></div>
@@ -507,6 +626,10 @@
       <div class="num" id="kiryu-percent">0%</div>
       <div class="label">Fortschritt</div>
     </div>
+    <div class="stat-box">
+      <div class="num" id="kiryu-anvil" style="color:#ff9a3c">0</div>
+      <div class="label">⚒ Stat Anvil</div>
+    </div>
   </div>
 
   <div class="progress-bar">
@@ -520,12 +643,15 @@
   <div class="grid" id="kiryu-grid"></div>
 </section>
 
-<div class="karim-shoutout"><strong>كريم جمعة</strong></div>
 
 <section class="tab-panel" id="tab-ach">
   <div class="ach-source">
     <button class="sort-btn active" id="ach-src-own" onclick="setAchSource('own')">Meine Liste</button>
     <button class="sort-btn" id="ach-src-kiryu" onclick="setAchSource('kiryu')">👑 Kiryu</button>
+  </div>
+  <div class="ach-source">
+    <button class="sort-btn active" id="ach-mode-all" onclick="setAchMode('all')">🏆 Alle Siege</button>
+    <button class="sort-btn" id="ach-mode-anvil" onclick="setAchMode('anvil')">⚒ Stat Anvil</button>
   </div>
   <div class="ach-summary" id="ach-summary"></div>
   <div id="ach-content"></div>
@@ -537,6 +663,25 @@
   </div>
   <div id="cat-game-root"><div class="cat-loading">Lade Yuumis Fischfabrik …</div></div>
 </section>
+
+<div class="karim-shoutout"><strong>كريم جمعة</strong></div>
+
+<div class="modal-overlay" id="date-overlay">
+  <div class="modal" role="dialog" aria-modal="true">
+    <p id="date-title" style="font-weight:700;font-size:1.05em"></p>
+    <input type="date" id="date-input" class="date-input">
+    <label class="date-anvil"><input type="checkbox" id="date-anvil"> <svg viewBox="0 0 48 48"><path fill="currentColor" d="M5 19C9 19 12 15 17 15H41V22H31C31 27 33 30 36 33V38H12V33C15 30 17 27 17 22H15C12 22 8 21 5 19Z"/></svg> Mit Stat Anvil gewonnen</label>
+    <div class="modal-btns">
+      <button class="action-btn" id="date-cancel">Abbrechen</button>
+      <button class="action-btn primary" id="date-ok">Speichern</button>
+    </div>
+  </div>
+</div>
+
+<div class="fab" id="fab">
+  <button id="mute-btn" onclick="toggleMute()" aria-label="Ton an oder aus" title="Ton an/aus">🔊</button>
+  <button id="nyan-btn" onclick="toggleNyan()" aria-label="Regenbogen-Katzen an oder aus" title="Regenbogen-Katzen an/aus" style="display:none">🌈</button>
+</div>
 
 <div id="cat-bg"></div>
 <div id="cat-layer"></div>
@@ -751,6 +896,74 @@ function save() {
   try { localStorage.setItem('lol_checked_v2', JSON.stringify([...checked])); } catch(e) {}
 }
 
+// ===== DATUM + STAT ANVIL =====
+// Pro abgehaktem Champion: { d: 'JJJJ-MM-TT', s: 1 }  (s = mit Stat Anvil gewonnen)
+const DETAILS_KEY = 'lol_details_v1';
+let details = {};          // eigene Liste
+let kiryuDetails = {};     // öffentliche Kiryu-Liste
+const ANVIL_FILL = '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M5 19C9 19 12 15 17 15H41V22H31C31 27 33 30 36 33V38H12V33C15 30 17 27 17 22H15C12 22 8 21 5 19Z"/><path d="M30 9l2-5M36 10l4-4M42 14l4-2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>';
+
+function pad2(n) { return (n < 10 ? '0' : '') + n; }
+function todayISO() {
+  const t = new Date();
+  return t.getFullYear() + '-' + pad2(t.getMonth() + 1) + '-' + pad2(t.getDate());
+}
+function fmtDateShort(iso) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+  return m ? m[3] + '.' + m[2] + '.' + m[1].slice(2) : '';
+}
+function fmtDateLong(iso) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+  return m ? m[3] + '.' + m[2] + '.' + m[1] : '';
+}
+// nur gültige Einträge für tatsächlich abgehakte Champions behalten
+function cleanDetails(det, set) {
+  const out = {};
+  if (!det || typeof det !== 'object') return out;
+  set.forEach(n => {
+    const x = det[n];
+    if (!x || typeof x !== 'object') return;
+    const e = {};
+    if (typeof x.d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x.d)) e.d = x.d;
+    if (x.s) e.s = 1;
+    if (e.d || e.s) out[n] = e;
+  });
+  return out;
+}
+function detailsSig(det) {
+  return Object.keys(det).sort().map(k => k + ':' + (det[k].d || '') + ':' + (det[k].s ? 1 : 0)).join('|');
+}
+function anvilSet(set, det) {
+  const out = new Set();
+  set.forEach(n => { if (det[n] && det[n].s) out.add(n); });
+  return out;
+}
+function saveDetails() {
+  try { localStorage.setItem(DETAILS_KEY, JSON.stringify(details)); } catch (e) {}
+}
+try {
+  const rawD = localStorage.getItem(DETAILS_KEY);
+  if (rawD) details = cleanDetails(JSON.parse(rawD), checked);
+} catch (e) {}
+
+// Datum + Amboss einer Karte aktualisieren (ro = nur ansehen)
+function updateCardExtras(div, name, set, det, ro) {
+  const on = set.has(name);
+  const d = det[name] || {};
+  div.classList.toggle('checked', on);
+  div.classList.toggle('anvil', on && !!d.s);
+  const av = div.querySelector('.canvil'), dt = div.querySelector('.cdate');
+  av.classList.toggle('on', !!d.s);
+  av.classList.toggle('ro', !!ro);
+  av.style.display = (ro && !d.s) ? 'none' : '';
+  av.title = d.s ? 'Mit Stat Anvil gewonnen' + (ro ? '' : ' (antippen zum Ändern)') : (ro ? '' : 'Mit Stat Anvil gewonnen? (antippen)');
+  dt.textContent = d.d ? fmtDateShort(d.d) : '–';
+  dt.classList.toggle('nodate', !d.d);
+  dt.classList.toggle('ro', !!ro);
+  dt.style.display = (ro && !d.d) ? 'none' : '';
+  dt.title = d.d ? fmtDateLong(d.d) + (ro ? '' : ' – antippen zum Ändern') : (ro ? '' : 'Datum eintragen');
+}
+
 function updateStats() {
   const n = checked.size;
   const total = champions.length;
@@ -759,11 +972,12 @@ function updateStats() {
   document.getElementById('percent').textContent = Math.round(n / total * 100) + '%';
   document.getElementById('progress-fill').style.width = (n / total * 100) + '%';
   document.getElementById('total-count').textContent = total;
+  document.getElementById('anvil-count').textContent = anvilSet(checked, details).size;
   checkNewAchievements();
 }
 
 function playYuumiSound(name) {
-  if (name !== 'Yuumi') return;
+  if (name !== 'Yuumi' || siteMuted) return;
   const audio = document.getElementById('yuumi-sound');
   if (!audio) return;
   audio.currentTime = 0;
@@ -793,6 +1007,7 @@ function unlockAudio() {
 }
 
 function playVictorySound() {
+  if (siteMuted) return;
   const a = document.getElementById('victory-sound');
   if (!a) return;
   victoryRequested = true;
@@ -817,12 +1032,12 @@ function toggle(name) {
   unlockAudio();
   playYuumiSound(name);
   const wasComplete = checked.size === champions.length;
-  if (checked.has(name)) checked.delete(name);
-  else checked.add(name);
-  save();
+  if (checked.has(name)) { checked.delete(name); delete details[name]; }
+  else { checked.add(name); details[name] = { d: todayISO() }; }
+  save(); saveDetails();
+  const el = document.querySelector(`#grid .champion[data-name="${CSS.escape(name)}"]`);
+  if (el) updateCardExtras(el, name, checked, details);
   updateStats();
-  const el = document.querySelector(`.champion[data-name="${CSS.escape(name)}"]`);
-  if (el) el.classList.toggle('checked', checked.has(name));
   if (!wasComplete && checked.size === champions.length) playVictorySound();
 }
 
@@ -895,11 +1110,68 @@ function render() {
 
 function makeCard(c) {
   const div = document.createElement('div');
-  div.className = 'champion' + (checked.has(c.name) ? ' checked' : '');
+  div.className = 'champion';
   div.setAttribute('data-name', c.name);
   div.onclick = () => toggle(c.name);
-  div.innerHTML = `<span class="role-dot" style="background:${roleColors[c.role]}" title="${c.role}"></span><span class="champ-name">${c.name}</span><div class="checkbox"></div>`;
+  div.innerHTML = `<span class="role-dot" style="background:${roleColors[c.role]}" title="${c.role}"></span><span class="champ-name">${c.name}</span><span class="canvil">${ANVIL_FILL}</span><div class="checkbox"></div><span class="cdate"></span>`;
+  div.querySelector('.canvil').onclick = (e) => { e.stopPropagation(); ownAnvil(c.name); };
+  div.querySelector('.cdate').onclick = (e) => { e.stopPropagation(); openDateEditor('own', c.name); };
+  updateCardExtras(div, c.name, checked, details);
   return div;
+}
+
+// Stat-Anvil-Haken in der eigenen Liste umschalten
+function ownAnvil(name) {
+  if (!checked.has(name)) return;
+  const d = details[name] || (details[name] = {});
+  if (d.s) delete d.s; else d.s = 1;
+  saveDetails();
+  const el = document.querySelector(`#grid .champion[data-name="${CSS.escape(name)}"]`);
+  if (el) updateCardExtras(el, name, checked, details);
+  updateStats();
+}
+
+// ===== Fenster zum Ändern von Datum + Stat Anvil =====
+let dateCtx = null;
+function openDateEditor(kind, name) {
+  const own = kind === 'own';
+  const set = own ? checked : kiryuChecked;
+  const det = own ? details : kiryuDetails;
+  if (!set.has(name)) return;
+  if (!own && !isAdmin) return;
+  dateCtx = { kind: kind, name: name };
+  const d = det[name] || {};
+  document.getElementById('date-title').textContent = name;
+  const inp = document.getElementById('date-input');
+  inp.max = todayISO();
+  inp.value = d.d || todayISO();
+  document.getElementById('date-anvil').checked = !!d.s;
+  document.getElementById('date-overlay').classList.add('open');
+}
+function closeDateEditor() {
+  document.getElementById('date-overlay').classList.remove('open');
+  dateCtx = null;
+}
+function saveDateEditor() {
+  if (!dateCtx) return;
+  const kind = dateCtx.kind, name = dateCtx.name;
+  const v = document.getElementById('date-input').value;
+  const wantAnvil = document.getElementById('date-anvil').checked;
+  const own = kind === 'own';
+  const det = own ? details : kiryuDetails;
+  const e = det[name] || (det[name] = {});
+  if (/^\d{4}-\d{2}-\d{2}$/.test(v) && v <= todayISO()) e.d = v;
+  if (wantAnvil) e.s = 1; else delete e.s;
+  closeDateEditor();
+  if (own) {
+    saveDetails();
+    const el = document.querySelector(`#grid .champion[data-name="${CSS.escape(name)}"]`);
+    if (el) updateCardExtras(el, name, checked, details);
+    updateStats();
+  } else {
+    renderKiryu();
+    scheduleSave();
+  }
 }
 
 async function checkAll() {
@@ -940,14 +1212,15 @@ async function uncheckAll() {
   if (!ok) return;
   if (!search && !roleFilter) {
     checked.clear();
+    details = {};
   } else {
     champions.filter(c => {
       if (search && !c.name.toLowerCase().includes(search)) return false;
       if (roleFilter && c.role !== roleFilter) return false;
       return true;
-    }).forEach(c => checked.delete(c.name));
+    }).forEach(c => { checked.delete(c.name); delete details[c.name]; });
   }
-  save(); updateStats(); render();
+  save(); saveDetails(); updateStats(); render();
 }
 
 
@@ -984,23 +1257,29 @@ async function loadKiryuProgress(fromTab) {
   // Die komplette Champion-Liste immer anzeigen.
   // progress.json bestimmt NUR, welche Champions grün abgehakt sind.
   kiryuChecked = new Set();
+  kiryuDetails = {};
   renderKiryu();
 
   try {
     let savedChampions = [];
+    let savedDetails = {};
     try {
       // bevorzugt direkt aus dem Repository (immer aktuell)
       if (!ghConfigured()) throw new Error('GitHub nicht eingerichtet');
-      savedChampions = (await ghRead()).list;
+      const cur = await ghRead();
+      savedChampions = cur.list;
+      savedDetails = cur.details;
     } catch (e) {
       // Ersatz: die ausgelieferte progress.json (kann bis zu ein paar Minuten alt sein)
       const response = await fetch('progress.json?ts=' + Date.now(), { cache: 'no-store' });
       if (!response.ok) throw new Error('progress.json nicht gefunden');
       const data = await response.json();
       savedChampions = Array.isArray(data.checked_champions) ? data.checked_champions : [];
+      savedDetails = cleanDetails(data.details, new Set(savedChampions));
     }
 
     kiryuChecked = new Set(savedChampions);
+    kiryuDetails = savedDetails;
     renderKiryu();
 
     // Sieges-Sound: einmal pro Besuch, wenn alle Champions abgehakt sind
@@ -1024,6 +1303,7 @@ function renderKiryu() {
   document.getElementById('kiryu-remaining').textContent = total - n;
   document.getElementById('kiryu-percent').textContent = Math.round(n / total * 100) + '%';
   document.getElementById('kiryu-progress-fill').style.width = (n / total * 100) + '%';
+  document.getElementById('kiryu-anvil').textContent = anvilSet(kiryuChecked, kiryuDetails).size;
 
   const grid = document.getElementById('kiryu-grid');
   grid.classList.toggle('admin-mode', isAdmin);
@@ -1045,14 +1325,18 @@ function renderKiryu() {
 
     group.sort((a,b) => a.name.localeCompare(b.name)).forEach(c => {
       const div = document.createElement('div');
-      div.className = 'champion' + (kiryuChecked.has(c.name) ? ' checked' : '');
+      div.className = 'champion';
+      div.setAttribute('data-name', c.name);
+      div.innerHTML = `<span class="role-dot" style="background:${roleColors[c.role]}" title="${c.role}"></span><span class="champ-name">${c.name}</span><span class="canvil">${ANVIL_FILL}</span><div class="checkbox"></div><span class="cdate"></span>`;
       if (isAdmin) {
         div.style.cursor = 'pointer';
         div.onclick = () => adminToggle(c.name);
+        div.querySelector('.canvil').onclick = (e) => { e.stopPropagation(); adminAnvil(c.name); };
+        div.querySelector('.cdate').onclick = (e) => { e.stopPropagation(); openDateEditor('kiryu', c.name); };
       } else {
         div.style.cursor = 'default';
       }
-      div.innerHTML = `<span class="role-dot" style="background:${roleColors[c.role]}" title="${c.role}"></span><span class="champ-name">${c.name}</span><div class="checkbox"></div>`;
+      updateCardExtras(div, c.name, kiryuChecked, kiryuDetails, !isAdmin);
       grid.appendChild(div);
     });
   });
@@ -1149,11 +1433,11 @@ async function ghRead() {
   const list = Array.isArray(data.checked_champions)
     ? data.checked_champions.filter(n => typeof n === 'string')
     : [];
-  return { list, data, sha: j.sha };
+  return { list, data, sha: j.sha, details: cleanDetails(data.details, new Set(list)) };
 }
 
 // komplette Liste ins Repository schreiben
-async function ghWrite(list) {
+async function ghWrite(list, det) {
   for (let attempt = 0; attempt < 3; attempt++) {
     let cur = { data: {}, sha: null };
     try { cur = await ghRead(); }
@@ -1161,6 +1445,7 @@ async function ghWrite(list) {
 
     const data = Object.assign({}, cur.data, {
       checked_champions: list,
+      details: det || {},
       updated: Math.floor(Date.now() / 1000)
     });
     const body = {
@@ -1247,9 +1532,19 @@ function adminToggle(name) {
   if (!isAdmin) return;
   unlockAudio();
   const wasComplete = kiryuChecked.size >= champions.length;
-  if (kiryuChecked.has(name)) kiryuChecked.delete(name); else kiryuChecked.add(name);
+  if (kiryuChecked.has(name)) { kiryuChecked.delete(name); delete kiryuDetails[name]; }
+  else { kiryuChecked.add(name); kiryuDetails[name] = { d: todayISO() }; }
   renderKiryu();
   if (!wasComplete && kiryuChecked.size >= champions.length) playVictorySound();
+  scheduleSave();
+}
+
+// Stat-Anvil-Haken eines Champions in der Kiryu-Liste umschalten (nur Admin)
+function adminAnvil(name) {
+  if (!isAdmin || !kiryuChecked.has(name)) return;
+  const d = kiryuDetails[name] || (kiryuDetails[name] = {});
+  if (d.s) delete d.s; else d.s = 1;
+  renderKiryu();
   scheduleSave();
 }
 
@@ -1266,8 +1561,9 @@ async function flushSave() {
   saveInFlight = true;
   dirty = false;
   const snapshot = [...kiryuChecked];
+  const detSnap = cleanDetails(kiryuDetails, kiryuChecked);
   try {
-    await ghWrite(snapshot);
+    await ghWrite(snapshot, detSnap);
     lastSaveAt = Date.now();
     setAdminStatus('✓ Gespeichert – für alle sichtbar');
   } catch (err) {
@@ -1306,9 +1602,11 @@ async function pollKiryu() {
     const cur = await ghRead();
     const list = cur.list;
     const wasComplete = kiryuChecked.size >= champions.length;
-    const same = list.length === kiryuChecked.size && list.every(n => kiryuChecked.has(n));
+    const same = list.length === kiryuChecked.size && list.every(n => kiryuChecked.has(n))
+                 && detailsSig(cur.details) === detailsSig(kiryuDetails);
     if (same) return;
     kiryuChecked = new Set(list);
+    kiryuDetails = cur.details;
     renderKiryu();
     if (!wasComplete && kiryuChecked.size >= champions.length) playVictorySound();
   } catch (e) {}
@@ -1387,6 +1685,48 @@ let catFlag = false;          // Merker, falls localStorage nicht geht
 let catEverywhere = false;
 let catTimer = null;
 
+// Stumm-Schalter (für alle Sounds) und Regenbogen-Katzen aus/an – werden gespeichert
+let siteMuted = false;
+let nyanOff = false;
+try {
+  siteMuted = localStorage.getItem('site_muted') === '1';
+  nyanOff = localStorage.getItem('nyan_off') === '1';
+} catch (e) {}
+
+function isSiteMuted() { return siteMuted; }
+
+function updateFab() {
+  const m = document.getElementById('mute-btn');
+  const n = document.getElementById('nyan-btn');
+  if (m) {
+    m.textContent = siteMuted ? '🔇' : '🔊';
+    m.classList.toggle('off', siteMuted);
+    m.title = siteMuted ? 'Ton einschalten' : 'Ton ausschalten';
+  }
+  if (n) {
+    n.classList.toggle('off', nyanOff);
+    n.classList.toggle('slash', nyanOff);
+    n.title = nyanOff ? 'Regenbogen-Katzen einschalten' : 'Regenbogen-Katzen ausschalten';
+  }
+}
+
+function toggleMute() {
+  siteMuted = !siteMuted;
+  try { localStorage.setItem('site_muted', siteMuted ? '1' : '0'); } catch (e) {}
+  if (siteMuted) {
+    ['yuumi-sound', 'victory-sound'].forEach(id => { const a = document.getElementById(id); if (a) a.pause(); });
+    victoryRequested = false;
+  }
+  updateFab();
+}
+
+function toggleNyan() {
+  nyanOff = !nyanOff;
+  try { localStorage.setItem('nyan_off', nyanOff ? '1' : '0'); } catch (e) {}
+  updateFab();
+  updateCats();
+}
+
 function catEarned(set) { return CAT_CHAMPS.every(n => set.has(n)); }
 
 function catUnlocked() {
@@ -1398,6 +1738,7 @@ function applyCatUnlock() {
   catFlag = true;
   try { catEverywhere = localStorage.getItem(CAT_EVERYWHERE_KEY) === '1'; } catch (e) {}
   document.getElementById('tab-cat-btn').style.display = '';
+  document.getElementById('nyan-btn').style.display = '';
   document.getElementById('cat-everywhere').checked = catEverywhere;
   updateCats();
 }
@@ -1409,7 +1750,7 @@ function setCatEverywhere(on) {
 }
 
 function updateCats() {
-  const want = catUnlocked() && (document.body.classList.contains('cat-mode') || catEverywhere);
+  const want = catUnlocked() && !nyanOff && (document.body.classList.contains('cat-mode') || catEverywhere);
   if (want && !catTimer) { spawnCat(); catTimer = setInterval(spawnCat, 1400); }
   if (!want && catTimer) {
     clearInterval(catTimer);
@@ -1441,7 +1782,7 @@ function openCatGame() {
   catGameLoading = true;
   const root = document.getElementById('cat-game-root');
   const sc = document.createElement('script');
-  sc.src = 'catgame.js?v=1';
+  sc.src = 'catgame.js?v=2';
   sc.onload = () => {
     catGameLoading = false;
     window.CatGame.init(root);
@@ -1455,9 +1796,62 @@ function openCatGame() {
 }
 
 function initCatMode() {
+  updateFab();
   document.getElementById('cat-bg').innerHTML =
     YUUMI_IMAGE ? '<img src="' + YUUMI_IMAGE + '" alt="">' : YUUMI_SVG;
   if (catUnlocked()) applyCatUnlock();
+}
+
+// ===== STAT ANVIL: Schmiede-Stufen =====
+ICONS.anvil = '<path d="M5 19C9 19 12 15 17 15H41V22H31C31 27 33 30 36 33V38H12V33C15 30 17 27 17 22H15C12 22 8 21 5 19Z"/><path d="M30 9l2-5M36 10l4-4M42 14l4-2"/>';
+const ANVIL_TRACK = [
+  { n: 1,   name: 'Erster Funke' },
+  { n: 5,   name: 'Hammerschlag' },
+  { n: 10,  name: 'Lehrling' },
+  { n: 25,  name: 'Geselle' },
+  { n: 50,  name: 'Schmied' },
+  { n: 100, name: 'Meisterschmied' },
+  { n: 150, name: 'Schmiedelegende' },
+  { n: 0,   name: 'Gott der Schmiede' }      // 0 = alle Champions
+];
+const SA_METAL = ['#8f96a3', '#cd7f32', '#d5dbe3', '#ffd24a', '#6dffc8', '#ff6b81', '#7fe3ff', '#ff7a2b'];
+let achMode = 'all';
+
+function anvilTrack(count) {
+  const total = champions.length;
+  return ANVIL_TRACK.map((t, k) => {
+    const need = t.n === 0 ? total : Math.min(t.n, total);
+    return { need: need, name: t.name, color: SA_METAL[k], on: count >= need };
+  });
+}
+
+function anvilHeroHtml(count, checkedCount, levels) {
+  const total = champions.length;
+  const next = levels.find(l => !l.on);
+  const left = next ? next.need - count : 0;
+  const pct = total ? count / total * 100 : 0;
+  const sub = checkedCount
+    ? 'Du hast ' + checkedCount + ' Champions abgehakt – davon ' + count + ' mit Stat Anvil.'
+    : 'Noch keine Champions abgehakt.';
+  return '<div class="sa-hero">' +
+    '<div class="sa-embers"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>' +
+    '<div class="sa-top">' +
+      '<div class="sa-big">' + emblem('anvil') + '</div>' +
+      '<div class="sa-info">' +
+        '<div class="sa-title">Stat Anvil</div>' +
+        '<div class="sa-count">' + count + ' <span>/ ' + total + ' Champions</span></div>' +
+        '<div class="sa-bar"><div style="width:' + pct + '%"></div></div>' +
+        '<div class="sa-next">' + (next
+          ? 'Nächste Stufe: <b>' + next.name + '</b> – noch ' + left + ' Champion' + (left === 1 ? '' : 's')
+          : '🔥 Alle Stufen geschmiedet!') + '</div>' +
+        '<div class="sa-next" style="margin-top:2px;opacity:.75">' + sub + '</div>' +
+      '</div>' +
+    '</div>' +
+    '<div class="sa-track">' + levels.map(l =>
+      '<div class="sa-medal' + (l.on ? ' on' : '') + '" style="--c:' + l.color + '" title="' + l.need + ' Champions mit Stat Anvil">' +
+      '<div class="sa-ring">' + emblem('anvil') + '</div><b>' + l.need + '</b><span>' + l.name + '</span></div>'
+    ).join('') + '</div>' +
+  '</div>';
 }
 
 let achSource = 'own';
@@ -1498,10 +1892,11 @@ function evalGroup(g, set) {
   return { total, done, levels };
 }
 
-function unlockedMap(set) {
+function unlockedMap(set, idp, lblp) {
+  idp = idp || ''; lblp = lblp || '';
   const map = new Map();
   achGroups().forEach(g => evalGroup(g, set).levels.forEach(l => {
-    if (l.on) map.set(g.id + ':' + l.pct, g.name + ' · ' + l.pct + ' %');
+    if (l.on) map.set(idp + g.id + ':' + l.pct, lblp + g.name + ' · ' + l.pct + ' %');
   }));
   return map;
 }
@@ -1518,10 +1913,15 @@ function showToast(text) {
 // Wird bei jeder Änderung der eigenen Liste aufgerufen (über updateStats)
 function checkNewAchievements() {
   const now = unlockedMap(checked);
+  const aSet = anvilSet(checked, details);
+  unlockedMap(aSet, 'sa:', 'Stat Anvil · ').forEach((v, k) => now.set(k, v));
+  anvilTrack(aSet.size).forEach(l => { if (l.on) now.set('sa:track:' + l.need, 'Stat Anvil · ' + l.name); });
   if (knownAch) {
     const fresh = [...now.keys()].filter(id => !knownAch.has(id));
     if (fresh.length) {
-      showToast('🏆 Achievement freigeschaltet: ' + now.get(fresh[fresh.length - 1]) +
+      const lastKey = fresh[fresh.length - 1];
+      showToast((lastKey.indexOf('sa:') === 0 ? '⚒ Stat-Anvil-Achievement: ' : '🏆 Achievement freigeschaltet: ') +
+                now.get(lastKey).replace(/^Stat Anvil · /, '') +
                 (fresh.length > 1 ? '  (+' + (fresh.length - 1) + ')' : ''));
     }
   }
@@ -1536,8 +1936,17 @@ function checkNewAchievements() {
 }
 
 function renderAch() {
-  const set = achSource === 'own' ? checked : kiryuChecked;
+  const isA = achMode === 'anvil';
+  const baseSet = achSource === 'own' ? checked : kiryuChecked;
+  const baseDet = achSource === 'own' ? details : kiryuDetails;
+  const set = isA ? anvilSet(baseSet, baseDet) : baseSet;
   let unlocked = 0, totalAch = 0, html = '', sec = '';
+  if (isA) {
+    const lv = anvilTrack(set.size);
+    unlocked += lv.filter(l => l.on).length;
+    totalAch += lv.length;
+    html += anvilHeroHtml(set.size, baseSet.size, lv);
+  }
   achGroups().forEach(g => {
     const ev = evalGroup(g, set);
     const on = ev.levels.filter(l => l.on).length;
@@ -1563,11 +1972,10 @@ function renderAch() {
         ).join('') +
       '</div></div>';
   });
-  // Spezial-Achievement: Katzen
+  // Spezial-Achievement: Katzen (nur bei „Alle Siege“)
   const catOn = catEarned(set);
-  unlocked += catOn ? 1 : 0;
-  totalAch += 1;
-  html += '<div class="ach-card cat-ach' + (catOn ? ' done' : '') + '">' +
+  if (!isA) { unlocked += catOn ? 1 : 0; totalAch += 1; }
+  if (!isA) html += '<div class="ach-card cat-ach' + (catOn ? ' done' : '') + '">' +
     '<div class="ach-head"><span class="ach-emblem" style="color:#ff9fd6">' + emblem('special:cat') + '</span>' +
     '<span class="ach-name">Katzen-Achievement</span><span class="ach-count">' + (catOn ? '✓' : '🔒') + '</span></div>' +
     '<div style="font-size:0.78em;color:#785a28;margin-bottom:10px;line-height:1.4">Hake alle ' + CAT_CHAMPS.length +
@@ -1575,14 +1983,22 @@ function renderAch() {
     (catUnlocked() ? '<button class="action-btn primary" onclick="switchTab(\'cat\')">🐱 Zum Katzen-Modus</button>' : '') +
     '</div>';
   if (sec) html += '</div>';
+  document.getElementById('ach-content').className = isA ? 'sa' : '';
   document.getElementById('ach-content').innerHTML = html;
   document.getElementById('ach-summary').innerHTML =
     '<strong>' + unlocked + '</strong> von ' + totalAch + ' Achievements freigeschaltet';
 }
 
+function setAchMode(m) {
+  achMode = m;
+  openAchievements();
+}
+
 async function openAchievements() {
   document.getElementById('ach-src-own').classList.toggle('active', achSource === 'own');
   document.getElementById('ach-src-kiryu').classList.toggle('active', achSource === 'kiryu');
+  document.getElementById('ach-mode-all').classList.toggle('active', achMode === 'all');
+  document.getElementById('ach-mode-anvil').classList.toggle('active', achMode === 'anvil');
   if (achSource === 'kiryu') await loadKiryuProgress();
   renderAch();
 }
@@ -1591,6 +2007,11 @@ function setAchSource(src) {
   achSource = src;
   openAchievements();
 }
+
+document.getElementById('date-ok').onclick = saveDateEditor;
+document.getElementById('date-cancel').onclick = closeDateEditor;
+document.getElementById('date-overlay').onclick = (e) => { if (e.target.id === 'date-overlay') closeDateEditor(); };
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && dateCtx) closeDateEditor(); });
 
 loadKiryuProgress();
 checkAdmin();
