@@ -1,11 +1,15 @@
 {
   "checked_champions": [
-    "Xerath"
+    "Xerath",
+    "Gwen"
   ],
   "details": {
     "Xerath": {
       "d": "2026-12-14"
+    },
+    "Gwen": {
+      "d": "2026-12-14"
     }
   },
-  "updated": 1797277620
+  "updated": 1797283222
 }
