@@ -2,566 +2,585 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LoL Champions Checkliste</title>
+<script>(function(){var m="arena";try{m=localStorage.getItem("site_mode")||"arena";var h=(location.hash||"").toLowerCase();if(h.indexOf("aram")>-1)m="aram";else if(h.indexOf("arena")>-1)m="arena";}catch(e){}document.documentElement.setAttribute("data-mode",m==="aram"?"aram":"arena");})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Arena Dedication – LoL Champions Checkliste</title>
+<meta name="description" content="Arena Dedication: Deine LoL-Champions-Checkliste. Hake jeden Champion mit Platz 1 in Arena ab, halte Datum und Stat-Anvil-Siege fest und sammle Achievements.">
+<meta name="theme-color" content="#0a0a14">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Arena Dedication">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Arena Dedication">
+<meta property="og:title" content="Arena Dedication – LoL Champions Checkliste">
+<meta property="og:description" content="Hake jeden Champion mit Platz 1 in Arena ab – mit Datum, Stat-Anvil-Siegen und Achievements.">
+<meta property="og:url" content="https://arenadedication.de/">
+<meta property="og:image" content="https://arenadedication.de/logo.PNG">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" href="logo.PNG">
+<link rel="apple-touch-icon" href="logo.PNG">
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: 'Segoe UI', sans-serif;
-    background: #0a0a14;
-    color: #c8aa6e;
-    min-height: 100vh;
-    padding: 20px;
-  }
-  h1 {
-    text-align: center;
-    font-size: 2em;
-    color: #c8aa6e;
-    text-shadow: 0 0 20px #c8aa6e66;
-    margin-bottom: 4px;
-    letter-spacing: 2px;
-  }
-  .subtitle {
-    text-align: center;
-    color: #785a28;
-    margin-bottom: 18px;
-    font-size: 0.85em;
-    letter-spacing: 1px;
-  }
-  .stats {
-    display: flex;
-    gap: 12px;
-    justify-content: center;
-    margin-bottom: 14px;
-    flex-wrap: wrap;
-  }
-  .stat-box {
-    background: #0d1117;
-    border: 1px solid #2a1e0e;
-    border-radius: 8px;
-    padding: 8px 18px;
-    text-align: center;
-    min-width: 100px;
-  }
-  .stat-box .num { font-size: 1.6em; font-weight: bold; color: #c8aa6e; }
-  .stat-box .label { font-size: 0.7em; color: #785a28; text-transform: uppercase; letter-spacing: 1px; }
-  .progress-bar {
-    width: 100%;
-    max-width: 600px;
-    margin: 0 auto 18px;
-    background: #1a1208;
-    border-radius: 10px;
-    height: 10px;
-    border: 1px solid #2a1e0e;
-    overflow: hidden;
-  }
-  .progress-fill {
-    height: 100%;
-    background: linear-gradient(90deg, #785a28, #c8aa6e);
-    border-radius: 10px;
-    transition: width 0.3s;
-  }
-  .controls {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    justify-content: center;
-    align-items: center;
-    margin-bottom: 18px;
-  }
-  input[type="text"] {
-    padding: 7px 13px;
-    border-radius: 6px;
-    border: 1px solid #2a1e0e;
-    background: #0d1117;
-    color: #c8aa6e;
-    font-size: 0.9em;
-    width: 220px;
-    outline: none;
-  }
-  input[type="text"]::placeholder { color: #3a2e1a; }
-  input[type="text"]:focus { border-color: #785a28; }
-  select {
-    padding: 7px 13px;
-    border-radius: 6px;
-    border: 1px solid #2a1e0e;
-    background: #0d1117;
-    color: #c8aa6e;
-    font-size: 0.9em;
-    outline: none;
-    cursor: pointer;
-  }
-  .sort-btns { display: flex; gap: 4px; }
-  .sort-btn {
-    padding: 7px 14px;
-    border-radius: 6px;
-    border: 1px solid #2a1e0e;
-    background: #0d1117;
-    color: #785a28;
-    font-size: 0.85em;
-    cursor: pointer;
-    transition: all 0.15s;
-  }
-  .sort-btn.active { border-color: #c8aa6e; color: #c8aa6e; background: #1a1208; }
-  .sort-btn:hover { border-color: #785a28; color: #c8aa6e; }
-  .action-btn {
-    padding: 7px 14px;
-    border-radius: 6px;
-    border: 1px solid #2a1e0e;
-    background: #0d1117;
-    color: #785a28;
-    font-size: 0.85em;
-    cursor: pointer;
-    transition: all 0.15s;
-  }
-  .action-btn:hover { border-color: #785a28; color: #c8aa6e; background: #1a1208; }
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
-    gap: 7px;
-    max-width: 1400px;
-    margin: 0 auto;
-  }
-  .section-header {
-    grid-column: 1 / -1;
-    font-size: 0.72em;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    padding: 6px 2px 4px;
-    border-bottom: 1px solid #1a1208;
-    margin-top: 6px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .section-header .dot {
-    width: 8px; height: 8px;
-    border-radius: 50%;
-    flex-shrink: 0;
-  }
-  .champion {
-    background: #0d1117;
-    border: 1px solid #1a1208;
-    border-radius: 7px;
-    padding: 9px 11px;
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    cursor: pointer;
-    transition: all 0.12s;
-    user-select: none;
-  }
-  .champion:hover { border-color: #3a2e1a; background: #111520; }
-  .champion.checked { background: #0a150a; border-color: #1a401a; }
-  .champion.checked .champ-name { color: #4caf50; }
-  .role-dot {
-    width: 7px; height: 7px;
-    border-radius: 50%;
-    flex-shrink: 0;
-  }
-  .checkbox {
-    width: 17px; height: 17px;
-    border: 1.5px solid #3a2e1a;
-    border-radius: 4px;
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #0a0a14;
-    margin-left: auto;
-    transition: all 0.12s;
-  }
-  .champion.checked .checkbox { background: #1a401a; border-color: #4caf50; }
-  .checkbox::after {
-    content: '✓';
-    color: #4caf50;
-    font-size: 11px;
-    opacity: 0;
-    transition: opacity 0.1s;
-  }
-  .champion.checked .checkbox::after { opacity: 1; }
-  .champ-name {
-    font-size: 0.83em;
-    color: #c8aa6e;
-    font-weight: 500;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    flex: 1;
-  }
-  .no-results {
-    grid-column: 1 / -1;
-    text-align: center;
-    color: #3a2e1a;
-    padding: 40px;
-    font-size: 0.9em;
-  }
+/* =====================================================================
+   Arena Dedication – Design-System v2
+   ===================================================================== */
+:root {
+  --bg: #0a0a14;
+  --surface: rgba(255, 255, 255, 0.035);
+  --surface-2: rgba(255, 255, 255, 0.065);
+  --line: rgba(200, 170, 110, 0.16);
+  --line-strong: rgba(200, 170, 110, 0.38);
+  --text: #ece5d3;
+  --muted: #a99b78;
+  --faint: #6f6347;
+  --gold: #c8aa6e;
+  --gold-2: #f0d9a0;
+  --green: #4caf50;
+  --pink: #ff9fd6;
+  --orange: #ff8a2b;
+  --danger: #e0766b;
+  --radius: 16px;
+  --shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+  --header-h: 62px;
+  --nav-h: 66px;
+  --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { color-scheme: dark; -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scrollbar-color: #4a3f27 transparent; }
+body {
+  font-family: var(--font); background: var(--bg); color: var(--text);
+  min-height: 100vh; line-height: 1.5; overflow-x: hidden;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+body::before {
+  content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(900px 520px at 88% -8%, rgba(120, 90, 200, 0.16), transparent 60%),
+    radial-gradient(800px 480px at -8% 6%, rgba(200, 170, 110, 0.10), transparent 55%),
+    radial-gradient(700px 500px at 50% 112%, rgba(40, 110, 120, 0.10), transparent 60%);
+}
+body.cat-mode::before { background: radial-gradient(circle at 75% 85%, #2b1a45 0%, #0a0a14 62%); }
+a { color: var(--gold); }
+button { font-family: inherit; }
+:focus-visible { outline: 2px solid var(--gold-2); outline-offset: 2px; border-radius: 8px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: -999px; top: 8px; z-index: 3000; padding: 8px 14px; border-radius: 10px; background: var(--gold); color: #1a1208; font-weight: 700; }
+.skip:focus { left: 8px; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+main.wrap { padding-bottom: 36px; }
+.muted { color: var(--muted); }
 
+/* ---------- Kopfleiste ---------- */
+.topbar { position: sticky; top: 0; z-index: 80; padding-top: env(safe-area-inset-top); }
+.topbar::before {
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  background: rgba(10, 10, 20, 0.72); border-bottom: 1px solid var(--line);
+  -webkit-backdrop-filter: blur(16px) saturate(1.3); backdrop-filter: blur(16px) saturate(1.3);
+}
+.topbar-in { max-width: 1240px; margin: 0 auto; height: var(--header-h); display: flex; align-items: center; gap: 14px; padding: 0 20px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--gold-2); font-weight: 800; letter-spacing: 0.2px; white-space: nowrap; }
+.brand-logo { width: 36px; height: 36px; border-radius: 10px; object-fit: cover; box-shadow: 0 0 0 1px var(--line-strong); }
+.brand-name b { color: var(--gold); font-weight: 800; }
+.top-tabs { display: flex; gap: 4px; margin: 0 auto; }
+.tab-btn {
+  display: flex; align-items: center; gap: 8px; padding: 9px 15px; border-radius: 999px;
+  border: 1px solid transparent; background: transparent; color: var(--muted);
+  font-weight: 650; font-size: 0.9rem; cursor: pointer; transition: color 0.15s, background 0.15s, border-color 0.15s;
+  -webkit-tap-highlight-color: transparent; white-space: nowrap;
+}
+.tab-btn:hover { color: var(--text); background: var(--surface); }
+.tab-btn.active { color: var(--gold-2); background: rgba(200, 170, 110, 0.13); border-color: var(--line-strong); }
+.tab-btn .ti { font-size: 1.05rem; line-height: 1; }
+.actions { display: flex; gap: 8px; margin-left: auto; }
+.top-tabs + .actions { margin-left: 0; }
+.icon-btn {
+  position: relative; width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--line);
+  background: var(--surface); color: var(--gold-2); font-size: 1.1rem; line-height: 1; cursor: pointer; padding: 0;
+  display: inline-flex; align-items: center; justify-content: center; transition: background 0.15s, border-color 0.15s;
+  -webkit-tap-highlight-color: transparent;
+}
+.icon-btn:hover { background: var(--surface-2); border-color: var(--line-strong); }
+.icon-btn.sm { width: 34px; height: 34px; border-radius: 10px; font-size: 0.95rem; }
+.icon-btn.off { color: var(--danger); border-color: rgba(224, 118, 107, 0.45); }
+#nyan-btn.off::after { content: ''; position: absolute; left: 8px; right: 8px; top: 50%; height: 3px; border-radius: 2px; background: #ff6b6b; transform: rotate(-45deg); }
+.pop-wrap { position: relative; }
+.popover {
+  position: absolute; top: calc(100% + 10px); right: 0; width: 270px; padding: 14px; z-index: 120;
+  border-radius: 16px; background: rgba(18, 16, 28, 0.97); border: 1px solid var(--line-strong); box-shadow: var(--shadow);
+  animation: popin 0.15s ease-out;
+}
+.popover[hidden] { display: none; }
+@keyframes popin { from { opacity: 0; transform: translateY(-6px) scale(0.98); } to { opacity: 1; transform: none; } }
+.pop-title { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+.vol-row { display: flex; align-items: center; gap: 10px; }
+.vol-row output { min-width: 46px; text-align: right; font-variant-numeric: tabular-nums; font-size: 0.85rem; color: var(--gold-2); }
+.pop-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; }
+input[type="range"] {
+  -webkit-appearance: none; appearance: none; flex: 1; min-width: 0; height: 6px; border-radius: 6px; outline: none; cursor: pointer;
+  background: linear-gradient(90deg, var(--gold) var(--p, 50%), rgba(255, 255, 255, 0.14) var(--p, 50%));
+}
+input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; border-radius: 50%; background: var(--gold-2); border: 3px solid #1a1208; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55); }
+input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: var(--gold-2); border: 3px solid #1a1208; }
+
+/* ---------- Seiten-Kopf, Kennzahlen ---------- */
+.page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 30px 0 18px; }
+h1 { font-size: clamp(1.6rem, 1.2rem + 1.8vw, 2.3rem); font-weight: 800; letter-spacing: -0.015em; color: #fff; line-height: 1.15; }
+.subtitle { color: var(--muted); font-size: 0.92rem; margin-top: 4px; }
+.live { display: inline-flex; align-items: center; gap: 7px; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; color: #7ddc8a; padding: 5px 11px; border-radius: 999px; background: rgba(76, 175, 80, 0.1); border: 1px solid rgba(76, 175, 80, 0.3); }
+.live i { width: 7px; height: 7px; border-radius: 50%; background: var(--green); animation: livepulse 2s infinite; }
+@keyframes livepulse { 0% { box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.6); } 70% { box-shadow: 0 0 0 8px rgba(76, 175, 80, 0); } 100% { box-shadow: 0 0 0 0 rgba(76, 175, 80, 0); } }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin-bottom: 14px; }
+.stat-box { display: flex; flex-direction: column; justify-content: center; padding: 14px 16px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); min-width: 0; }
+.stat-box .num { font-size: 1.75rem; font-weight: 800; color: #fff; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.stat-box .label { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+.stat-box .num.orange { color: #ff9a3c; }
+.stat-box.ring-box { flex-direction: row; align-items: center; gap: 12px; }
+.ring { position: relative; width: 46px; height: 46px; flex: 0 0 auto; }
+.ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring circle { fill: none; stroke-width: 3.6; }
+.ring .rb { stroke: rgba(255, 255, 255, 0.09); }
+.ring .rf { stroke: var(--gold); stroke-linecap: round; transition: stroke-dasharray 0.5s ease; filter: drop-shadow(0 0 3px rgba(200, 170, 110, 0.6)); }
+.progress-bar { height: 7px; border-radius: 7px; background: rgba(255, 255, 255, 0.07); overflow: hidden; margin-bottom: 18px; }
+.progress-fill { height: 100%; border-radius: 7px; background: linear-gradient(90deg, #8a6a2c, var(--gold), var(--gold-2)); box-shadow: 0 0 12px rgba(200, 170, 110, 0.5); transition: width 0.4s ease; }
+
+/* ---------- Werkzeugleiste ---------- */
+.controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
+.search { position: relative; flex: 1 1 240px; min-width: 200px; max-width: 420px; }
+.search .si { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); opacity: 0.55; pointer-events: none; font-size: 0.95rem; }
+.search .clear { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 30px; height: 30px; border-radius: 50%; border: 0; background: transparent; color: var(--muted); cursor: pointer; font-size: 0.9rem; }
+.search .clear:hover { color: var(--text); background: var(--surface-2); }
+.search input:placeholder-shown ~ .clear { display: none; }
+input[type="text"], input[type="password"], select, .date-input, textarea {
+  font-family: inherit; font-size: 16px; color: var(--text); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 12px; outline: none; transition: border-color 0.15s, background 0.15s;
+}
+input[type="text"], input[type="password"] { width: 100%; padding: 11px 14px; }
+.search input[type="text"] { padding: 11px 38px 11px 38px; }
+input::placeholder, textarea::placeholder { color: var(--faint); }
+input[type="text"]:focus, input[type="password"]:focus, select:focus, textarea:focus, .date-input:focus { border-color: var(--gold); background: var(--surface-2); }
+select {
+  -webkit-appearance: none; appearance: none; padding: 11px 36px 11px 14px; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a99b78' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 11px center; background-size: 16px;
+}
+select option { background: #15121f; color: var(--text); }
+.sort-btns, .ach-source { display: inline-flex; gap: 2px; padding: 3px; border-radius: 13px; background: var(--surface); border: 1px solid var(--line); }
+.sort-btn { padding: 8px 14px; border-radius: 10px; border: 0; background: transparent; color: var(--muted); font-weight: 650; font-size: 0.85rem; cursor: pointer; transition: background 0.15s, color 0.15s; -webkit-tap-highlight-color: transparent; }
+.sort-btn:hover { color: var(--text); }
+.sort-btn.active { background: rgba(200, 170, 110, 0.18); color: var(--gold-2); }
+.action-btn {
+  padding: 10px 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--text);
+  font-weight: 650; font-size: 0.88rem; cursor: pointer; transition: background 0.15s, border-color 0.15s, transform 0.1s;
+  -webkit-tap-highlight-color: transparent;
+}
+.action-btn:hover { background: var(--surface-2); border-color: var(--line-strong); }
+.action-btn:active { transform: scale(0.98); }
+.action-btn.primary { background: linear-gradient(180deg, #dcc085, #b8975a); color: #1a1208; border-color: transparent; }
+.action-btn.primary:hover { filter: brightness(1.08); }
+.action-btn.danger { color: #ff9d93; border-color: rgba(224, 118, 107, 0.35); }
+.action-btn.danger:hover { background: rgba(224, 118, 107, 0.12); }
+.action-btn.sm { padding: 7px 12px; font-size: 0.8rem; }
+.hint { display: flex; flex-wrap: wrap; gap: 6px 16px; color: var(--muted); font-size: 0.8rem; margin: 2px 0 14px; }
+.hint span { white-space: nowrap; }
+
+/* ---------- Champion-Karten ---------- */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; }
+.section-header {
+  grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; margin: 24px 2px 4px;
+  font-size: 0.78rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+}
+.section-header::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+.section-header .dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+.section-header .cnt { color: var(--faint); font-weight: 600; letter-spacing: 0.04em; font-size: 0.95em; }
+.champion {
+  position: relative; display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 10px 12px;
+  border-radius: 13px; background: var(--surface); border: 1px solid var(--line); cursor: pointer; user-select: none; -webkit-user-select: none;
+  transition: transform 0.12s, background 0.15s, border-color 0.15s, box-shadow 0.15s; -webkit-tap-highlight-color: transparent;
+}
+.champion:hover { background: var(--surface-2); border-color: var(--line-strong); }
+.champion:active { transform: scale(0.985); }
+.champion.checked { background: linear-gradient(180deg, rgba(76, 175, 80, 0.15), rgba(76, 175, 80, 0.07)); border-color: rgba(76, 175, 80, 0.5); }
+.champion.checked .champ-name { color: #93e397; }
+.role-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.05); }
+.champ-name { flex: 1; min-width: 0; font-size: 0.9rem; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.checkbox { width: 19px; height: 19px; flex-shrink: 0; border-radius: 6px; border: 1.5px solid rgba(200, 170, 110, 0.4); background: rgba(0, 0, 0, 0.25); display: flex; align-items: center; justify-content: center; transition: all 0.15s; }
+.checkbox::after { content: '✓'; color: #fff; font-size: 12px; font-weight: 800; opacity: 0; transform: scale(0.5); transition: all 0.15s; }
+.champion.checked .checkbox { background: linear-gradient(180deg, #58bb5c, #3c9a41); border-color: #58bb5c; box-shadow: 0 0 10px rgba(76, 175, 80, 0.45); }
+.champion.checked .checkbox::after { opacity: 1; transform: scale(1); }
+.no-results { grid-column: 1 / -1; text-align: center; color: var(--muted); padding: 50px 10px; }
+.no-results::before { content: '🔍'; display: block; font-size: 2rem; margin-bottom: 8px; opacity: 0.6; }
+#kiryu-grid.admin-mode .champion:hover { border-color: var(--gold); }
+
+/* ---------- Tabs, Admin ---------- */
+.tab-panel { display: none; }
+.tab-panel.active { display: block; animation: fadeup 0.28s ease-out; }
+@keyframes fadeup { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.admin-box { padding: 14px 16px; margin-bottom: 14px; border-radius: var(--radius); background: var(--surface); border: 1px dashed var(--line-strong); }
+.admin-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.admin-row input { width: min(260px, 100%); }
+.admin-label { font-weight: 650; font-size: 0.9rem; margin-right: auto; }
+.admin-ok { color: #7ddc8a; font-size: 0.85rem; margin-right: auto; }
+.admin-status { margin-top: 8px; font-size: 0.8rem; color: var(--muted); min-height: 1em; }
+
+/* ---------- Achievements ---------- */
+.ach-controls { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 14px; }
+.ach-summary { text-align: center; color: var(--muted); font-size: 0.9rem; margin-bottom: 16px; }
+.ach-summary strong { color: var(--gold-2); font-size: 1.3em; }
+.ach-section { max-width: 1400px; margin: 26px auto 10px; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+.ach-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 12px; max-width: 1400px; margin: 0 auto; }
+.ach-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; }
+.ach-card.done { border-color: var(--line-strong); box-shadow: 0 0 22px rgba(200, 170, 110, 0.12); }
+.ach-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.ach-name { flex: 1; font-weight: 700; font-size: 0.95rem; }
+.ach-count { font-size: 0.78rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.ach-emblem { width: 30px; height: 30px; flex-shrink: 0; display: flex; }
+.ach-emblem svg, .ach-emblem img { width: 100%; height: 100%; object-fit: contain; }
+.ach-bar { height: 6px; border-radius: 6px; background: rgba(255, 255, 255, 0.08); overflow: hidden; margin-bottom: 12px; }
+.ach-bar > div { height: 100%; border-radius: 6px; background: linear-gradient(90deg, #8a6a2c, var(--gold-2)); transition: width 0.3s; }
+.ach-badges { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.badge { text-align: center; padding: 8px 2px 6px; border-radius: 12px; background: rgba(0, 0, 0, 0.22); border: 1px solid var(--line); opacity: 0.4; filter: grayscale(1); transition: all 0.2s; }
+.badge.on { opacity: 1; filter: none; border-color: var(--line-strong); background: rgba(200, 170, 110, 0.08); }
+.badge.t25 { --c: #cd7f32; } .badge.t50 { --c: #d5dbe3; } .badge.t75 { --c: #ffd24a; } .badge.t100 { --c: #6be4ff; }
+.badge .medal { width: 42px; height: 42px; margin: 0 auto 4px; border-radius: 50%; border: 2px solid var(--c); color: var(--c); background: radial-gradient(circle at 50% 30%, #261d10, #0a0a14); display: flex; align-items: center; justify-content: center; }
+.badge .medal svg, .badge .medal img { width: 24px; height: 24px; object-fit: contain; }
+.badge.on .medal { box-shadow: 0 0 12px color-mix(in srgb, var(--c) 50%, transparent); }
+.badge.t100.on .medal { box-shadow: 0 0 18px var(--c); }
+.badge .pct { font-size: 0.68rem; font-weight: 700; color: var(--c, var(--gold)); }
+.ach-card.cat-ach.done { border-color: var(--pink); box-shadow: 0 0 22px rgba(255, 159, 214, 0.18); }
+
+/* ---------- Katzen-Modus ---------- */
+.cat-bar { display: flex; justify-content: center; margin-bottom: 14px; }
+.cat-switch { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 0.85rem; cursor: pointer; user-select: none; }
+.cat-switch input { accent-color: var(--pink); width: 17px; height: 17px; }
+.cat-loading { text-align: center; color: var(--muted); padding: 50px 10px; }
+body.cat-mode #cat-bg { display: block; }
+#cat-bg { display: none; position: fixed; right: -2vw; bottom: -2vh; width: min(78vw, 560px); opacity: 0.16; z-index: -1; pointer-events: none; }
+#cat-bg svg, #cat-bg img { width: 100%; height: auto; display: block; }
+
+/* ---------- Fenster, Hinweise ---------- */
+.modal-overlay { position: fixed; inset: 0; z-index: 1000; display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(5, 5, 12, 0.7); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.modal-overlay.open { display: flex; animation: fadein 0.18s ease-out; }
+@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+.modal { width: 100%; max-width: 380px; padding: 24px; text-align: center; border-radius: 22px; background: rgba(20, 17, 30, 0.98); border: 1px solid var(--line-strong); box-shadow: var(--shadow); animation: modalin 0.22s ease-out; }
+@keyframes modalin { from { opacity: 0; transform: translateY(14px) scale(0.98); } to { opacity: 1; transform: none; } }
+.modal p { line-height: 1.5; margin-bottom: 18px; }
+.modal-btns { display: flex; gap: 10px; justify-content: center; }
+.modal.sheet { max-width: 520px; max-height: 88vh; padding: 0; text-align: left; display: flex; flex-direction: column; overflow: hidden; }
+.sheet-head { display: flex; align-items: center; justify-content: space-between; padding: 18px 22px 12px; border-bottom: 1px solid var(--line); }
+.sheet-head h2 { font-size: 1.15rem; }
+.sheet-body { overflow-y: auto; padding: 6px 22px 22px; -webkit-overflow-scrolling: touch; }
+.sheet-body h3 { font-size: 0.74rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin: 20px 0 6px; }
+.sheet-body p { margin-bottom: 10px; font-size: 0.85rem; line-height: 1.55; }
+.set-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.set-row b { font-size: 0.92rem; }
+.set-row small { display: block; color: var(--muted); font-size: 0.78rem; }
+.switch { position: relative; width: 48px; height: 28px; flex: 0 0 auto; border-radius: 14px; border: 1px solid var(--line-strong); background: rgba(255, 255, 255, 0.07); cursor: pointer; transition: background 0.15s, border-color 0.15s; }
+.switch::after { content: ''; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: var(--muted); transition: left 0.15s, background 0.15s; }
+.switch[aria-checked="true"] { background: rgba(200, 170, 110, 0.28); border-color: var(--gold); }
+.switch[aria-checked="true"]::after { left: 23px; background: var(--gold-2); }
+.btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+textarea { width: 100%; min-height: 76px; padding: 10px; font-size: 0.78rem; word-break: break-all; resize: vertical; }
+.date-input { width: 100%; padding: 11px 14px; margin-bottom: 14px; }
+.toast {
+  position: fixed; left: 50%; bottom: 26px; z-index: 1100; max-width: 90vw; padding: 11px 20px; text-align: center; font-size: 0.88rem;
+  color: var(--gold-2); background: rgba(24, 20, 12, 0.94); border: 1px solid var(--line-strong); border-radius: 999px; box-shadow: var(--shadow);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  opacity: 0; pointer-events: none; transform: translate(-50%, 24px); transition: opacity 0.3s, transform 0.3s;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.to-top {
+  position: fixed; right: 18px; bottom: 22px; z-index: 70; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line-strong);
+  background: rgba(20, 17, 30, 0.9); color: var(--gold-2); font-size: 1.2rem; cursor: pointer; box-shadow: var(--shadow);
+  opacity: 0; pointer-events: none; transform: translateY(10px); transition: opacity 0.2s, transform 0.2s; -webkit-tap-highlight-color: transparent;
+}
+.to-top.show { opacity: 1; pointer-events: auto; transform: none; }
+
+/* ---------- Fußzeile ---------- */
+.site-footer { border-top: 1px solid var(--line); margin-top: 24px; padding: 26px 0 30px; color: var(--muted); font-size: 0.78rem; line-height: 1.6; text-align: center; }
+.site-footer .links { margin-top: 10px; display: flex; gap: 12px; justify-content: center; align-items: center; flex-wrap: wrap; }
+.site-footer a { color: var(--gold); text-decoration: none; }
+.site-footer a:hover { text-decoration: underline; }
+.credit { color: var(--gold-2); font-weight: 700; }
+
+/* ---------- Handy: Navigation unten ---------- */
+@media (max-width: 760px) {
+  body { padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom)); }
+  .topbar-in { padding: 0 14px; gap: 10px; }
+  .wrap { padding: 0 14px; }
   .top-tabs {
-    display: flex;
-    justify-content: center;
-    gap: 8px;
-    margin: 0 auto 18px;
-    flex-wrap: wrap;
+    position: fixed; left: 0; right: 0; bottom: 0; margin: 0; z-index: 85; justify-content: space-around; gap: 0;
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); background: rgba(10, 10, 20, 0.9);
+    border-top: 1px solid var(--line); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
   }
-  .tab-btn {
-    padding: 9px 16px;
-    border-radius: 8px;
-    border: 1px solid #2a1e0e;
-    background: #0d1117;
-    color: #785a28;
-    cursor: pointer;
-    font-weight: 600;
-    transition: all 0.15s;
-  }
-  .tab-btn:hover { border-color: #785a28; color: #c8aa6e; }
-  .tab-btn.active {
-    border-color: #c8aa6e;
-    color: #c8aa6e;
-    background: #1a1208;
-    box-shadow: 0 0 14px #c8aa6e22;
-  }
-  .tab-panel { display: none; }
-  .tab-panel.active { display: block; }
-  .kiryu-banner {
-    max-width: 720px;
-    margin: 0 auto 14px;
-    padding: 12px 16px;
-    border: 1px solid #2a1e0e;
-    background: #0d1117;
-    border-radius: 10px;
-    text-align: center;
-    color: #785a28;
-    font-size: 0.82em;
-  }
-  .kiryu-banner strong { color: #c8aa6e; }
+  .tab-btn { flex: 1; flex-direction: column; gap: 2px; padding: 7px 4px; border-radius: 14px; font-size: 0.68rem; }
+  .tab-btn .ti { font-size: 1.3rem; }
+  .actions, .top-tabs + .actions { margin-left: auto; }
+  .page-head { margin-top: 22px; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .stat-box.ring-box { grid-column: span 2; }
+  .grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .toast { bottom: calc(var(--nav-h) + 16px + env(safe-area-inset-bottom)); }
+  .to-top { bottom: calc(var(--nav-h) + 14px + env(safe-area-inset-bottom)); right: 14px; }
+  .modal-overlay { align-items: flex-end; padding: 0; }
+  .modal { max-width: none; border-radius: 24px 24px 0 0; padding-bottom: calc(24px + env(safe-area-inset-bottom)); animation: sheetin 0.26s ease-out; }
+  .modal.sheet { max-height: 90vh; padding-bottom: 0; }
+  .sheet-body { padding-bottom: calc(22px + env(safe-area-inset-bottom)); }
+  @keyframes sheetin { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+}
+@media (max-width: 380px) { .brand-name { display: none; } }
 
+/* ---------- Weniger Bewegung ---------- */
+html.reduce-motion *, html.reduce-motion *::before, html.reduce-motion *::after {
+  animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important;
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .tab-panel.active { animation: none; } }
 
-  .admin-box {
-    max-width: 720px;
-    margin: 0 auto 14px;
-    padding: 12px;
-    border: 1px solid #2a1e0e;
-    background: #0d1117;
-    border-radius: 10px;
-  }
-  .admin-row {
-    display: flex;
-    gap: 8px;
-    justify-content: center;
-    flex-wrap: wrap;
-    align-items: center;
-  }
-  .admin-row input {
-    width: min(240px, 100%);
-  }
-  .admin-status {
-    text-align: center;
-    margin-top: 8px;
-    font-size: 0.75em;
-    color: #785a28;
-  }
-  .admin-only-note {
-    text-align: center;
-    margin: 8px 0 14px;
-    font-size: 0.75em;
-    color: #4caf50;
-    display: none;
-  }
-  #kiryu-grid.admin-mode .champion { cursor: pointer !important; }
-  #kiryu-grid.admin-mode .champion:hover { border-color: #785a28; }
-
-
-.site-logo{display:flex;justify-content:center;margin:0 auto 12px}
-.site-logo img{width:190px;max-width:55vw;height:auto;border-radius:18px;display:block}
-  .karim-shoutout { text-align:center; margin:28px auto 8px; color:#785a28; font-size:0.82em; letter-spacing:1px; }
-  .karim-shoutout strong { color:#c8aa6e; }
-
-  input[type="password"] {
-    padding: 7px 13px;
-    border-radius: 6px;
-    border: 1px solid #2a1e0e;
-    background: #0d1117;
-    color: #c8aa6e;
-    font-size: 0.9em;
-    width: 220px;
-    outline: none;
-  }
-  input[type="password"]::placeholder { color: #3a2e1a; }
-  input[type="password"]:focus { border-color: #785a28; }
-
-  .action-btn.primary { border-color: #c8aa6e; color: #c8aa6e; background: #1a1208; }
-  .modal-overlay {
-    position: fixed; inset: 0;
-    background: rgba(0,0,0,0.72);
-    display: none;
-    align-items: center; justify-content: center;
-    z-index: 1000;
-    padding: 20px;
-  }
-  .modal-overlay.open { display: flex; }
-  .modal {
-    background: #0d1117;
-    border: 1px solid #785a28;
-    border-radius: 12px;
-    padding: 22px 24px;
-    max-width: 360px;
-    width: 100%;
-    text-align: center;
-    box-shadow: 0 0 30px #c8aa6e22;
-  }
-  .modal p { color: #c8aa6e; margin-bottom: 18px; line-height: 1.4; }
-  .modal-btns { display: flex; gap: 10px; justify-content: center; }
-
-  .ach-source { display: flex; gap: 8px; justify-content: center; margin-bottom: 12px; }
-  .ach-summary { text-align: center; color: #785a28; font-size: 0.85em; margin-bottom: 4px; }
-  .ach-summary strong { color: #c8aa6e; font-size: 1.2em; }
-  .ach-section {
-    max-width: 1400px; margin: 22px auto 10px;
-    font-size: 0.78em; letter-spacing: 2px; text-transform: uppercase;
-    color: #785a28; border-bottom: 1px solid #1a1208; padding-bottom: 4px;
-  }
-  .ach-grid {
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-    gap: 10px; max-width: 1400px; margin: 0 auto;
-  }
-  .ach-card { background: #0d1117; border: 1px solid #1a1208; border-radius: 10px; padding: 12px 14px; }
-  .ach-card.done { border-color: #c8aa6e; box-shadow: 0 0 14px #c8aa6e22; }
-  .ach-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
-  .ach-name { font-weight: 600; font-size: 0.9em; flex: 1; }
-  .ach-count { font-size: 0.75em; color: #785a28; }
-  .ach-bar { height: 6px; background: #1a1208; border-radius: 6px; overflow: hidden; margin-bottom: 10px; }
-  .ach-bar > div { height: 100%; background: linear-gradient(90deg, #785a28, #c8aa6e); transition: width 0.3s; }
-  .ach-badges { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-  .badge {
-    text-align: center; padding: 6px 2px; border-radius: 8px;
-    border: 1px solid #1a1208; background: #0a0a14;
-    opacity: 0.35; filter: grayscale(1); transition: all 0.2s;
-  }
-  .badge.t25  { --c: #cd7f32; }
-  .badge.t50  { --c: #c9d1d9; }
-  .badge.t75  { --c: #ffd24a; }
-  .badge.t100 { --c: #6be4ff; }
-  .badge .medal {
-    width: 40px; height: 40px; margin: 0 auto 4px;
-    border-radius: 50%; border: 2px solid var(--c); color: var(--c);
-    background: radial-gradient(circle at 50% 35%, #231a0c, #0a0a14);
-    display: flex; align-items: center; justify-content: center;
-  }
-  .badge .medal svg, .badge .medal img { width: 24px; height: 24px; object-fit: contain; }
-  .badge.on .medal { box-shadow: 0 0 10px color-mix(in srgb, var(--c) 45%, transparent); }
-  .badge.t100.on .medal { box-shadow: 0 0 16px var(--c); }
-  .badge .pct { font-size: 0.68em; color: var(--c, #c8aa6e); }
-  .ach-emblem { width: 30px; height: 30px; flex-shrink: 0; display: flex; }
-  .ach-emblem svg, .ach-emblem img { width: 100%; height: 100%; object-fit: contain; }
-  .badge.on { opacity: 1; filter: none; border-color: #785a28; background: #1a1208; }
-  .toast {
-    position: fixed; left: 50%; bottom: 24px;
-    transform: translateX(-50%) translateY(30px);
-    background: #1a1208; border: 1px solid #c8aa6e; color: #c8aa6e;
-    padding: 10px 18px; border-radius: 10px; font-size: 0.85em;
-    opacity: 0; transition: all 0.3s; z-index: 1100; pointer-events: none;
-    max-width: 90vw; text-align: center;
-  }
-  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-  /* ===== Katzen-Modus ===== */
-  body.cat-mode { background: radial-gradient(circle at 75% 85%, #2b1a45 0%, #0a0a14 62%); }
-  #cat-bg {
-    display: none; position: fixed; right: -2vw; bottom: -2vh;
-    width: min(78vw, 560px); opacity: 0.16; z-index: -1; pointer-events: none;
-  }
-  #cat-bg svg, #cat-bg img { width: 100%; height: auto; display: block; }
-  body.cat-mode #cat-bg { display: block; }
-  #cat-layer { position: fixed; inset: 0; pointer-events: none; z-index: 900; overflow: hidden; }
-  .fly-cat {
+/* ---------- Bausteine: Stat Anvil, Katzen, Karten-Details ---------- */
+#cat-layer { position: fixed; inset: 0; pointer-events: none; z-index: 900; overflow: hidden; }
+.fly-cat {
     position: absolute; left: 0;
     animation-name: catfly; animation-timing-function: linear; animation-fill-mode: forwards;
   }
-  .fly-cat.rtl { animation-name: catflyrtl; }
-  .fly-cat .cat-flip { display: block; }
-  .fly-cat.rtl .cat-flip { transform: scaleX(-1); }
-  .fly-cat svg { width: 100%; height: auto; display: block; animation: catbob 0.5s ease-in-out infinite alternate; }
-  @keyframes catfly    { from { transform: translateX(-240px); } to { transform: translateX(calc(100vw + 20px)); } }
-  @keyframes catflyrtl { from { transform: translateX(calc(100vw + 20px)); } to { transform: translateX(-240px); } }
-  @keyframes catbob    { from { transform: translateY(-7px); } to { transform: translateY(7px); } }
-  .cat-box {
-    max-width: 520px; margin: 30px auto; padding: 22px 24px; text-align: center;
-    background: #0d1117cc; border: 1px solid #785a28; border-radius: 14px;
-  }
-  .cat-box h2 { color: #ff9fd6; margin-bottom: 8px; letter-spacing: 1px; }
-  .cat-box p { color: #c8aa6e; font-size: 0.9em; line-height: 1.5; margin-bottom: 14px; }
-  .cat-switch { color: #c8aa6e; font-size: 0.85em; cursor: pointer; user-select: none; }
-  .cat-switch input { margin-right: 6px; accent-color: #ff9fd6; }
-  .ach-card.cat-ach.done { border-color: #ff9fd6; box-shadow: 0 0 14px #ff9fd633; }
-  .fab { position: fixed; top: 8px; right: 8px; z-index: 1200; display: flex; gap: 6px; }
-  .fab button {
-    position: relative; width: 38px; height: 38px; border-radius: 50%;
-    border: 1px solid #785a28; background: #0d1117e6; color: #c8aa6e;
-    font-size: 1.1em; line-height: 1; cursor: pointer; padding: 0;
-    -webkit-tap-highlight-color: transparent; touch-action: manipulation;
-    box-shadow: 0 2px 10px #0008;
-  }
-  .fab button:hover { border-color: #c8aa6e; }
-  .fab button.off { opacity: 0.6; border-color: #a14040; }
-  .fab button.slash::after {
-    content: ''; position: absolute; left: 7px; right: 7px; top: 50%; height: 3px;
-    background: #ff6b6b; border-radius: 2px; transform: rotate(-45deg);
-  }
-  /* ===== Datum + Stat Anvil an den Champion-Karten ===== */
-  .champion { position: relative; }
-  .cdate {
+.fly-cat.rtl { animation-name: catflyrtl; }
+.fly-cat .cat-flip { display: block; }
+.fly-cat.rtl .cat-flip { transform: scaleX(-1); }
+.fly-cat svg { width: 100%; height: auto; display: block; animation: catbob 0.5s ease-in-out infinite alternate; }
+@keyframes catfly    { from { transform: translateX(-240px); } to { transform: translateX(calc(100vw + 20px)); } }
+@keyframes catflyrtl { from { transform: translateX(calc(100vw + 20px)); } to { transform: translateX(-240px); } }
+@keyframes catbob    { from { transform: translateY(-7px); } to { transform: translateY(7px); } }
+.cdate {
     display: none; position: absolute; right: 4px; bottom: 0;
     padding: 3px 3px 2px; font-size: 8.5px; line-height: 9px; letter-spacing: 0.2px;
     color: #5f9a5f; cursor: pointer; -webkit-tap-highlight-color: transparent;
   }
-  .champion.checked .cdate { display: block; }
-  .cdate.nodate { opacity: 0.55; }
-  .cdate.ro { cursor: default; pointer-events: none; }
-  .cdate:hover { color: #8fd18f; }
-  .canvil {
+.champion.checked .cdate { display: block; }
+.cdate.nodate { opacity: 0.55; }
+.cdate.ro { cursor: default; pointer-events: none; }
+.cdate:hover { color: #8fd18f; }
+.canvil {
     display: none; flex: 0 0 auto; width: 26px; height: 26px; margin: -6px -2px -6px 0;
     align-items: center; justify-content: center; color: #3a3a2a; cursor: pointer;
     transition: color 0.12s, filter 0.12s; -webkit-tap-highlight-color: transparent;
   }
-  .champion.checked .canvil { display: flex; }
-  .canvil svg { width: 15px; height: 15px; }
-  .canvil:hover { color: #c9732a; }
-  .canvil.on { color: #ff8a2b; filter: drop-shadow(0 0 4px #ff8a2b99); }
-  .canvil.ro { pointer-events: none; }
-  .champion.checked.anvil { border-color: #a35e24; box-shadow: inset 0 0 14px #ff8a2b18, 0 0 8px #ff8a2b1a; }
-
-  .date-input {
-    width: 100%; padding: 9px 12px; margin-bottom: 14px; border-radius: 8px;
-    border: 1px solid #785a28; background: #0a0a14; color: #c8aa6e; font-size: 1em; color-scheme: dark;
-  }
-  .date-anvil {
+.champion.checked .canvil { display: flex; }
+.canvil svg { width: 15px; height: 15px; }
+.canvil:hover { color: #c9732a; }
+.canvil.on { color: #ff8a2b; filter: drop-shadow(0 0 4px #ff8a2b99); }
+.canvil.ro { pointer-events: none; }
+.champion.checked.anvil { border-color: #a35e24; box-shadow: inset 0 0 14px #ff8a2b18, 0 0 8px #ff8a2b1a; }
+.date-anvil {
     display: flex; align-items: center; justify-content: center; gap: 8px;
     margin-bottom: 16px; color: #ffb347; font-size: 0.92em; cursor: pointer; user-select: none;
   }
-  .date-anvil input { accent-color: #ff8a2b; width: 18px; height: 18px; }
-  .date-anvil svg { width: 18px; height: 18px; color: #ff8a2b; }
-
-  /* ===== Stat-Anvil-Achievements ===== */
-  #ach-content.sa .ach-section { color: #c9732a; border-color: #3a2412; }
-  #ach-content.sa .ach-card { background: linear-gradient(#150d07, #0d0905); border-color: #3a2412; }
-  #ach-content.sa .ach-card.done { border-color: #ff8a2b; box-shadow: 0 0 16px #ff8a2b33; }
-  #ach-content.sa .ach-bar > div { background: linear-gradient(90deg, #8a3d12, #ff8a2b); }
-  #ach-content.sa .ach-count { color: #c98a52; }
-  #ach-content.sa .badge.t25  { --c: #cd7f32; }
-  #ach-content.sa .badge.t50  { --c: #d5dbe3; }
-  #ach-content.sa .badge.t75  { --c: #ffb347; }
-  #ach-content.sa .badge.t100 { --c: #ff6a2b; }
-  #ach-content.sa .badge .medal { position: relative; background: radial-gradient(circle at 50% 30%, #3a1f0e, #0d0905); }
-  #ach-content.sa .badge .medal::after {
+.date-anvil input { accent-color: #ff8a2b; width: 18px; height: 18px; }
+.date-anvil svg { width: 18px; height: 18px; color: #ff8a2b; }
+#ach-content.sa .ach-section { color: #c9732a; border-color: #3a2412; }
+#ach-content.sa .ach-card { background: linear-gradient(#150d07, #0d0905); border-color: #3a2412; }
+#ach-content.sa .ach-card.done { border-color: #ff8a2b; box-shadow: 0 0 16px #ff8a2b33; }
+#ach-content.sa .ach-bar > div { background: linear-gradient(90deg, #8a3d12, #ff8a2b); }
+#ach-content.sa .ach-count { color: #c98a52; }
+#ach-content.sa .badge.t25  { --c: #cd7f32; }
+#ach-content.sa .badge.t50  { --c: #d5dbe3; }
+#ach-content.sa .badge.t75  { --c: #ffb347; }
+#ach-content.sa .badge.t100 { --c: #ff6a2b; }
+#ach-content.sa .badge .medal { position: relative; background: radial-gradient(circle at 50% 30%, #3a1f0e, #0d0905); }
+#ach-content.sa .badge .medal::after {
     content: ''; position: absolute; right: -4px; bottom: -4px; width: 17px; height: 17px;
     border-radius: 50%; border: 1px solid var(--c);
     background: #150d07 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='%23ff8a2b' d='M5 19C9 19 12 15 17 15H41V22H31C31 27 33 30 36 33V38H12V33C15 30 17 27 17 22H15C12 22 8 21 5 19Z'/%3E%3C/svg%3E") center / 12px no-repeat;
   }
-  .sa-hero {
+.sa-hero {
     position: relative; overflow: hidden; max-width: 1400px; margin: 0 auto 6px; padding: 18px 16px 14px;
     border-radius: 16px; border: 1px solid #7a4a1f;
     background: radial-gradient(circle at 12% 18%, #3d1e0c 0%, #1a0f08 55%, #0d0905 100%);
     box-shadow: 0 0 30px #ff8a2b1a, inset 0 0 40px #ff8a2b0d;
   }
-  .sa-top { position: relative; z-index: 2; display: flex; gap: 16px; align-items: center; }
-  .sa-big { width: 88px; height: 88px; flex: 0 0 auto; color: #ff9a3c; animation: saglow 2.4s ease-in-out infinite alternate; }
-  .sa-big svg { width: 100%; height: 100%; stroke-width: 2.2; }
-  @keyframes saglow { from { filter: drop-shadow(0 0 8px #ff8a2b55); } to { filter: drop-shadow(0 0 20px #ffb347aa); } }
-  .sa-info { flex: 1; min-width: 0; }
-  .sa-title { font-size: 0.72em; letter-spacing: 4px; text-transform: uppercase; color: #ffb347; }
-  .sa-count { font-size: 2em; font-weight: 800; color: #fff; line-height: 1.1; }
-  .sa-count span { font-size: 0.42em; color: #c98a52; font-weight: 600; }
-  .sa-bar { height: 8px; border-radius: 6px; background: #2a170b; overflow: hidden; margin: 8px 0 6px; }
-  .sa-bar > div { height: 100%; border-radius: 6px; transition: width 0.4s; background: linear-gradient(90deg, #8a3d12, #ff8a2b, #ffd24a); }
-  .sa-next { font-size: 0.78em; color: #c98a52; }
-  .sa-next b { color: #ffd24a; }
-  .sa-track { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; margin-top: 16px; }
-  .sa-medal { text-align: center; opacity: 0.35; filter: grayscale(1); transition: all 0.2s; }
-  .sa-medal.on { opacity: 1; filter: none; }
-  .sa-ring {
+.sa-top { position: relative; z-index: 2; display: flex; gap: 16px; align-items: center; }
+.sa-big { width: 88px; height: 88px; flex: 0 0 auto; color: #ff9a3c; animation: saglow 2.4s ease-in-out infinite alternate; }
+.sa-big svg { width: 100%; height: 100%; stroke-width: 2.2; }
+@keyframes saglow { from { filter: drop-shadow(0 0 8px #ff8a2b55); } to { filter: drop-shadow(0 0 20px #ffb347aa); } }
+.sa-info { flex: 1; min-width: 0; }
+.sa-title { font-size: 0.72em; letter-spacing: 4px; text-transform: uppercase; color: #ffb347; }
+.sa-count { font-size: 2em; font-weight: 800; color: #fff; line-height: 1.1; }
+.sa-count span { font-size: 0.42em; color: #c98a52; font-weight: 600; }
+.sa-bar { height: 8px; border-radius: 6px; background: #2a170b; overflow: hidden; margin: 8px 0 6px; }
+.sa-bar > div { height: 100%; border-radius: 6px; transition: width 0.4s; background: linear-gradient(90deg, #8a3d12, #ff8a2b, #ffd24a); }
+.sa-next { font-size: 0.78em; color: #c98a52; }
+.sa-next b { color: #ffd24a; }
+.sa-track { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; margin-top: 16px; }
+.sa-medal { text-align: center; opacity: 0.35; filter: grayscale(1); transition: all 0.2s; }
+.sa-medal.on { opacity: 1; filter: none; }
+.sa-ring {
     width: 46px; height: 46px; margin: 0 auto 4px; border-radius: 50%; border: 2px solid var(--c); color: var(--c);
     display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 30%, #2b160a, #0d0905);
   }
-  .sa-medal.on .sa-ring { box-shadow: 0 0 14px var(--c); }
-  .sa-ring svg { width: 26px; height: 26px; }
-  .sa-medal b { display: block; font-size: 0.8em; color: var(--c); }
-  .sa-medal span { display: block; font-size: 0.62em; color: #8b6c4a; line-height: 1.2; }
-  .sa-embers { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
-  .sa-embers i {
+.sa-medal.on .sa-ring { box-shadow: 0 0 14px var(--c); }
+.sa-ring svg { width: 26px; height: 26px; }
+.sa-medal b { display: block; font-size: 0.8em; color: var(--c); }
+.sa-medal span { display: block; font-size: 0.62em; color: #8b6c4a; line-height: 1.2; }
+.sa-embers { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
+.sa-embers i {
     position: absolute; bottom: -8px; width: 4px; height: 4px; border-radius: 50%; background: #ff9a3c;
     box-shadow: 0 0 6px #ff8a2b; opacity: 0; animation: saember 4.5s linear infinite;
   }
-  .sa-embers i:nth-child(1) { left: 6%;  animation-delay: 0s; }
-  .sa-embers i:nth-child(2) { left: 17%; animation-delay: 1.3s; }
-  .sa-embers i:nth-child(3) { left: 29%; animation-delay: 2.6s; }
-  .sa-embers i:nth-child(4) { left: 42%; animation-delay: 0.7s; }
-  .sa-embers i:nth-child(5) { left: 55%; animation-delay: 3.2s; }
-  .sa-embers i:nth-child(6) { left: 68%; animation-delay: 1.9s; }
-  .sa-embers i:nth-child(7) { left: 80%; animation-delay: 0.4s; }
-  .sa-embers i:nth-child(8) { left: 92%; animation-delay: 2.2s; }
-  @keyframes saember { 0% { opacity: 0; transform: translate(0, 0); } 15% { opacity: 0.9; } 100% { opacity: 0; transform: translate(14px, -150px); } }
-  @media (max-width: 700px) {
+.sa-embers i:nth-child(1) { left: 6%;  animation-delay: 0s; }
+.sa-embers i:nth-child(2) { left: 17%; animation-delay: 1.3s; }
+.sa-embers i:nth-child(3) { left: 29%; animation-delay: 2.6s; }
+.sa-embers i:nth-child(4) { left: 42%; animation-delay: 0.7s; }
+.sa-embers i:nth-child(5) { left: 55%; animation-delay: 3.2s; }
+.sa-embers i:nth-child(6) { left: 68%; animation-delay: 1.9s; }
+.sa-embers i:nth-child(7) { left: 80%; animation-delay: 0.4s; }
+.sa-embers i:nth-child(8) { left: 92%; animation-delay: 2.2s; }
+@keyframes saember { 0% { opacity: 0; transform: translate(0, 0); } 15% { opacity: 0.9; } 100% { opacity: 0; transform: translate(14px, -150px); } }
+@media (max-width: 700px) {
     .sa-track { grid-template-columns: repeat(4, 1fr); row-gap: 12px; }
     .sa-big { width: 64px; height: 64px; }
     .sa-count { font-size: 1.6em; }
   }
-  @media (prefers-reduced-motion: reduce) { .sa-embers i, .sa-big { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .sa-embers i, .sa-big { animation: none; } }
 
-  .cat-bar { text-align: center; margin: 0 auto 14px; }
-  .cat-loading { text-align: center; color: #785a28; padding: 40px 10px; }
+/* ---------- Modus-Schalter Arena / ARAM ---------- */
+.mode-switch {
+  position: relative; display: grid; grid-template-columns: 1fr 1fr; flex: 0 0 auto;
+  padding: 3px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line);
+}
+.mode-switch::before {
+  content: ''; position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc(50% - 3px); border-radius: 999px;
+  background: linear-gradient(180deg, #e6c98c, #b8975a); box-shadow: 0 2px 10px rgba(200, 170, 110, 0.35);
+  transition: transform 0.32s cubic-bezier(.3, 1.25, .5, 1), background 0.3s, box-shadow 0.3s;
+}
+html[data-mode="aram"] .mode-switch::before {
+  transform: translateX(100%); background: linear-gradient(180deg, #c9eeff, #63b6de); box-shadow: 0 2px 12px rgba(127, 200, 232, 0.45);
+}
+.mode-btn {
+  position: relative; z-index: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-width: 82px; padding: 7px 12px; border: 0; border-radius: 999px; background: transparent; color: var(--muted);
+  font-weight: 750; font-size: 0.84rem; cursor: pointer; white-space: nowrap; transition: color 0.25s;
+  -webkit-tap-highlight-color: transparent;
+}
+.mode-btn:hover { color: var(--text); }
+.mode-btn.active, .mode-btn.active:hover { color: #1a1208; }
+html[data-mode="aram"] .mode-btn.active { color: #05202e; }
+@media (max-width: 1100px) { .brand-name { display: none; } }
+@media (min-width: 761px) and (max-width: 940px) { .tab-btn .tl { display: none; } .tab-btn { padding: 9px 12px; } }
+@media (max-width: 760px) {
+  #nyan-btn { display: none !important; }
+  .mode-btn { min-width: 72px; padding: 7px 10px; font-size: 0.8rem; }
+  html[data-mode="aram"] .stat-box.ring-box { grid-column: auto; }
+}
+
+/* ---------- Modus ARAM: eisiges Farbschema, kein Stat Anvil ---------- */
+html[data-mode="aram"] {
+  --bg: #070d16;
+  --gold: #8fd3f4;
+  --gold-2: #d9f4ff;
+  --line: rgba(143, 211, 244, 0.15);
+  --line-strong: rgba(143, 211, 244, 0.38);
+  --muted: #93a9bb;
+  --faint: #5b7083;
+  --text: #e6f1f8;
+}
+html[data-mode="aram"] body::before {
+  background:
+    radial-gradient(900px 520px at 88% -8%, rgba(70, 150, 255, 0.18), transparent 60%),
+    radial-gradient(800px 480px at -8% 6%, rgba(143, 211, 244, 0.12), transparent 55%),
+    radial-gradient(700px 500px at 50% 112%, rgba(110, 90, 220, 0.12), transparent 60%);
+}
+html[data-mode="aram"] body.cat-mode::before { background: radial-gradient(circle at 75% 85%, #1c2b4a 0%, #070d16 62%); }
+html[data-mode="aram"] .topbar::before { background: rgba(7, 13, 22, 0.75); }
+html[data-mode="aram"] .tab-btn.active { background: rgba(143, 211, 244, 0.13); }
+html[data-mode="aram"] .sort-btn.active { background: rgba(143, 211, 244, 0.18); }
+html[data-mode="aram"] .progress-fill { background: linear-gradient(90deg, #2a6f9a, var(--gold), var(--gold-2)); box-shadow: 0 0 12px rgba(143, 211, 244, 0.5); }
+html[data-mode="aram"] .ring .rf { filter: drop-shadow(0 0 3px rgba(143, 211, 244, 0.6)); }
+html[data-mode="aram"] .action-btn.primary { background: linear-gradient(180deg, #c9eeff, #63b6de); color: #05202e; }
+html[data-mode="aram"] .ach-bar > div { background: linear-gradient(90deg, #2a6f9a, var(--gold-2)); }
+html[data-mode="aram"] .ach-card.done { box-shadow: 0 0 22px rgba(143, 211, 244, 0.14); }
+html[data-mode="aram"] .badge.on { background: rgba(143, 211, 244, 0.08); }
+html[data-mode="aram"] .badge .medal { background: radial-gradient(circle at 50% 30%, #10243a, #070d16); }
+html[data-mode="aram"] .checkbox { border-color: rgba(143, 211, 244, 0.4); }
+html[data-mode="aram"] .toast { background: rgba(8, 18, 30, 0.94); }
+html[data-mode="aram"] .modal, html[data-mode="aram"] .popover { background: rgba(10, 18, 30, 0.98); }
+html[data-mode="aram"] .to-top { background: rgba(10, 18, 30, 0.9); }
+html[data-mode="aram"] .canvil, html[data-mode="aram"] .date-anvil { display: none !important; }
+html[data-mode="aram"] .champion.checked.anvil { border-color: rgba(76, 175, 80, 0.5); box-shadow: none; }
+html[data-mode="aram"] .arena-only, html:not([data-mode="aram"]) .aram-only { display: none !important; }
 </style>
-<link rel="icon" type="image/png" href="logo.PNG">
-<link rel="apple-touch-icon" href="logo.PNG">
 </head>
 <body>
-<audio id="yuumi-sound" preload="auto" src="yuumi-where-s-my-fishy-fish-fish-dish-meow.mp3"></audio>
-<!-- Eigener Sieges-Sound bei 100 % (Datei victory.mp3 in denselben Ordner legen) -->
-<audio id="victory-sound" preload="auto" src="victory.mp3"></audio>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<noscript><div style="padding:40px;text-align:center;color:#ece5d3">Diese Seite benötigt JavaScript.</div></noscript>
 
+<header class="topbar" id="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#" onclick="switchTab('own'); return false;" aria-label="Startseite">
+      <img class="brand-logo" src="logo.PNG" alt="" onerror="this.remove()">
+      <span class="brand-name" id="brand-name">Arena <b>Dedication</b></span>
+    </a>
 
-<div class="site-logo"><img src="logo.PNG" alt="Kiryu Dedication Logo"></div>
-<h1>⚔ LoL Champions Checkliste</h1>
-<p class="subtitle">173 Champions · Stand: 2026</p>
+    <div class="mode-switch" role="radiogroup" aria-label="Modus wählen">
+      <button class="mode-btn active" id="mode-arena" role="radio" aria-checked="true" onclick="setMode('arena')" title="Arena – Platz 1 in Arena"><span aria-hidden="true">⚔️</span>Arena</button>
+      <button class="mode-btn" id="mode-aram" role="radio" aria-checked="false" onclick="setMode('aram')" title="ARAM – Sieg in ARAM"><span aria-hidden="true">❄️</span>ARAM</button>
+    </div>
 
-<div class="top-tabs">
-  <button class="tab-btn active" id="tab-own-btn" onclick="switchTab('own')">✓ Eigene Checkliste</button>
-  <button class="tab-btn" id="tab-kiryu-btn" onclick="switchTab('kiryu')">👑 Kiryu Dedication</button>
-  <button class="tab-btn" id="tab-ach-btn" onclick="switchTab('ach')">🏆 Achievements</button>
-  <button class="tab-btn" id="tab-cat-btn" onclick="switchTab('cat')" style="display:none">🐱 Katzen-Modus</button>
-</div>
+    <nav class="top-tabs" id="main-nav" aria-label="Hauptnavigation">
+      <button class="tab-btn active" id="tab-own-btn" onclick="switchTab('own')"><span class="ti" aria-hidden="true">✓</span><span class="tl">Meine Liste</span></button>
+      <button class="tab-btn" id="tab-kiryu-btn" onclick="switchTab('kiryu')"><span class="ti" aria-hidden="true">👑</span><span class="tl">Kiryu</span></button>
+      <button class="tab-btn" id="tab-ach-btn" onclick="switchTab('ach')"><span class="ti" aria-hidden="true">🏆</span><span class="tl">Achievements</span></button>
+      <button class="tab-btn" id="tab-cat-btn" onclick="switchTab('cat')" style="display:none"><span class="ti" aria-hidden="true">🐱</span><span class="tl">Katzen-Modus</span></button>
+    </nav>
 
-<section class="tab-panel active" id="tab-own">
+    <div class="actions">
+      <div class="pop-wrap">
+        <button class="icon-btn" id="mute-btn" onclick="toggleVolPop(event)" aria-label="Lautstärke" aria-haspopup="true" aria-expanded="false" title="Lautstärke">🔊</button>
+        <div class="popover" id="vol-pop" hidden>
+          <div class="pop-title">Lautstärke</div>
+          <div class="vol-row">
+            <button class="icon-btn sm" id="vol-mute" onclick="toggleMute()" aria-label="Stumm schalten" aria-pressed="false">🔊</button>
+            <input type="range" id="vol-range" min="0" max="100" step="1" value="80" aria-label="Lautstärke" oninput="setVolume(this.value)" onchange="testSound()">
+            <output id="vol-out" for="vol-range">80%</output>
+          </div>
+          <div class="pop-foot">
+            <span class="muted" style="font-size:.75rem">Gilt für alle Töne der Seite</span>
+            <button class="action-btn sm" onclick="testSound()">🔔 Test</button>
+          </div>
+        </div>
+      </div>
+      <button class="icon-btn" id="nyan-btn" onclick="toggleNyan()" aria-label="Regenbogen-Katzen an oder aus" title="Regenbogen-Katzen an/aus" style="display:none">🌈</button>
+      <button class="icon-btn" id="settings-btn" onclick="openSettings()" aria-label="Einstellungen" title="Einstellungen">⚙️</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+
+<section class="tab-panel active" id="tab-own" aria-labelledby="own-title">
+  <div class="page-head">
+    <div>
+      <h1 id="own-title">Meine Checkliste</h1>
+      <p class="subtitle">173 Champions · <span class="arena-only">Platz 1 in Arena</span><span class="aram-only">Sieg in ARAM</span> · Stand: 2026</p>
+    </div>
+  </div>
+
   <div class="stats">
-    <div class="stat-box">
-      <div class="num" id="total-count">173</div>
-      <div class="label">Gesamt</div>
-    </div>
-    <div class="stat-box">
-      <div class="num" id="checked-count">0</div>
-      <div class="label">Abgehakt</div>
-    </div>
-    <div class="stat-box">
-      <div class="num" id="remaining-count">173</div>
-      <div class="label">Verbleibend</div>
-    </div>
-    <div class="stat-box">
-      <div class="num" id="percent">0%</div>
-      <div class="label">Fortschritt</div>
-    </div>
-    <div class="stat-box">
-      <div class="num" id="anvil-count" style="color:#ff9a3c">0</div>
-      <div class="label">⚒ Stat Anvil</div>
+    <div class="stat-box"><div class="num" id="total-count">173</div><div class="label">Gesamt</div></div>
+    <div class="stat-box"><div class="num" id="checked-count">0</div><div class="label">Abgehakt</div></div>
+    <div class="stat-box"><div class="num" id="remaining-count">173</div><div class="label">Verbleibend</div></div>
+    <div class="stat-box arena-only"><div class="num orange" id="anvil-count">0</div><div class="label">⚒ Stat Anvil</div></div>
+    <div class="stat-box ring-box">
+      <div class="ring"><svg viewBox="0 0 36 36" aria-hidden="true"><circle class="rb" cx="18" cy="18" r="15.9155"/><circle class="rf" id="ring-own" cx="18" cy="18" r="15.9155" stroke-dasharray="0 100"/></svg></div>
+      <div><div class="num" id="percent">0%</div><div class="label">Fortschritt</div></div>
     </div>
   </div>
 
-  <div class="progress-bar">
-    <div class="progress-fill" id="progress-fill" style="width:0%"></div>
-  </div>
+  <div class="progress-bar" role="progressbar" aria-label="Fortschritt"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
 
   <div class="controls">
-    <input type="text" id="search" placeholder="Champion suchen..." oninput="render()">
-    <select id="role-filter" onchange="render()">
+    <div class="search">
+      <span class="si" aria-hidden="true">🔍</span>
+      <input type="text" id="search" placeholder="Champion suchen …" aria-label="Champion suchen" autocomplete="off" oninput="render()">
+      <button class="clear" onclick="clearSearch('search')" aria-label="Suche leeren">✕</button>
+    </div>
+    <select id="role-filter" onchange="render()" aria-label="Nach Rolle filtern">
       <option value="">Alle Rollen</option>
       <option value="Fighter">Fighter</option>
       <option value="Mage">Mage</option>
@@ -570,107 +589,159 @@
       <option value="Support">Support</option>
       <option value="Marksman">Marksman</option>
     </select>
-    <select id="status-filter" onchange="render()">
+    <select id="status-filter" onchange="render()" aria-label="Nach Status filtern">
       <option value="">Alle</option>
       <option value="checked">✓ Abgehakt</option>
       <option value="unchecked">✗ Offen</option>
     </select>
-    <div class="sort-btns">
+    <div class="sort-btns" role="group" aria-label="Sortierung">
       <button class="sort-btn active" id="btn-role" onclick="setSort('role')">Nach Rolle</button>
-      <button class="sort-btn" id="btn-alpha" onclick="setSort('alpha')">Alphabetisch</button>
+      <button class="sort-btn" id="btn-alpha" onclick="setSort('alpha')">A–Z</button>
     </div>
     <button class="action-btn" onclick="checkAll()">Alle abhaken</button>
-    <button class="action-btn" onclick="uncheckAll()">Zurücksetzen</button>
+    <button class="action-btn danger" onclick="uncheckAll()">Zurücksetzen</button>
   </div>
-  <p style="text-align:center;font-size:0.72em;color:#4caf50;margin-top:-8px;margin-bottom:14px;">
-    ✓ Dein Fortschritt wird nur in deinem Browser gespeichert<br>
-    ⚒ = Sieg mit Stat Anvil (antippen) · Datum in der Ecke antippen zum Ändern
-  </p>
+  <div class="hint">
+    <span>✓ Nur in deinem Browser gespeichert</span>
+    <span class="arena-only">⚒ Amboss antippen = mit Stat Anvil gewonnen</span>
+    <span>📅 Datum antippen zum Ändern</span>
+  </div>
 
   <div class="grid" id="grid"></div>
 </section>
 
-<section class="tab-panel" id="tab-kiryu">
-  <div class="kiryu-banner">
-    <strong>Kiryu Dedication</strong>
+<section class="tab-panel" id="tab-kiryu" aria-labelledby="kiryu-title">
+  <div class="page-head">
+    <div>
+      <h1 id="kiryu-title">Kiryu <span class="mode-word">Dedication</span></h1>
+      <p class="subtitle">Der öffentliche Fortschritt – wird automatisch aktualisiert</p>
+    </div>
+    <span class="live"><i></i>Live</span>
   </div>
 
   <div class="admin-box" id="admin-box">
     <div class="admin-row" id="admin-login-row">
-      <button class="action-btn" id="admin-open-btn" onclick="showLogin()">🔒 Admin-Login</button>
-      <input type="password" id="admin-pass" placeholder="GitHub-Token" autocomplete="off"
+      <span class="admin-label">🔒 Admin-Bereich</span>
+      <button class="action-btn" id="admin-open-btn" onclick="showLogin()">Anmelden</button>
+      <input type="password" id="admin-pass" placeholder="GitHub-Token" autocomplete="off" aria-label="GitHub-Token"
              style="display:none" onkeydown="if(event.key==='Enter') doLogin()">
       <button class="action-btn primary" id="admin-login-btn" onclick="doLogin()" style="display:none">Anmelden</button>
     </div>
     <div class="admin-row" id="admin-logged-row" style="display:none">
-      <span style="color:#4caf50;font-size:0.85em">✓ Eingeloggt – Klick hakt ab · ⚒ = Stat Anvil · Datum antippen zum Ändern</span>
-      <button class="action-btn" onclick="doLogout()">Abmelden</button>
+      <span class="admin-ok">✓ Eingeloggt – Klick hakt ab<span class="arena-only"> · ⚒ = Stat Anvil</span> · Datum antippen zum Ändern</span>
+      <button class="action-btn sm" onclick="doLogout()">Abmelden</button>
     </div>
     <div class="admin-status" id="admin-status"></div>
   </div>
 
   <div class="stats">
-    <div class="stat-box">
-      <div class="num" id="kiryu-total">173</div>
-      <div class="label">Gesamt</div>
-    </div>
-    <div class="stat-box">
-      <div class="num" id="kiryu-checked">0</div>
-      <div class="label">Abgehakt</div>
-    </div>
-    <div class="stat-box">
-      <div class="num" id="kiryu-remaining">173</div>
-      <div class="label">Verbleibend</div>
-    </div>
-    <div class="stat-box">
-      <div class="num" id="kiryu-percent">0%</div>
-      <div class="label">Fortschritt</div>
-    </div>
-    <div class="stat-box">
-      <div class="num" id="kiryu-anvil" style="color:#ff9a3c">0</div>
-      <div class="label">⚒ Stat Anvil</div>
+    <div class="stat-box"><div class="num" id="kiryu-total">173</div><div class="label">Gesamt</div></div>
+    <div class="stat-box"><div class="num" id="kiryu-checked">0</div><div class="label">Abgehakt</div></div>
+    <div class="stat-box"><div class="num" id="kiryu-remaining">173</div><div class="label">Verbleibend</div></div>
+    <div class="stat-box arena-only"><div class="num orange" id="kiryu-anvil">0</div><div class="label">⚒ Stat Anvil</div></div>
+    <div class="stat-box ring-box">
+      <div class="ring"><svg viewBox="0 0 36 36" aria-hidden="true"><circle class="rb" cx="18" cy="18" r="15.9155"/><circle class="rf" id="ring-kiryu" cx="18" cy="18" r="15.9155" stroke-dasharray="0 100"/></svg></div>
+      <div><div class="num" id="kiryu-percent">0%</div><div class="label">Fortschritt</div></div>
     </div>
   </div>
 
-  <div class="progress-bar">
-    <div class="progress-fill" id="kiryu-progress-fill" style="width:0%"></div>
-  </div>
+  <div class="progress-bar" role="progressbar" aria-label="Fortschritt Kiryu"><div class="progress-fill" id="kiryu-progress-fill" style="width:0%"></div></div>
 
   <div class="controls">
-    <input type="text" id="kiryu-search" placeholder="Champion suchen..." oninput="renderKiryu()">
+    <div class="search">
+      <span class="si" aria-hidden="true">🔍</span>
+      <input type="text" id="kiryu-search" placeholder="Champion suchen …" aria-label="Champion suchen" autocomplete="off" oninput="renderKiryu()">
+      <button class="clear" onclick="clearSearch('kiryu-search')" aria-label="Suche leeren">✕</button>
+    </div>
   </div>
 
   <div class="grid" id="kiryu-grid"></div>
 </section>
 
-
-<section class="tab-panel" id="tab-ach">
-  <div class="ach-source">
-    <button class="sort-btn active" id="ach-src-own" onclick="setAchSource('own')">Meine Liste</button>
-    <button class="sort-btn" id="ach-src-kiryu" onclick="setAchSource('kiryu')">👑 Kiryu</button>
+<section class="tab-panel" id="tab-ach" aria-labelledby="ach-title">
+  <div class="page-head">
+    <div>
+      <h1 id="ach-title">Achievements</h1>
+      <p class="subtitle">Medaillen bei 25, 50, 75 und 100 % – nach Rolle, Geschlecht und Region</p>
+    </div>
   </div>
-  <div class="ach-source">
-    <button class="sort-btn active" id="ach-mode-all" onclick="setAchMode('all')">🏆 Alle Siege</button>
-    <button class="sort-btn" id="ach-mode-anvil" onclick="setAchMode('anvil')">⚒ Stat Anvil</button>
+  <div class="ach-controls">
+    <div class="ach-source">
+      <button class="sort-btn active" id="ach-src-own" onclick="setAchSource('own')">Meine Liste</button>
+      <button class="sort-btn" id="ach-src-kiryu" onclick="setAchSource('kiryu')">👑 Kiryu</button>
+    </div>
+    <div class="ach-source arena-only">
+      <button class="sort-btn active" id="ach-mode-all" onclick="setAchMode('all')">🏆 Alle Siege</button>
+      <button class="sort-btn" id="ach-mode-anvil" onclick="setAchMode('anvil')">⚒ Stat Anvil</button>
+    </div>
   </div>
   <div class="ach-summary" id="ach-summary"></div>
   <div id="ach-content"></div>
 </section>
 
-<section class="tab-panel" id="tab-cat">
+<section class="tab-panel" id="tab-cat" aria-label="Katzen-Modus">
   <div class="cat-bar">
     <label class="cat-switch"><input type="checkbox" id="cat-everywhere" onchange="setCatEverywhere(this.checked)"> 🌈 Regenbogen-Katzen auch auf allen anderen Tabs</label>
   </div>
   <div id="cat-game-root"><div class="cat-loading">Lade Yuumis Fischfabrik …</div></div>
 </section>
 
-<div class="karim-shoutout"><strong>كريم جمعة</strong></div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><span class="mode-brand">Arena Dedication</span> ist ein Fan-Projekt und wird nicht von Riot Games unterstützt. League of Legends und Riot Games sind Marken bzw. eingetragene Marken von Riot Games, Inc.</p>
+    <div class="links">
+      <a href="#" onclick="openSettings(); return false;">Einstellungen &amp; Datenschutz</a>
+      <span aria-hidden="true">·</span>
+      <span class="credit">كريم جمعة</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="to-top" onclick="window.scrollTo({top: 0})" aria-label="Nach oben">↑</button>
+
+<div class="modal-overlay" id="settings-overlay">
+  <div class="modal sheet" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="sheet-head">
+      <h2 id="settings-title">Einstellungen</h2>
+      <button class="icon-btn sm" onclick="closeSettings()" aria-label="Schließen">✕</button>
+    </div>
+    <div class="sheet-body">
+      <h3>Darstellung &amp; Effekte</h3>
+      <div class="set-row" id="row-nyan" style="display:none">
+        <div><b>Regenbogen-Katzen</b><small>Fliegende Katzen im Katzen-Modus</small></div>
+        <button class="switch" id="sw-nyan" role="switch" aria-checked="true" aria-label="Regenbogen-Katzen" onclick="toggleNyan()"></button>
+      </div>
+      <div class="set-row">
+        <div><b>Animationen reduzieren</b><small>Weniger Bewegung und Effekte</small></div>
+        <button class="switch" id="sw-motion" role="switch" aria-checked="false" aria-label="Animationen reduzieren" onclick="toggleMotion()"></button>
+      </div>
+
+      <h3>Meine Daten</h3>
+      <p class="muted">Sichere deine <span class="mode-label">Arena</span>-Liste (Haken, Datum<span class="arena-only">, Stat Anvil</span>) als Code, um sie auf einem anderen Gerät oder nach dem Löschen des Browserspeichers wiederherzustellen.</p>
+      <div class="btn-row">
+        <button class="action-btn" onclick="exportOwn()">📤 Code erzeugen</button>
+        <button class="action-btn" onclick="importOwn()">📥 Code laden</button>
+      </div>
+      <textarea id="data-code" placeholder="Hier erscheint dein Code – oder füge einen Code zum Laden ein." aria-label="Sicherungs-Code"></textarea>
+      <div class="muted" id="data-msg" style="font-size:.8rem;min-height:1.2em"></div>
+
+      <h3>Hinweise</h3>
+      <p class="muted"><span class="mode-brand">Arena Dedication</span> ist ein Fan-Projekt und wird nicht von Riot Games unterstützt. Die Seite spiegelt nicht die Ansichten oder Meinungen von Riot Games oder von Personen wider, die offiziell an der Entwicklung oder Verwaltung von Riot-Games-Produkten beteiligt sind. League of Legends und Riot Games sind Marken bzw. eingetragene Marken von Riot Games, Inc.</p>
+
+      <h3>Datenschutz</h3>
+      <p class="muted">Es werden keine Tracking- oder Analyse-Dienste eingesetzt. Dein Fortschritt und deine Einstellungen liegen ausschließlich lokal in deinem Browser. Die Seite wird über GitHub Pages ausgeliefert und die Kiryu-Liste über die GitHub-Schnittstelle geladen – dabei verarbeitet GitHub technisch bedingt Verbindungsdaten wie deine IP-Adresse.</p>
+      <div id="impressum-block"></div>
+    </div>
+  </div>
+</div>
 
 <div class="modal-overlay" id="date-overlay">
   <div class="modal" role="dialog" aria-modal="true">
     <p id="date-title" style="font-weight:700;font-size:1.05em"></p>
-    <input type="date" id="date-input" class="date-input">
-    <label class="date-anvil"><input type="checkbox" id="date-anvil"> <svg viewBox="0 0 48 48"><path fill="currentColor" d="M5 19C9 19 12 15 17 15H41V22H31C31 27 33 30 36 33V38H12V33C15 30 17 27 17 22H15C12 22 8 21 5 19Z"/></svg> Mit Stat Anvil gewonnen</label>
+    <input type="date" id="date-input" class="date-input" aria-label="Datum des Siegs">
+    <label class="date-anvil"><input type="checkbox" id="date-anvil"> <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M5 19C9 19 12 15 17 15H41V22H31C31 27 33 30 36 33V38H12V33C15 30 17 27 17 22H15C12 22 8 21 5 19Z"/></svg> Mit Stat Anvil gewonnen</label>
     <div class="modal-btns">
       <button class="action-btn" id="date-cancel">Abbrechen</button>
       <button class="action-btn primary" id="date-ok">Speichern</button>
@@ -678,15 +749,10 @@
   </div>
 </div>
 
-<div class="fab" id="fab">
-  <button id="mute-btn" onclick="toggleMute()" aria-label="Ton an oder aus" title="Ton an/aus">🔊</button>
-  <button id="nyan-btn" onclick="toggleNyan()" aria-label="Regenbogen-Katzen an oder aus" title="Regenbogen-Katzen an/aus" style="display:none">🌈</button>
-</div>
-
 <div id="cat-bg"></div>
 <div id="cat-layer"></div>
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <div class="modal-overlay" id="modal-overlay">
   <div class="modal" role="dialog" aria-modal="true">
@@ -884,16 +950,31 @@ const champions = [
   {name:"Zyra",role:"Support"},
 ];
 
+// ===== MODUS: Arena / ARAM =====
+// Jeder Modus hat eigene Listen im Browser und eine eigene Kiryu-Datei im Repository.
+const STORE = {
+  arena: { checked: 'lol_checked_v2', details: 'lol_details_v1', file: 'progress.json',
+           label: 'Arena', brand: 'Arena Dedication', word: 'Dedication' },
+  aram:  { checked: 'aram_checked_v1', details: 'aram_details_v1', file: 'progress-aram.json',
+           label: 'ARAM', brand: 'ARAM Reise', word: 'Reise' }
+};
+let MODE = document.documentElement.getAttribute('data-mode') === 'aram' ? 'aram' : 'arena';
+function M() { return STORE[MODE]; }
+
 let checked = new Set();
 let sortMode = 'role';
 
-try {
-  const saved = localStorage.getItem('lol_checked_v2');
-  if (saved) checked = new Set(JSON.parse(saved));
-} catch(e) {}
+function loadChecked() {
+  checked = new Set();
+  try {
+    const saved = JSON.parse(localStorage.getItem(M().checked) || '[]');
+    if (Array.isArray(saved)) checked = new Set(saved.filter(n => typeof n === 'string'));
+  } catch(e) {}
+}
+loadChecked();
 
 function save() {
-  try { localStorage.setItem('lol_checked_v2', JSON.stringify([...checked])); } catch(e) {}
+  try { localStorage.setItem(M().checked, JSON.stringify([...checked])); } catch(e) {}
 }
 
 // ===== DATUM + STAT ANVIL =====
@@ -939,12 +1020,16 @@ function anvilSet(set, det) {
   return out;
 }
 function saveDetails() {
-  try { localStorage.setItem(DETAILS_KEY, JSON.stringify(details)); } catch (e) {}
+  try { localStorage.setItem(M().details, JSON.stringify(details)); } catch (e) {}
 }
-try {
-  const rawD = localStorage.getItem(DETAILS_KEY);
-  if (rawD) details = cleanDetails(JSON.parse(rawD), checked);
-} catch (e) {}
+function loadDetails() {
+  details = {};
+  try {
+    const rawD = localStorage.getItem(M().details);
+    if (rawD) details = cleanDetails(JSON.parse(rawD), checked);
+  } catch (e) {}
+}
+loadDetails();
 
 // Datum + Amboss einer Karte aktualisieren (ro = nur ansehen)
 function updateCardExtras(div, name, set, det, ro) {
@@ -971,62 +1056,97 @@ function updateStats() {
   document.getElementById('remaining-count').textContent = total - n;
   document.getElementById('percent').textContent = Math.round(n / total * 100) + '%';
   document.getElementById('progress-fill').style.width = (n / total * 100) + '%';
+  setRing('ring-own', n / total);
   document.getElementById('total-count').textContent = total;
   document.getElementById('anvil-count').textContent = anvilSet(checked, details).size;
   checkNewAchievements();
 }
 
-function playYuumiSound(name) {
-  if (name !== 'Yuumi' || siteMuted) return;
-  const audio = document.getElementById('yuumi-sound');
-  if (!audio) return;
-  audio.currentTime = 0;
-  audio.play().catch(() => {});
+// ===== SOUND: Lautstärke + Stumm (läuft über WebAudio, damit es auch auf dem iPhone geht) =====
+const SFX_URLS = {
+  yuumi: 'yuumi-where-s-my-fishy-fish-fish-dish-meow.mp3',
+  victory: 'victory.mp3'
+};
+let siteMuted = false;
+let siteVolume = 0.8;
+try {
+  siteMuted = localStorage.getItem('site_muted') === '1';
+  const sv = parseFloat(localStorage.getItem('site_volume'));
+  if (isFinite(sv)) siteVolume = Math.min(1, Math.max(0, sv));
+} catch (e) {}
+const SFX = { ctx: null, master: null, buf: {}, loading: {}, failed: {} };
+
+function sfxGain() { return siteMuted ? 0 : siteVolume * siteVolume; }   // quadratisch = natürlicher Regler
+
+function sfxEnsure() {
+  if (!SFX.ctx) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    try { SFX.ctx = new AC(); } catch (e) { return null; }
+    SFX.master = SFX.ctx.createGain();
+    SFX.master.gain.value = sfxGain();
+    SFX.master.connect(SFX.ctx.destination);
+    // iPhone: Ton auch bei aktivem Stummschalter erlauben (iOS 16.4+)
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+  }
+  if (SFX.ctx.state === 'suspended') SFX.ctx.resume().catch(() => {});
+  return SFX.ctx;
 }
 
-// ===== EIGENER SIEGES-SOUND BEI 100 % =====
-let victoryUnlocked = false;
-let victoryRequested = false;   // verhindert, dass die Freischaltung den echten Sound abbricht
+function sfxLoad(name) {
+  if (SFX.buf[name]) return Promise.resolve(SFX.buf[name]);
+  if (SFX.loading[name]) return SFX.loading[name];
+  const ctx = SFX.ctx;
+  if (!ctx) return Promise.reject(new Error('kein Audio'));
+  SFX.loading[name] = fetch(SFX_URLS[name])
+    .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer(); })
+    .then(ab => new Promise((res, rej) => ctx.decodeAudioData(ab, res, rej)))
+    .then(buf => { SFX.buf[name] = buf; return buf; })
+    .catch(e => { SFX.failed[name] = true; delete SFX.loading[name]; throw e; });
+  return SFX.loading[name];
+}
 
-// Wird bei Berührungen aufgerufen, damit iPhone/Safari den Sound später erlaubt
+function fallbackAudio(name) {
+  try { const a = new Audio(SFX_URLS[name]); a.volume = siteVolume; a.play().catch(() => {}); } catch (e) {}
+}
+
+function sfxPlay(name) {
+  if (siteMuted || siteVolume <= 0) return;
+  const ctx = sfxEnsure();
+  if (!ctx) { fallbackAudio(name); return; }
+  const go = (buf) => {
+    if (siteMuted) return;
+    const src = ctx.createBufferSource();
+    src.buffer = buf;
+    src.connect(SFX.master);
+    src.start();
+  };
+  if (SFX.buf[name]) go(SFX.buf[name]);
+  else sfxLoad(name).then(go).catch(() => fallbackAudio(name));
+}
+
+function playYuumiSound(name) { if (name === 'Yuumi') sfxPlay('yuumi'); }
+function playVictorySound() { sfxPlay('victory'); }
+
+// Beim ersten Tippen: Audio freischalten und die Sounds vorladen
 function unlockAudio() {
-  if (victoryUnlocked || victoryRequested) return;
-  const a = document.getElementById('victory-sound');
-  if (!a) return;
-  a.muted = true;
-  const p = a.play();
-  if (p && p.then) {
-    p.then(() => {
-      if (victoryRequested) return;   // echter Sound läuft schon -> nicht anhalten
-      a.pause();
-      a.currentTime = 0;
-      a.muted = false;
-      victoryUnlocked = true;
-    }).catch(() => { a.muted = false; });
-  }
+  const ctx = sfxEnsure();
+  if (!ctx) return;
+  Object.keys(SFX_URLS).forEach(n => { if (!SFX.buf[n] && !SFX.failed[n]) sfxLoad(n).catch(() => {}); });
 }
-
-function playVictorySound() {
-  if (siteMuted) return;
-  const a = document.getElementById('victory-sound');
-  if (!a) return;
-  victoryRequested = true;
-  a.muted = false;
-  a.volume = 1;
-  a.currentTime = 0;
-  const p = a.play();
-  if (p && p.catch) {
-    p.catch((err) => {
-      console.warn('Sieges-Sound konnte nicht abgespielt werden:', err);
-      victoryRequested = false;
-    });
-  }
-  a.onended = () => { victoryRequested = false; victoryUnlocked = true; };
-}
-
-// iPhone/Safari zählt nur Klick bzw. touchend als "Berührung" für Audio
 document.addEventListener('click', unlockAudio);
 document.addEventListener('touchend', unlockAudio);
+
+// Das Katzen-Spiel nutzt dieselbe Lautstärke
+window.siteAudio = {
+  get ctx() { return sfxEnsure(); },
+  get out() { return SFX.master; }
+};
+
+function setRing(id, frac) {
+  const el = document.getElementById(id);
+  if (el) el.setAttribute('stroke-dasharray', (Math.max(0, Math.min(1, frac)) * 100).toFixed(1) + ' 100');
+}
 
 function toggle(name) {
   unlockAudio();
@@ -1101,7 +1221,7 @@ function render() {
       const header = document.createElement('div');
       header.className = 'section-header';
       header.style.color = roleColors[r];
-      header.innerHTML = `<span class="dot" style="background:${roleColors[r]}"></span>${r} <span style="color:#3a2e1a;font-size:0.9em">(${grouped[r].length})</span>`;
+      header.innerHTML = `<span class="dot" style="background:${roleColors[r]}"></span>${r} <span class="cnt">(${grouped[r].length})</span>`;
       grid.appendChild(header);
       grouped[r].sort((a, b) => a.name.localeCompare(b.name)).forEach(c => grid.appendChild(makeCard(c)));
     });
@@ -1122,7 +1242,7 @@ function makeCard(c) {
 
 // Stat-Anvil-Haken in der eigenen Liste umschalten
 function ownAnvil(name) {
-  if (!checked.has(name)) return;
+  if (MODE === 'aram' || !checked.has(name)) return;
   const d = details[name] || (details[name] = {});
   if (d.s) delete d.s; else d.s = 1;
   saveDetails();
@@ -1161,7 +1281,7 @@ function saveDateEditor() {
   const det = own ? details : kiryuDetails;
   const e = det[name] || (det[name] = {});
   if (/^\d{4}-\d{2}-\d{2}$/.test(v) && v <= todayISO()) e.d = v;
-  if (wantAnvil) e.s = 1; else delete e.s;
+  if (MODE !== 'aram') { if (wantAnvil) e.s = 1; else delete e.s; }
   closeDateEditor();
   if (own) {
     saveDetails();
@@ -1205,7 +1325,7 @@ async function uncheckAll() {
   if (checked.size === 0) return;
   const ok = await askConfirm(
     (!search && !roleFilter)
-      ? 'Wirklich deinen kompletten Fortschritt zurücksetzen?'
+      ? 'Wirklich deinen kompletten ' + M().label + '-Fortschritt zurücksetzen?'
       : 'Wirklich die gefilterten Champions zurücksetzen?',
     'Ja, zurücksetzen'
   );
@@ -1246,6 +1366,28 @@ function switchTab(tab) {
   if (tab === 'kiryu') { loadKiryuProgress(true); startPolling(); }
   else { stopPolling(); }
   if (tab === 'ach') openAchievements();
+  updateDocTitle(tab);
+  ['own', 'kiryu', 'ach', 'cat'].forEach(t => {
+    const bt = document.getElementById('tab-' + t + '-btn');
+    if (!bt) return;
+    if (t === tab) bt.setAttribute('aria-current', 'page'); else bt.removeAttribute('aria-current');
+  });
+  closeVolPop();
+  window.scrollTo({ top: 0 });
+}
+
+function currentTab() {
+  const ids = ['own', 'kiryu', 'ach', 'cat'];
+  for (const t of ids) {
+    const el = document.getElementById('tab-' + t);
+    if (el && el.classList.contains('active')) return t;
+  }
+  return 'own';
+}
+function updateDocTitle(tab) {
+  tab = tab || currentTab();
+  const titles = { own: 'Meine Checkliste', kiryu: 'Kiryu ' + M().word, ach: 'Achievements', cat: 'Katzen-Modus' };
+  document.title = (titles[tab] || 'Checkliste') + ' – ' + M().brand;
 }
 
 // fromTab = true, wenn der Kiryu-Tab gerade bewusst geöffnet wurde.
@@ -1253,6 +1395,7 @@ function switchTab(tab) {
 async function loadKiryuProgress(fromTab) {
   // Ungespeicherte Admin-Änderungen nicht durch Serverdaten überschreiben
   if (typeof dirty !== 'undefined' && (dirty || saveInFlight)) { renderKiryu(); return; }
+  const m = MODE;
 
   // Die komplette Champion-Liste immer anzeigen.
   // progress.json bestimmt NUR, welche Champions grün abgehakt sind.
@@ -1266,18 +1409,19 @@ async function loadKiryuProgress(fromTab) {
     try {
       // bevorzugt direkt aus dem Repository (immer aktuell)
       if (!ghConfigured()) throw new Error('GitHub nicht eingerichtet');
-      const cur = await ghRead();
+      const cur = await ghRead(STORE[m].file);
       savedChampions = cur.list;
       savedDetails = cur.details;
     } catch (e) {
       // Ersatz: die ausgelieferte progress.json (kann bis zu ein paar Minuten alt sein)
-      const response = await fetch('progress.json?ts=' + Date.now(), { cache: 'no-store' });
+      const response = await fetch(STORE[m].file + '?ts=' + Date.now(), { cache: 'no-store' });
       if (!response.ok) throw new Error('progress.json nicht gefunden');
       const data = await response.json();
       savedChampions = Array.isArray(data.checked_champions) ? data.checked_champions : [];
       savedDetails = cleanDetails(data.details, new Set(savedChampions));
     }
 
+    if (m !== MODE) return;   // inzwischen wurde der Modus gewechselt
     kiryuChecked = new Set(savedChampions);
     kiryuDetails = savedDetails;
     renderKiryu();
@@ -1285,8 +1429,8 @@ async function loadKiryuProgress(fromTab) {
     // Sieges-Sound: einmal pro Besuch, wenn alle Champions abgehakt sind
     if (fromTab === true
         && kiryuChecked.size >= champions.length
-        && !sessionStorage.getItem('kiryu_100_played')) {
-      try { sessionStorage.setItem('kiryu_100_played', '1'); } catch(e) {}
+        && !sessionStorage.getItem('kiryu_100_played_' + m)) {
+      try { sessionStorage.setItem('kiryu_100_played_' + m, '1'); } catch(e) {}
       playVictorySound();
     }
   } catch (error) {
@@ -1303,6 +1447,7 @@ function renderKiryu() {
   document.getElementById('kiryu-remaining').textContent = total - n;
   document.getElementById('kiryu-percent').textContent = Math.round(n / total * 100) + '%';
   document.getElementById('kiryu-progress-fill').style.width = (n / total * 100) + '%';
+  setRing('ring-kiryu', n / total);
   document.getElementById('kiryu-anvil').textContent = anvilSet(kiryuChecked, kiryuDetails).size;
 
   const grid = document.getElementById('kiryu-grid');
@@ -1320,7 +1465,7 @@ function renderKiryu() {
     header.className = 'section-header';
     header.style.color = roleColors[r];
     const done = group.filter(c => kiryuChecked.has(c.name)).length;
-    header.innerHTML = `<span class="dot" style="background:${roleColors[r]}"></span>${r} <span style="color:#3a2e1a;font-size:0.9em">(${done}/${group.length})</span>`;
+    header.innerHTML = `<span class="dot" style="background:${roleColors[r]}"></span>${r} <span class="cnt">(${done}/${group.length})</span>`;
     grid.appendChild(header);
 
     group.sort((a,b) => a.name.localeCompare(b.name)).forEach(c => {
@@ -1385,12 +1530,13 @@ let dirty = false;          // es gibt ungespeicherte Änderungen
 let saveInFlight = false;   // Speichern läuft gerade
 let saveTimer = null;
 let lastSaveAt = 0;
+let savePath = null;        // Datei, in die die offenen Änderungen gehören
 
 function ghConfigured() {
   return GH.owner && GH.repo && !GH.owner.startsWith('DEIN-') && !GH.repo.startsWith('DEIN-');
 }
-function ghUrl() {
-  return `https://api.github.com/repos/${GH.owner}/${GH.repo}/contents/${GH.path}`;
+function ghUrl(path) {
+  return `https://api.github.com/repos/${GH.owner}/${GH.repo}/contents/${path || M().file}`;
 }
 function ghHeaders(extra) {
   const h = Object.assign({ 'Accept': 'application/vnd.github+json' }, extra || {});
@@ -1421,8 +1567,8 @@ async function ghFail(res) {
 }
 
 // progress.json aus dem Repository lesen
-async function ghRead() {
-  const res = await fetch(ghUrl() + '?ref=' + encodeURIComponent(GH.branch), {
+async function ghRead(path) {
+  const res = await fetch(ghUrl(path) + '?ref=' + encodeURIComponent(GH.branch), {
     headers: ghHeaders(),
     cache: 'no-cache'      // fragt bei GitHub nach, ob sich etwas geändert hat (ETag)
   });
@@ -1437,10 +1583,11 @@ async function ghRead() {
 }
 
 // komplette Liste ins Repository schreiben
-async function ghWrite(list, det) {
+async function ghWrite(list, det, path) {
+  path = path || M().file;
   for (let attempt = 0; attempt < 3; attempt++) {
     let cur = { data: {}, sha: null };
-    try { cur = await ghRead(); }
+    try { cur = await ghRead(path); }
     catch (e) { if (e.status !== 404) throw e; }    // 404 = Datei gibt es noch nicht
 
     const data = Object.assign({}, cur.data, {
@@ -1449,13 +1596,13 @@ async function ghWrite(list, det) {
       updated: Math.floor(Date.now() / 1000)
     });
     const body = {
-      message: 'Kiryu Dedication: Fortschritt aktualisiert',
+      message: (path === STORE.aram.file ? 'Kiryu Reise (ARAM)' : 'Kiryu Dedication') + ': Fortschritt aktualisiert',
       content: b64enc(JSON.stringify(data, null, 2)),
       branch: GH.branch
     };
     if (cur.sha) body.sha = cur.sha;
 
-    const res = await fetch(ghUrl(), {
+    const res = await fetch(ghUrl(path), {
       method: 'PUT',
       headers: ghHeaders({ 'Content-Type': 'application/json' }),
       body: JSON.stringify(body)
@@ -1541,7 +1688,7 @@ function adminToggle(name) {
 
 // Stat-Anvil-Haken eines Champions in der Kiryu-Liste umschalten (nur Admin)
 function adminAnvil(name) {
-  if (!isAdmin || !kiryuChecked.has(name)) return;
+  if (MODE === 'aram' || !isAdmin || !kiryuChecked.has(name)) return;
   const d = kiryuDetails[name] || (kiryuDetails[name] = {});
   if (d.s) delete d.s; else d.s = 1;
   renderKiryu();
@@ -1550,6 +1697,7 @@ function adminAnvil(name) {
 
 // Mehrere schnelle Klicks werden zu einem Speichern zusammengefasst
 function scheduleSave() {
+  savePath = M().file;
   dirty = true;
   setAdminStatus('Speichern …');
   clearTimeout(saveTimer);
@@ -1563,7 +1711,7 @@ async function flushSave() {
   const snapshot = [...kiryuChecked];
   const detSnap = cleanDetails(kiryuDetails, kiryuChecked);
   try {
-    await ghWrite(snapshot, detSnap);
+    await ghWrite(snapshot, detSnap, savePath || M().file);
     lastSaveAt = Date.now();
     setAdminStatus('✓ Gespeichert – für alle sichtbar');
   } catch (err) {
@@ -1599,7 +1747,9 @@ async function pollKiryu() {
   if (Date.now() - lastSaveAt < 20000) return;     // direkt nach dem Speichern nicht überschreiben
   if (!ghConfigured()) return;
   try {
-    const cur = await ghRead();
+    const m = MODE;
+    const cur = await ghRead(STORE[m].file);
+    if (m !== MODE) return;
     const list = cur.list;
     const wasComplete = kiryuChecked.size >= champions.length;
     const same = list.length === kiryuChecked.size && list.every(n => kiryuChecked.has(n))
@@ -1685,39 +1835,19 @@ let catFlag = false;          // Merker, falls localStorage nicht geht
 let catEverywhere = false;
 let catTimer = null;
 
-// Stumm-Schalter (für alle Sounds) und Regenbogen-Katzen aus/an – werden gespeichert
-let siteMuted = false;
+// Regenbogen-Katzen aus/an – wird gespeichert
 let nyanOff = false;
-try {
-  siteMuted = localStorage.getItem('site_muted') === '1';
-  nyanOff = localStorage.getItem('nyan_off') === '1';
-} catch (e) {}
-
-function isSiteMuted() { return siteMuted; }
+try { nyanOff = localStorage.getItem('nyan_off') === '1'; } catch (e) {}
 
 function updateFab() {
-  const m = document.getElementById('mute-btn');
   const n = document.getElementById('nyan-btn');
-  if (m) {
-    m.textContent = siteMuted ? '🔇' : '🔊';
-    m.classList.toggle('off', siteMuted);
-    m.title = siteMuted ? 'Ton einschalten' : 'Ton ausschalten';
-  }
   if (n) {
     n.classList.toggle('off', nyanOff);
-    n.classList.toggle('slash', nyanOff);
+    n.setAttribute('aria-pressed', String(nyanOff));
     n.title = nyanOff ? 'Regenbogen-Katzen einschalten' : 'Regenbogen-Katzen ausschalten';
   }
-}
-
-function toggleMute() {
-  siteMuted = !siteMuted;
-  try { localStorage.setItem('site_muted', siteMuted ? '1' : '0'); } catch (e) {}
-  if (siteMuted) {
-    ['yuumi-sound', 'victory-sound'].forEach(id => { const a = document.getElementById(id); if (a) a.pause(); });
-    victoryRequested = false;
-  }
-  updateFab();
+  const sw = document.getElementById('sw-nyan');
+  if (sw) sw.setAttribute('aria-checked', String(!nyanOff));
 }
 
 function toggleNyan() {
@@ -1739,6 +1869,8 @@ function applyCatUnlock() {
   try { catEverywhere = localStorage.getItem(CAT_EVERYWHERE_KEY) === '1'; } catch (e) {}
   document.getElementById('tab-cat-btn').style.display = '';
   document.getElementById('nyan-btn').style.display = '';
+  const rowNyan = document.getElementById('row-nyan');
+  if (rowNyan) rowNyan.style.display = '';
   document.getElementById('cat-everywhere').checked = catEverywhere;
   updateCats();
 }
@@ -1761,7 +1893,8 @@ function updateCats() {
 
 function spawnCat() {
   if (document.hidden) return;
-  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (document.documentElement.classList.contains('reduce-motion') ||
+      (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
   const layer = document.getElementById('cat-layer');
   if (!layer || layer.children.length >= 8) return;
   const el = document.createElement('div');
@@ -1782,7 +1915,7 @@ function openCatGame() {
   catGameLoading = true;
   const root = document.getElementById('cat-game-root');
   const sc = document.createElement('script');
-  sc.src = 'catgame.js?v=2';
+  sc.src = 'catgame.js?v=3';
   sc.onload = () => {
     catGameLoading = false;
     window.CatGame.init(root);
@@ -1913,9 +2046,11 @@ function showToast(text) {
 // Wird bei jeder Änderung der eigenen Liste aufgerufen (über updateStats)
 function checkNewAchievements() {
   const now = unlockedMap(checked);
-  const aSet = anvilSet(checked, details);
-  unlockedMap(aSet, 'sa:', 'Stat Anvil · ').forEach((v, k) => now.set(k, v));
-  anvilTrack(aSet.size).forEach(l => { if (l.on) now.set('sa:track:' + l.need, 'Stat Anvil · ' + l.name); });
+  if (MODE !== 'aram') {
+    const aSet = anvilSet(checked, details);
+    unlockedMap(aSet, 'sa:', 'Stat Anvil · ').forEach((v, k) => now.set(k, v));
+    anvilTrack(aSet.size).forEach(l => { if (l.on) now.set('sa:track:' + l.need, 'Stat Anvil · ' + l.name); });
+  }
   if (knownAch) {
     const fresh = [...now.keys()].filter(id => !knownAch.has(id));
     if (fresh.length) {
@@ -1936,7 +2071,7 @@ function checkNewAchievements() {
 }
 
 function renderAch() {
-  const isA = achMode === 'anvil';
+  const isA = achMode === 'anvil' && MODE !== 'aram';
   const baseSet = achSource === 'own' ? checked : kiryuChecked;
   const baseDet = achSource === 'own' ? details : kiryuDetails;
   const set = isA ? anvilSet(baseSet, baseDet) : baseSet;
@@ -1960,7 +2095,7 @@ function renderAch() {
     const pct = ev.total ? ev.done / ev.total * 100 : 0;
     html += '<div class="ach-card' + (on === ev.levels.length ? ' done' : '') + '">' +
       '<div class="ach-head">' +
-        '<span class="ach-emblem" style="color:' + (g.color || '#c8aa6e') + '">' + emblem(g.id) + '</span>' +
+        '<span class="ach-emblem" style="color:' + (g.color || 'var(--gold)') + '">' + emblem(g.id) + '</span>' +
         '<span class="ach-name">' + g.name + '</span>' +
         '<span class="ach-count">' + ev.done + '/' + ev.total + '</span>' +
       '</div>' +
@@ -2008,11 +2143,229 @@ function setAchSource(src) {
   openAchievements();
 }
 
+// ===== LAUTSTÄRKE-OBERFLÄCHE =====
+function updateAudioUI() {
+  const off = siteMuted || siteVolume <= 0;
+  const icon = off ? '🔇' : siteVolume < 0.34 ? '🔈' : siteVolume < 0.67 ? '🔉' : '🔊';
+  const pct = Math.round(siteVolume * 100);
+  const btn = document.getElementById('mute-btn');
+  if (btn) { btn.textContent = icon; btn.classList.toggle('off', off); btn.title = off ? 'Ton aus' : 'Lautstärke ' + pct + ' %'; }
+  const vm = document.getElementById('vol-mute');
+  if (vm) {
+    vm.textContent = icon;
+    vm.setAttribute('aria-pressed', String(siteMuted));
+    vm.setAttribute('aria-label', siteMuted ? 'Ton einschalten' : 'Stumm schalten');
+  }
+  const r = document.getElementById('vol-range');
+  if (r) { r.value = pct; r.style.setProperty('--p', pct + '%'); }
+  const o = document.getElementById('vol-out');
+  if (o) o.textContent = siteMuted ? 'Stumm' : pct + ' %';
+  if (SFX.master && SFX.ctx) SFX.master.gain.setTargetAtTime(sfxGain(), SFX.ctx.currentTime, 0.02);
+}
+function saveAudioPrefs() {
+  try {
+    localStorage.setItem('site_volume', String(siteVolume));
+    localStorage.setItem('site_muted', siteMuted ? '1' : '0');
+  } catch (e) {}
+}
+function setVolume(v) {
+  siteVolume = Math.min(1, Math.max(0, (parseInt(v, 10) || 0) / 100));
+  if (siteVolume > 0) siteMuted = false;
+  saveAudioPrefs();
+  updateAudioUI();
+}
+function toggleMute() {
+  siteMuted = !siteMuted;
+  if (!siteMuted && siteVolume <= 0) siteVolume = 0.5;
+  saveAudioPrefs();
+  updateAudioUI();
+}
+function isSiteMuted() { return siteMuted || siteVolume <= 0; }
+function testSound() { unlockAudio(); sfxPlay('yuumi'); }
+function toggleVolPop(e) {
+  if (e) e.stopPropagation();
+  const pop = document.getElementById('vol-pop');
+  const open = pop.hidden;
+  pop.hidden = !open;
+  document.getElementById('mute-btn').setAttribute('aria-expanded', String(open));
+}
+function closeVolPop() {
+  const pop = document.getElementById('vol-pop');
+  if (pop && !pop.hidden) { pop.hidden = true; document.getElementById('mute-btn').setAttribute('aria-expanded', 'false'); }
+}
+document.addEventListener('click', (e) => { if (!e.target.closest('.pop-wrap')) closeVolPop(); });
+
+// ===== EINSTELLUNGEN =====
+// Wenn nötig, hier dein Impressum eintragen (HTML), z. B. '<p>Max Mustermann<br>Musterstraße 1<br>12345 Musterstadt</p>'
+const LEGAL_IMPRESSUM = '';
+let reduceMotion = false;
+try { reduceMotion = localStorage.getItem('reduce_motion') === '1'; } catch (e) {}
+function applyMotionPref() { document.documentElement.classList.toggle('reduce-motion', reduceMotion); }
+function toggleMotion() {
+  reduceMotion = !reduceMotion;
+  try { localStorage.setItem('reduce_motion', reduceMotion ? '1' : '0'); } catch (e) {}
+  applyMotionPref();
+  updateSettingsUI();
+}
+function updateSettingsUI() {
+  const sm = document.getElementById('sw-motion');
+  if (sm) sm.setAttribute('aria-checked', String(reduceMotion));
+  const sn = document.getElementById('sw-nyan');
+  if (sn) sn.setAttribute('aria-checked', String(!nyanOff));
+  const rn = document.getElementById('row-nyan');
+  if (rn) rn.style.display = catUnlocked() ? '' : 'none';
+  const ib = document.getElementById('impressum-block');
+  if (ib && LEGAL_IMPRESSUM) ib.innerHTML = '<h3>Impressum</h3>' + LEGAL_IMPRESSUM;
+}
+function openSettings() {
+  updateSettingsUI();
+  closeVolPop();
+  document.getElementById('settings-overlay').classList.add('open');
+}
+function closeSettings() { document.getElementById('settings-overlay').classList.remove('open'); }
+document.getElementById('settings-overlay').addEventListener('click', (e) => { if (e.target.id === 'settings-overlay') closeSettings(); });
+
+// ===== EIGENE DATEN SICHERN / LADEN =====
+function setDataMsg(t) { document.getElementById('data-msg').textContent = t; }
+function exportOwn() {
+  const payload = { v: 2, mode: MODE, checked: [...checked], details: cleanDetails(details, checked) };
+  const code = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+  const ta = document.getElementById('data-code');
+  ta.value = code;
+  ta.focus(); ta.select();
+  const plain = 'Code erzeugt – kopiere ihn und bewahre ihn sicher auf.';
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(code).then(() => setDataMsg('✓ Code erzeugt und in die Zwischenablage kopiert.'), () => setDataMsg(plain));
+  } else setDataMsg(plain);
+}
+async function importOwn() {
+  const raw = document.getElementById('data-code').value.trim();
+  if (!raw) { setDataMsg('Füge zuerst einen Code in das Feld ein.'); return; }
+  let o = null;
+  try { o = JSON.parse(decodeURIComponent(escape(atob(raw)))); } catch (e) {}
+  if (!o || !Array.isArray(o.checked)) { setDataMsg('⚠ Dieser Code ist ungültig.'); return; }
+  const names = new Set(champions.map(c => c.name));
+  const list = o.checked.filter(n => typeof n === 'string' && names.has(n));
+  const from = (o.mode === 'aram' || o.mode === 'arena') && o.mode !== MODE
+    ? ' Hinweis: Der Code stammt aus der ' + STORE[o.mode].label + '-Liste.' : '';
+  const ok = await askConfirm('Deine aktuelle ' + M().label + '-Liste wird durch ' + list.length +
+    ' Champions aus dem Code ersetzt.' + from + ' Fortfahren?', 'Ja, laden');
+  if (!ok) return;
+  checked = new Set(list);
+  details = cleanDetails(o.details, checked);
+  if (MODE === 'aram') Object.keys(details).forEach(n => { delete details[n].s; });
+  save(); saveDetails(); render(); updateStats();
+  setDataMsg('✓ ' + list.length + ' Champions geladen.');
+}
+
+// ===== MODUS WECHSELN =====
+function updateModeUI() {
+  const aram = MODE === 'aram';
+  document.documentElement.setAttribute('data-mode', MODE);
+  ['arena', 'aram'].forEach(m => {
+    const b = document.getElementById('mode-' + m);
+    if (!b) return;
+    b.classList.toggle('active', m === MODE);
+    b.setAttribute('aria-checked', String(m === MODE));
+  });
+  document.querySelectorAll('.mode-word').forEach(el => { el.textContent = M().word; });
+  document.querySelectorAll('.mode-label').forEach(el => { el.textContent = M().label; });
+  document.querySelectorAll('.mode-brand').forEach(el => { el.textContent = M().brand; });
+  const bn = document.getElementById('brand-name');
+  if (bn) bn.innerHTML = aram ? 'ARAM <b>Reise</b>' : 'Arena <b>Dedication</b>';
+  const tc = document.querySelector('meta[name="theme-color"]');
+  if (tc) tc.setAttribute('content', aram ? '#070d16' : '#0a0a14');
+  updateDocTitle();
+}
+
+// Offene Kiryu-Änderungen erst speichern, damit sie nicht in der falschen Datei landen
+async function settleKiryuSave() {
+  if (typeof dirty === 'undefined') return true;
+  clearTimeout(saveTimer);
+  const start = Date.now();
+  while ((dirty || saveInFlight) && Date.now() - start < 12000) {
+    if (dirty && !saveInFlight) {
+      await flushSave();
+      if (dirty && (document.getElementById('admin-status').textContent || '').startsWith('⚠')) break;
+    } else {
+      await new Promise(r => setTimeout(r, 150));
+    }
+  }
+  if (dirty || saveInFlight) {
+    const ok = await askConfirm('Deine letzten Kiryu-Änderungen konnten nicht gespeichert werden. Trotzdem wechseln? Sie gehen dann verloren.', 'Trotzdem wechseln');
+    if (!ok) return false;
+    dirty = false;
+  }
+  return true;
+}
+
+let modeBusy = false;
+async function setMode(m) {
+  if ((m !== 'arena' && m !== 'aram') || m === MODE || modeBusy) return;
+  modeBusy = true;
+  try {
+    if (!(await settleKiryuSave())) return;
+    MODE = m;
+    try { localStorage.setItem('site_mode', m); } catch (e) {}
+    try { history.replaceState(null, '', location.pathname + location.search + (m === 'aram' ? '#aram' : '')); } catch (e) {}
+    loadChecked();
+    loadDetails();
+    knownAch = null;
+    if (m === 'aram' && achMode === 'anvil') achMode = 'all';
+    kiryuChecked = new Set();
+    kiryuDetails = {};
+    lastSaveAt = 0;
+    setAdminStatus('');
+    updateModeUI();
+    render();
+    updateStats();
+    renderKiryu();
+    const tab = currentTab();
+    if (tab === 'ach') openAchievements();
+    else loadKiryuProgress(tab === 'kiryu');
+    showToast(m === 'aram' ? '❄️ ARAM Reise' : '⚔️ Arena Dedication');
+  } finally {
+    modeBusy = false;
+  }
+}
+
+// Links wie arenadedication.de/#aram wechseln auch bei bereits offener Seite
+window.addEventListener('hashchange', () => {
+  const h = (location.hash || '').toLowerCase();
+  if (h === '#aram') setMode('aram');
+  else if (h === '#arena') setMode('arena');
+});
+
+// ===== KOMFORT =====
+function clearSearch(id) {
+  const el = document.getElementById(id);
+  el.value = '';
+  el.focus();
+  if (id === 'search') render(); else renderKiryu();
+}
+window.addEventListener('scroll', () => {
+  const t = document.getElementById('to-top');
+  if (t) t.classList.toggle('show', window.scrollY > 700);
+}, { passive: true });
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') { closeVolPop(); closeSettings(); }
+  const tag = ((document.activeElement || {}).tagName || '');
+  if (e.key === '/' && !/^(INPUT|TEXTAREA|SELECT)$/.test(tag)) {
+    const own = document.getElementById('tab-own').classList.contains('active');
+    const kir = document.getElementById('tab-kiryu').classList.contains('active');
+    const el = document.getElementById(own ? 'search' : kir ? 'kiryu-search' : '');
+    if (el) { e.preventDefault(); el.focus(); }
+  }
+});
+
 document.getElementById('date-ok').onclick = saveDateEditor;
 document.getElementById('date-cancel').onclick = closeDateEditor;
 document.getElementById('date-overlay').onclick = (e) => { if (e.target.id === 'date-overlay') closeDateEditor(); };
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && dateCtx) closeDateEditor(); });
 
+updateModeUI();
+updateAudioUI();
+applyMotionPref();
 loadKiryuProgress();
 checkAdmin();
 initCatMode();
