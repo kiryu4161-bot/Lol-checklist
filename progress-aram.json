@@ -1,7 +1,8 @@
 {
   "checked_champions": [
     "Xerath",
-    "Gwen"
+    "Gwen",
+    "Tristana"
   ],
   "details": {
     "Xerath": {
@@ -9,7 +10,10 @@
     },
     "Gwen": {
       "d": "2026-12-14"
+    },
+    "Tristana": {
+      "d": "2026-12-14"
     }
   },
-  "updated": 1797283222
+  "updated": 1797285706
 }
