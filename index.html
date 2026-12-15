@@ -501,8 +501,30 @@ html[data-mode="aram"] .checkbox { border-color: rgba(143, 211, 244, 0.4); }
 html[data-mode="aram"] .toast { background: rgba(8, 18, 30, 0.94); }
 html[data-mode="aram"] .modal, html[data-mode="aram"] .popover { background: rgba(10, 18, 30, 0.98); }
 html[data-mode="aram"] .to-top { background: rgba(10, 18, 30, 0.9); }
-html[data-mode="aram"] .canvil, html[data-mode="aram"] .date-anvil { display: none !important; }
-html[data-mode="aram"] .champion.checked.anvil { border-color: rgba(76, 175, 80, 0.5); box-shadow: none; }
+.canvil .dmg-ic, .date-anvil .dmg-ic { display: none; }
+html[data-mode="aram"] .canvil .anv-ic, html[data-mode="aram"] .date-anvil .anv-ic { display: none; }
+html[data-mode="aram"] .canvil .dmg-ic, html[data-mode="aram"] .date-anvil .dmg-ic { display: block; }
+html[data-mode="aram"] .canvil { color: #2a3440; }
+html[data-mode="aram"] .canvil:hover { color: #e0566a; }
+html[data-mode="aram"] .canvil.on { color: #ff4d62; filter: drop-shadow(0 0 4px #ff4d6299); }
+html[data-mode="aram"] .champion.checked.anvil { border-color: #b8344a; box-shadow: inset 0 0 14px #ff4d6218, 0 0 8px #ff4d621a; }
+html[data-mode="aram"] .date-anvil { color: #ff8a9a; }
+html[data-mode="aram"] .date-anvil input { accent-color: #ff4d62; }
+html[data-mode="aram"] .date-anvil svg { color: #ff4d62; }
+html[data-mode="aram"] .num.orange { color: #ff6b7e; }
+html[data-mode="aram"] .sa-big { color: #ff5a6e; }
+html[data-mode="aram"] .sa-hero { border-color: #7a1f2e; background: radial-gradient(circle at 12% 18%, #3d0c16 0%, #1a080c 55%, #0d0507 100%); box-shadow: 0 0 30px #ff4d621a, inset 0 0 40px #ff4d620d; }
+html[data-mode="aram"] .sa-ring { background: radial-gradient(circle at 50% 30%, #2b0a12, #0d0507); }
+html[data-mode="aram"] .sa-medal span { color: #a0606c; }
+html[data-mode="aram"] .sa-embers i { background: #ff4d62; }
+html[data-mode="aram"] .sa-title { color: #ff8a9a; }
+html[data-mode="aram"] .sa-bar > div { background: linear-gradient(90deg, #7a1424, #ff4d62, #ffb0bc); }
+html[data-mode="aram"] .sa-next, html[data-mode="aram"] .sa-count span { color: #d08a96; }
+html[data-mode="aram"] .sa-next b { color: #ffb0bc; }
+html[data-mode="aram"] #ach-content.sa .ach-section { color: #e0566a; border-color: #3a1218; }
+html[data-mode="aram"] #ach-content.sa .ach-card { background: linear-gradient(#170a0d, #0d0607); border-color: #3a1218; }
+html[data-mode="aram"] #ach-content.sa .ach-card.done { border-color: #ff4d62; box-shadow: 0 0 16px #ff4d6233; }
+html[data-mode="aram"] #ach-content.sa .ach-bar > div { background: linear-gradient(90deg, #7a1424, #ff4d62); }
 html[data-mode="aram"] .arena-only, html:not([data-mode="aram"]) .aram-only { display: none !important; }
 </style>
 </head>
@@ -566,7 +588,7 @@ html[data-mode="aram"] .arena-only, html:not([data-mode="aram"]) .aram-only { di
     <div class="stat-box"><div class="num" id="total-count">173</div><div class="label">Gesamt</div></div>
     <div class="stat-box"><div class="num" id="checked-count">0</div><div class="label">Abgehakt</div></div>
     <div class="stat-box"><div class="num" id="remaining-count">173</div><div class="label">Verbleibend</div></div>
-    <div class="stat-box arena-only"><div class="num orange" id="anvil-count">0</div><div class="label">⚒ Stat Anvil</div></div>
+    <div class="stat-box"><div class="num orange" id="anvil-count">0</div><div class="label"><span class="arena-only">⚒ Stat Anvil</span><span class="aram-only">⚔️ Most Damage</span></div></div>
     <div class="stat-box ring-box">
       <div class="ring"><svg viewBox="0 0 36 36" aria-hidden="true"><circle class="rb" cx="18" cy="18" r="15.9155"/><circle class="rf" id="ring-own" cx="18" cy="18" r="15.9155" stroke-dasharray="0 100"/></svg></div>
       <div><div class="num" id="percent">0%</div><div class="label">Fortschritt</div></div>
@@ -604,7 +626,7 @@ html[data-mode="aram"] .arena-only, html:not([data-mode="aram"]) .aram-only { di
   </div>
   <div class="hint">
     <span>✓ Nur in deinem Browser gespeichert</span>
-    <span class="arena-only">⚒ Amboss antippen = mit Stat Anvil gewonnen</span>
+    <span class="arena-only">⚒ Amboss antippen = mit Stat Anvil gewonnen</span><span class="aram-only">⚔️ Schwert antippen = Most Damage gemacht</span>
     <span>📅 Datum antippen zum Ändern</span>
   </div>
 
@@ -629,7 +651,7 @@ html[data-mode="aram"] .arena-only, html:not([data-mode="aram"]) .aram-only { di
       <button class="action-btn primary" id="admin-login-btn" onclick="doLogin()" style="display:none">Anmelden</button>
     </div>
     <div class="admin-row" id="admin-logged-row" style="display:none">
-      <span class="admin-ok">✓ Eingeloggt – Klick hakt ab<span class="arena-only"> · ⚒ = Stat Anvil</span> · Datum antippen zum Ändern</span>
+      <span class="admin-ok">✓ Eingeloggt – Klick hakt ab<span class="arena-only"> · ⚒ = Stat Anvil</span><span class="aram-only"> · ⚔️ = Most Damage</span> · Datum antippen zum Ändern</span>
       <button class="action-btn sm" onclick="doLogout()">Abmelden</button>
     </div>
     <div class="admin-status" id="admin-status"></div>
@@ -639,7 +661,7 @@ html[data-mode="aram"] .arena-only, html:not([data-mode="aram"]) .aram-only { di
     <div class="stat-box"><div class="num" id="kiryu-total">173</div><div class="label">Gesamt</div></div>
     <div class="stat-box"><div class="num" id="kiryu-checked">0</div><div class="label">Abgehakt</div></div>
     <div class="stat-box"><div class="num" id="kiryu-remaining">173</div><div class="label">Verbleibend</div></div>
-    <div class="stat-box arena-only"><div class="num orange" id="kiryu-anvil">0</div><div class="label">⚒ Stat Anvil</div></div>
+    <div class="stat-box"><div class="num orange" id="kiryu-anvil">0</div><div class="label"><span class="arena-only">⚒ Stat Anvil</span><span class="aram-only">⚔️ Most Damage</span></div></div>
     <div class="stat-box ring-box">
       <div class="ring"><svg viewBox="0 0 36 36" aria-hidden="true"><circle class="rb" cx="18" cy="18" r="15.9155"/><circle class="rf" id="ring-kiryu" cx="18" cy="18" r="15.9155" stroke-dasharray="0 100"/></svg></div>
       <div><div class="num" id="kiryu-percent">0%</div><div class="label">Fortschritt</div></div>
@@ -671,9 +693,9 @@ html[data-mode="aram"] .arena-only, html:not([data-mode="aram"]) .aram-only { di
       <button class="sort-btn active" id="ach-src-own" onclick="setAchSource('own')">Meine Liste</button>
       <button class="sort-btn" id="ach-src-kiryu" onclick="setAchSource('kiryu')">👑 Kiryu</button>
     </div>
-    <div class="ach-source arena-only">
+    <div class="ach-source">
       <button class="sort-btn active" id="ach-mode-all" onclick="setAchMode('all')">🏆 Alle Siege</button>
-      <button class="sort-btn" id="ach-mode-anvil" onclick="setAchMode('anvil')">⚒ Stat Anvil</button>
+      <button class="sort-btn" id="ach-mode-anvil" onclick="setAchMode('anvil')"><span class="arena-only">⚒ Stat Anvil</span><span class="aram-only">⚔️ Most Damage</span></button>
     </div>
   </div>
   <div class="ach-summary" id="ach-summary"></div>
@@ -730,7 +752,7 @@ html[data-mode="aram"] .arena-only, html:not([data-mode="aram"]) .aram-only { di
       </div>
 
       <h3>Meine Daten</h3>
-      <p class="muted">Sichere deine <span class="mode-label">Arena</span>-Liste (Haken, Datum<span class="arena-only">, Stat Anvil</span>) als Code, um sie auf einem anderen Gerät oder nach dem Löschen des Browserspeichers wiederherzustellen.</p>
+      <p class="muted">Sichere deine <span class="mode-label">Arena</span>-Liste (Haken, Datum<span class="arena-only">, Stat Anvil</span><span class="aram-only">, Most Damage</span>) als Code, um sie auf einem anderen Gerät oder nach dem Löschen des Browserspeichers wiederherzustellen.</p>
       <div class="btn-row">
         <button class="action-btn" onclick="exportOwn()">📤 Code erzeugen</button>
         <button class="action-btn" onclick="importOwn()">📥 Code laden</button>
@@ -752,7 +774,7 @@ html[data-mode="aram"] .arena-only, html:not([data-mode="aram"]) .aram-only { di
   <div class="modal" role="dialog" aria-modal="true">
     <p id="date-title" style="font-weight:700;font-size:1.05em"></p>
     <input type="date" id="date-input" class="date-input" aria-label="Datum des Siegs">
-    <label class="date-anvil"><input type="checkbox" id="date-anvil"> <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M5 19C9 19 12 15 17 15H41V22H31C31 27 33 30 36 33V38H12V33C15 30 17 27 17 22H15C12 22 8 21 5 19Z"/></svg> Mit Stat Anvil gewonnen</label>
+    <label class="date-anvil"><input type="checkbox" id="date-anvil"> <svg class="dmg-ic" viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M37 4l7 1 1 7-19 19-4-4-4 4-3-3 4-4-4-4zM12 29l7 7-3 3-2-2-6 6a2.5 2.5 0 0 1-4-4l6-6-2-2z"/></svg><svg class="anv-ic" viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M5 19C9 19 12 15 17 15H41V22H31C31 27 33 30 36 33V38H12V33C15 30 17 27 17 22H15C12 22 8 21 5 19Z"/></svg> <span class="arena-only">Mit Stat Anvil gewonnen</span><span class="aram-only">Most Damage gemacht</span></label>
     <div class="modal-btns">
       <button class="action-btn" id="date-cancel">Abbrechen</button>
       <button class="action-btn primary" id="date-ok">Speichern</button>
@@ -993,7 +1015,7 @@ function save() {
 const DETAILS_KEY = 'lol_details_v1';
 let details = {};          // eigene Liste
 let kiryuDetails = {};     // öffentliche Kiryu-Liste
-const ANVIL_FILL = '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M5 19C9 19 12 15 17 15H41V22H31C31 27 33 30 36 33V38H12V33C15 30 17 27 17 22H15C12 22 8 21 5 19Z"/><path d="M30 9l2-5M36 10l4-4M42 14l4-2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>';
+const ANVIL_FILL = '<svg class="anv-ic" viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M5 19C9 19 12 15 17 15H41V22H31C31 27 33 30 36 33V38H12V33C15 30 17 27 17 22H15C12 22 8 21 5 19Z"/><path d="M30 9l2-5M36 10l4-4M42 14l4-2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg><svg class="dmg-ic" viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M37 4l7 1 1 7-19 19-4-4-4 4-3-3 4-4-4-4zM12 29l7 7-3 3-2-2-6 6a2.5 2.5 0 0 1-4-4l6-6-2-2z"/></svg>';
 
 function pad2(n) { return (n < 10 ? '0' : '') + n; }
 function todayISO() {
@@ -1052,7 +1074,8 @@ function updateCardExtras(div, name, set, det, ro) {
   av.classList.toggle('on', !!d.s);
   av.classList.toggle('ro', !!ro);
   av.style.display = (ro && !d.s) ? 'none' : '';
-  av.title = d.s ? 'Mit Stat Anvil gewonnen' + (ro ? '' : ' (antippen zum Ändern)') : (ro ? '' : 'Mit Stat Anvil gewonnen? (antippen)');
+  const lbl = MODE === 'aram' ? 'Most Damage gemacht' : 'Mit Stat Anvil gewonnen';
+  av.title = d.s ? lbl + (ro ? '' : ' (antippen zum Ändern)') : (ro ? '' : lbl + '? (antippen)');
   dt.textContent = d.d ? fmtDateShort(d.d) : '–';
   dt.classList.toggle('nodate', !d.d);
   dt.classList.toggle('ro', !!ro);
@@ -1253,7 +1276,7 @@ function makeCard(c) {
 
 // Stat-Anvil-Haken in der eigenen Liste umschalten
 function ownAnvil(name) {
-  if (MODE === 'aram' || !checked.has(name)) return;
+  if (!checked.has(name)) return;
   const d = details[name] || (details[name] = {});
   if (d.s) delete d.s; else d.s = 1;
   saveDetails();
@@ -1292,7 +1315,7 @@ function saveDateEditor() {
   const det = own ? details : kiryuDetails;
   const e = det[name] || (det[name] = {});
   if (/^\d{4}-\d{2}-\d{2}$/.test(v) && v <= todayISO()) e.d = v;
-  if (MODE !== 'aram') { if (wantAnvil) e.s = 1; else delete e.s; }
+  if (wantAnvil) e.s = 1; else delete e.s;
   closeDateEditor();
   if (own) {
     saveDetails();
@@ -1703,7 +1726,7 @@ function adminToggle(name) {
 
 // Stat-Anvil-Haken eines Champions in der Kiryu-Liste umschalten (nur Admin)
 function adminAnvil(name) {
-  if (MODE === 'aram' || !isAdmin || !kiryuChecked.has(name)) return;
+  if (!isAdmin || !kiryuChecked.has(name)) return;
   const d = kiryuDetails[name] || (kiryuDetails[name] = {});
   if (d.s) delete d.s; else d.s = 1;
   renderKiryu();
@@ -1943,7 +1966,7 @@ function openCatGame() {
   catGameLoading = true;
   const root = document.getElementById('cat-game-root');
   const sc = document.createElement('script');
-  sc.src = 'catgame.js?v=7';
+  sc.src = 'catgame.js?v=11';
   sc.onload = () => {
     catGameLoading = false;
     window.CatGame.init(root);
@@ -1978,39 +2001,42 @@ const ANVIL_TRACK = [
 const SA_METAL = ['#8f96a3', '#cd7f32', '#d5dbe3', '#ffd24a', '#6dffc8', '#ff6b81', '#7fe3ff', '#ff7a2b'];
 let achMode = 'all';
 
+const DMG_TRACK = ['Erster Treffer', 'Schadensquelle', 'Glaskanone', 'Teamfight-Star', 'Zerstörer', 'Damage-Monster', 'Schrecken der Brücke', 'Unaufhaltsam'];
+const DMG_METAL = ['#8f96a3', '#cd7f32', '#d5dbe3', '#ffd24a', '#ff9a5a', '#ff4d62', '#c86bff', '#ff2a4a'];
+ICONS.dmg = '<path d="M38 5l6 1 1 6-19 19-6-6zM20 25l6 6M12 30l6 6-3 3-6-6zM9 36l-5 5"/>';
 function anvilTrack(count) {
-  const total = champions.length;
+  const total = champions.length, aram = MODE === 'aram';
   return ANVIL_TRACK.map((t, k) => {
     const need = t.n === 0 ? total : Math.min(t.n, total);
-    return { need: need, name: t.name, color: SA_METAL[k], on: count >= need };
+    return { need: need, name: aram ? DMG_TRACK[k] : t.name, color: (aram ? DMG_METAL : SA_METAL)[k], on: count >= need };
   });
 }
 
 function anvilHeroHtml(count, checkedCount, levels) {
-  const total = champions.length;
+  const total = champions.length, aram = MODE === 'aram', ic = aram ? 'dmg' : 'anvil';
   const next = levels.find(l => !l.on);
   const left = next ? next.need - count : 0;
   const pct = total ? count / total * 100 : 0;
   const sub = checkedCount
-    ? 'Du hast ' + checkedCount + ' Champions abgehakt – davon ' + count + ' mit Stat Anvil.'
+    ? 'Du hast ' + checkedCount + ' Champions abgehakt – davon ' + count + (aram ? ' mit Most Damage.' : ' mit Stat Anvil.')
     : 'Noch keine Champions abgehakt.';
   return '<div class="sa-hero">' +
     '<div class="sa-embers"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>' +
     '<div class="sa-top">' +
-      '<div class="sa-big">' + emblem('anvil') + '</div>' +
+      '<div class="sa-big">' + emblem(ic) + '</div>' +
       '<div class="sa-info">' +
-        '<div class="sa-title">Stat Anvil</div>' +
+        '<div class="sa-title">' + (aram ? 'Most Damage' : 'Stat Anvil') + '</div>' +
         '<div class="sa-count">' + count + ' <span>/ ' + total + ' Champions</span></div>' +
         '<div class="sa-bar"><div style="width:' + pct + '%"></div></div>' +
         '<div class="sa-next">' + (next
           ? 'Nächste Stufe: <b>' + next.name + '</b> – noch ' + left + ' Champion' + (left === 1 ? '' : 's')
-          : '🔥 Alle Stufen geschmiedet!') + '</div>' +
+          : (aram ? '⚔️ Alle Stufen erreicht – reines Damage-Monster!' : '🔥 Alle Stufen geschmiedet!')) + '</div>' +
         '<div class="sa-next" style="margin-top:2px;opacity:.75">' + sub + '</div>' +
       '</div>' +
     '</div>' +
     '<div class="sa-track">' + levels.map(l =>
-      '<div class="sa-medal' + (l.on ? ' on' : '') + '" style="--c:' + l.color + '" title="' + l.need + ' Champions mit Stat Anvil">' +
-      '<div class="sa-ring">' + emblem('anvil') + '</div><b>' + l.need + '</b><span>' + l.name + '</span></div>'
+      '<div class="sa-medal' + (l.on ? ' on' : '') + '" style="--c:' + l.color + '" title="' + l.need + (aram ? ' Champions mit Most Damage' : ' Champions mit Stat Anvil') + '">' +
+      '<div class="sa-ring">' + emblem(ic) + '</div><b>' + l.need + '</b><span>' + l.name + '</span></div>'
     ).join('') + '</div>' +
   '</div>';
 }
@@ -2074,17 +2100,17 @@ function showToast(text) {
 // Wird bei jeder Änderung der eigenen Liste aufgerufen (über updateStats)
 function checkNewAchievements() {
   const now = unlockedMap(checked);
-  if (MODE !== 'aram') {
-    const aSet = anvilSet(checked, details);
-    unlockedMap(aSet, 'sa:', 'Stat Anvil · ').forEach((v, k) => now.set(k, v));
-    anvilTrack(aSet.size).forEach(l => { if (l.on) now.set('sa:track:' + l.need, 'Stat Anvil · ' + l.name); });
+  {
+    const aSet = anvilSet(checked, details), lab = MODE === 'aram' ? 'Most Damage · ' : 'Stat Anvil · ';
+    unlockedMap(aSet, 'sa:', lab).forEach((v, k) => now.set(k, v));
+    anvilTrack(aSet.size).forEach(l => { if (l.on) now.set('sa:track:' + l.need, lab + l.name); });
   }
   if (knownAch) {
     const fresh = [...now.keys()].filter(id => !knownAch.has(id));
     if (fresh.length) {
       const lastKey = fresh[fresh.length - 1];
-      showToast((lastKey.indexOf('sa:') === 0 ? '⚒ Stat-Anvil-Achievement: ' : '🏆 Achievement freigeschaltet: ') +
-                now.get(lastKey).replace(/^Stat Anvil · /, '') +
+      showToast((lastKey.indexOf('sa:') === 0 ? (MODE === 'aram' ? '⚔️ Most-Damage-Achievement: ' : '⚒ Stat-Anvil-Achievement: ') : '🏆 Achievement freigeschaltet: ') +
+                now.get(lastKey).replace(/^(Stat Anvil|Most Damage) · /, '') +
                 (fresh.length > 1 ? '  (+' + (fresh.length - 1) + ')' : ''));
     }
   }
@@ -2099,7 +2125,7 @@ function checkNewAchievements() {
 }
 
 function renderAch() {
-  const isA = achMode === 'anvil' && MODE !== 'aram';
+  const isA = achMode === 'anvil';
   const baseSet = achSource === 'own' ? checked : kiryuChecked;
   const baseDet = achSource === 'own' ? details : kiryuDetails;
   const set = isA ? anvilSet(baseSet, baseDet) : baseSet;
@@ -2281,7 +2307,7 @@ async function importOwn() {
   if (!ok) return;
   checked = new Set(list);
   details = cleanDetails(o.details, checked);
-  if (MODE === 'aram') Object.keys(details).forEach(n => { delete details[n].s; });
+  if (o.mode && o.mode !== MODE) Object.keys(details).forEach(n => { delete details[n].s; });
   save(); saveDetails(); render(); updateStats();
   setDataMsg('✓ ' + list.length + ' Champions geladen.');
 }
@@ -2339,7 +2365,6 @@ async function setMode(m) {
     loadChecked();
     loadDetails();
     knownAch = null;
-    if (m === 'aram' && achMode === 'anvil') achMode = 'all';
     kiryuChecked = new Set();
     kiryuDetails = {};
     lastSaveAt = 0;
