@@ -526,6 +526,7 @@ html[data-mode="aram"] .arena-only, html:not([data-mode="aram"]) .aram-only { di
       <button class="tab-btn active" id="tab-own-btn" onclick="switchTab('own')"><span class="ti" aria-hidden="true">✓</span><span class="tl">Meine Liste</span></button>
       <button class="tab-btn" id="tab-kiryu-btn" onclick="switchTab('kiryu')"><span class="ti" aria-hidden="true">👑</span><span class="tl">Kiryu</span></button>
       <button class="tab-btn" id="tab-ach-btn" onclick="switchTab('ach')"><span class="ti" aria-hidden="true">🏆</span><span class="tl">Achievements</span></button>
+      <button class="tab-btn" id="tab-quiz-btn" onclick="switchTab('quiz')"><span class="ti" aria-hidden="true">🧩</span><span class="tl">Rätsel</span></button>
       <button class="tab-btn" id="tab-cat-btn" onclick="switchTab('cat')" style="display:none"><span class="ti" aria-hidden="true">🐱</span><span class="tl">Katzen-Modus</span></button>
     </nav>
 
@@ -679,6 +680,16 @@ html[data-mode="aram"] .arena-only, html:not([data-mode="aram"]) .aram-only { di
   <div id="ach-content"></div>
 </section>
 
+<section class="tab-panel" id="tab-quiz" aria-labelledby="quiz-title">
+  <div class="page-head">
+    <div>
+      <h1 id="quiz-title">Tägliche Rätsel</h1>
+      <p class="subtitle">Jeden Tag neue Champion-Rätsel – für alle gleich</p>
+    </div>
+  </div>
+  <div id="quiz-root"><div class="cat-loading">Lade Rätsel …</div></div>
+</section>
+
 <section class="tab-panel" id="tab-cat" aria-label="Katzen-Modus">
   <div class="cat-bar">
     <label class="cat-switch"><input type="checkbox" id="cat-everywhere" onchange="setCatEverywhere(this.checked)"> 🌈 Regenbogen-Katzen auch auf allen anderen Tabs</label>
@@ -690,7 +701,7 @@ html[data-mode="aram"] .arena-only, html:not([data-mode="aram"]) .aram-only { di
 
 <footer class="site-footer">
   <div class="wrap">
-    <p><span class="mode-brand">Arena Dedication</span> ist ein Fan-Projekt und wird nicht von Riot Games unterstützt. League of Legends und Riot Games sind Marken bzw. eingetragene Marken von Riot Games, Inc.</p>
+    <p><span class="mode-brand">Arena Dedication</span> ist ein Fan-Projekt und wird nicht von Riot Games unterstützt. Es spiegelt nicht die Ansichten oder Meinungen von Riot Games oder von Personen wider, die offiziell an der Produktion oder Verwaltung von Riot-Games-Eigentum beteiligt sind. Riot Games und alle zugehörigen Eigentümer sind Marken oder eingetragene Marken von Riot Games, Inc. Champion-Bilder: Riot Games (Data Dragon).</p>
     <div class="links">
       <a href="#" onclick="openSettings(); return false;">Einstellungen &amp; Datenschutz</a>
       <span aria-hidden="true">·</span>
@@ -1357,6 +1368,8 @@ function switchTab(tab) {
   document.getElementById('tab-kiryu-btn').classList.toggle('active', tab === 'kiryu');
   document.getElementById('tab-ach').classList.toggle('active', tab === 'ach');
   document.getElementById('tab-ach-btn').classList.toggle('active', tab === 'ach');
+  document.getElementById('tab-quiz').classList.toggle('active', tab === 'quiz');
+  document.getElementById('tab-quiz-btn').classList.toggle('active', tab === 'quiz');
   document.getElementById('tab-cat').classList.toggle('active', tab === 'cat');
   document.getElementById('tab-cat-btn').classList.toggle('active', tab === 'cat');
   document.body.classList.toggle('cat-mode', tab === 'cat');
@@ -1366,8 +1379,10 @@ function switchTab(tab) {
   if (tab === 'kiryu') { loadKiryuProgress(true); startPolling(); }
   else { stopPolling(); }
   if (tab === 'ach') openAchievements();
+  if (tab === 'quiz') openQuiz();
+  else if (window.LolQuiz) window.LolQuiz.hide();
   updateDocTitle(tab);
-  ['own', 'kiryu', 'ach', 'cat'].forEach(t => {
+  ['own', 'kiryu', 'ach', 'quiz', 'cat'].forEach(t => {
     const bt = document.getElementById('tab-' + t + '-btn');
     if (!bt) return;
     if (t === tab) bt.setAttribute('aria-current', 'page'); else bt.removeAttribute('aria-current');
@@ -1377,7 +1392,7 @@ function switchTab(tab) {
 }
 
 function currentTab() {
-  const ids = ['own', 'kiryu', 'ach', 'cat'];
+  const ids = ['own', 'kiryu', 'ach', 'quiz', 'cat'];
   for (const t of ids) {
     const el = document.getElementById('tab-' + t);
     if (el && el.classList.contains('active')) return t;
@@ -1386,7 +1401,7 @@ function currentTab() {
 }
 function updateDocTitle(tab) {
   tab = tab || currentTab();
-  const titles = { own: 'Meine Checkliste', kiryu: 'Kiryu ' + M().word, ach: 'Achievements', cat: 'Katzen-Modus' };
+  const titles = { own: 'Meine Checkliste', kiryu: 'Kiryu ' + M().word, ach: 'Achievements', quiz: 'Tägliche Rätsel', cat: 'Katzen-Modus' };
   document.title = (titles[tab] || 'Checkliste') + ' – ' + M().brand;
 }
 
@@ -1770,6 +1785,7 @@ document.addEventListener('visibilitychange', () => {
 // ===== ACHIEVEMENTS =====
 // Daten pro Champion: [Geschlecht, Region]  (M = männlich, W = weiblich, A = andere; '?' = unbekannt, wird übersprungen)
 const CH_META = {"Aatrox":["M","Shurima"],"Ahri":["W","Ionia"],"Akali":["W","Ionia"],"Akshan":["M","Shurima"],"Alistar":["M","Noxus"],"Ambessa":["W","Noxus"],"Amumu":["M","Shurima"],"Anivia":["W","Freljord"],"Annie":["W","Noxus"],"Aphelios":["M","Targon"],"Ashe":["W","Freljord"],"Aurelion Sol":["M","Targon"],"Aurora":["W","Freljord"],"Azir":["M","Shurima"],"Bard":["M","Ohne Region"],"Bel'Veth":["W","Leere"],"Blitzcrank":["A","Zaun"],"Brand":["M","Ohne Region"],"Braum":["M","Freljord"],"Briar":["W","Noxus"],"Caitlyn":["W","Piltover"],"Camille":["W","Piltover"],"Cassiopeia":["W","Noxus"],"Cho'Gath":["A","Leere"],"Corki":["M","Bandle City"],"Darius":["M","Noxus"],"Diana":["W","Targon"],"Dr. Mundo":["M","Zaun"],"Draven":["M","Noxus"],"Ekko":["M","Zaun"],"Elise":["W","Schatteninseln"],"Evelynn":["W","Ohne Region"],"Ezreal":["M","Piltover"],"Fiddlesticks":["A","Ohne Region"],"Fiora":["W","Demacia"],"Fizz":["M","Bilgewater"],"Galio":["M","Demacia"],"Gangplank":["M","Bilgewater"],"Garen":["M","Demacia"],"Gnar":["M","Freljord"],"Gragas":["M","Freljord"],"Graves":["M","Bilgewater"],"Gwen":["W","Schatteninseln"],"Hecarim":["M","Schatteninseln"],"Heimerdinger":["M","Piltover"],"Hwei":["M","Ionia"],"Illaoi":["W","Bilgewater"],"Irelia":["W","Ionia"],"Ivern":["M","Ionia"],"Janna":["W","Zaun"],"Jarvan IV":["M","Demacia"],"Jax":["M","Ohne Region"],"Jayce":["M","Piltover"],"Jhin":["M","Ionia"],"Jinx":["W","Zaun"],"K'Sante":["M","Shurima"],"Kai'Sa":["W","Leere"],"Kalista":["W","Schatteninseln"],"Karma":["W","Ionia"],"Karthus":["M","Schatteninseln"],"Kassadin":["M","Leere"],"Katarina":["W","Noxus"],"Kayle":["W","Demacia"],"Kayn":["M","Ionia"],"Kennen":["M","Ionia"],"Kha'Zix":["A","Leere"],"Kindred":["A","Ohne Region"],"Kled":["M","Noxus"],"Kog'Maw":["A","Leere"],"LeBlanc":["W","Noxus"],"Lee Sin":["M","Ionia"],"Locke":["?","?"],"Leona":["W","Targon"],"Lillia":["W","Ionia"],"Lissandra":["W","Freljord"],"Lucian":["M","Demacia"],"Lulu":["W","Bandle City"],"Lux":["W","Demacia"],"Malphite":["M","Ixtal"],"Malzahar":["M","Leere"],"Maokai":["M","Schatteninseln"],"Master Yi":["M","Ionia"],"Mel":["W","Noxus"],"Miss Fortune":["W","Bilgewater"],"Mordekaiser":["M","Noxus"],"Milio":["M","Ixtal"],"Morgana":["W","Demacia"],"Naafiri":["W","Shurima"],"Nami":["W","Ohne Region"],"Nasus":["M","Shurima"],"Nautilus":["M","Bilgewater"],"Neeko":["W","Ixtal"],"Nidalee":["W","Ixtal"],"Nilah":["W","Bilgewater"],"Nocturne":["A","Ohne Region"],"Nunu & Willump":["M","Freljord"],"Olaf":["M","Freljord"],"Orianna":["W","Piltover"],"Ornn":["M","Freljord"],"Pantheon":["M","Targon"],"Poppy":["W","Demacia"],"Pyke":["M","Bilgewater"],"Qiyana":["W","Ixtal"],"Quinn":["W","Demacia"],"Rakan":["M","Ionia"],"Rammus":["A","Shurima"],"Rek'Sai":["W","Leere"],"Rell":["W","Noxus"],"Renata Glasc":["W","Zaun"],"Renekton":["M","Shurima"],"Rengar":["M","Ixtal"],"Riven":["W","Noxus"],"Rumble":["M","Bandle City"],"Ryze":["M","Ohne Region"],"Samira":["W","Shurima"],"Sejuani":["W","Freljord"],"Senna":["W","Schatteninseln"],"Seraphine":["W","Piltover"],"Sett":["M","Ionia"],"Shaco":["M","Ohne Region"],"Shen":["M","Ionia"],"Shyvana":["W","Demacia"],"Singed":["M","Zaun"],"Sion":["M","Noxus"],"Sivir":["W","Shurima"],"Skarner":["M","Ixtal"],"Smolder":["M","Targon"],"Sona":["W","Demacia"],"Soraka":["W","Targon"],"Swain":["M","Noxus"],"Sylas":["M","Demacia"],"Syndra":["W","Ionia"],"Tahm Kench":["M","Bilgewater"],"Taliyah":["W","Shurima"],"Talon":["M","Noxus"],"Taric":["M","Targon"],"Teemo":["M","Bandle City"],"Thresh":["M","Schatteninseln"],"Tristana":["W","Bandle City"],"Trundle":["M","Freljord"],"Tryndamere":["M","Freljord"],"Twisted Fate":["M","Bilgewater"],"Twitch":["M","Zaun"],"Udyr":["M","Freljord"],"Urgot":["M","Noxus"],"Varus":["M","Ionia"],"Vayne":["W","Demacia"],"Veigar":["M","Bandle City"],"Vel'Koz":["A","Leere"],"Vex":["W","Schatteninseln"],"Vi":["W","Piltover"],"Viego":["M","Schatteninseln"],"Viktor":["M","Zaun"],"Vladimir":["M","Noxus"],"Volibear":["M","Freljord"],"Warwick":["M","Zaun"],"Wukong":["M","Ionia"],"Xayah":["W","Ionia"],"Xerath":["M","Shurima"],"Xin Zhao":["M","Demacia"],"Yasuo":["M","Ionia"],"Yone":["M","Ionia"],"Yorick":["M","Schatteninseln"],"Yuumi":["W","Bandle City"],"Yunara":["W","Ionia"],"Zac":["A","Zaun"],"Zaahen":["?","?"],"Zed":["M","Ionia"],"Zeri":["W","Zaun"],"Ziggs":["M","Bandle City"],"Zilean":["M","Ohne Region"],"Zoe":["W","Targon"],"Zyra":["W","Ixtal"]};
+window.CH_META = CH_META;
 const GENDER_LABEL = { M: 'Männlich', W: 'Weiblich', A: 'Andere' };
 const MILESTONES = [
   { pct: 25,  ico: '🥉' },
@@ -1909,13 +1925,25 @@ function spawnCat() {
 }
 
 let catGameLoading = false;
+let quizLoading = false;
+function openQuiz() {
+  const root = document.getElementById('quiz-root');
+  if (window.LolQuiz) { window.LolQuiz.init(root); window.LolQuiz.show(); return; }
+  if (quizLoading) return;
+  quizLoading = true;
+  const sc = document.createElement('script');
+  sc.src = 'raetsel.js?v=1';
+  sc.onload = () => { quizLoading = false; window.LolQuiz.init(root); };
+  sc.onerror = () => { quizLoading = false; root.innerHTML = '<div class="cat-loading">⚠ Die Datei <b>raetsel.js</b> konnte nicht geladen werden. Bitte lade sie ins Repository hoch (neben die index.html).</div>'; };
+  document.head.appendChild(sc);
+}
 function openCatGame() {
   if (window.CatGame) { window.CatGame.init(document.getElementById('cat-game-root')); window.CatGame.show(); return; }
   if (catGameLoading) return;
   catGameLoading = true;
   const root = document.getElementById('cat-game-root');
   const sc = document.createElement('script');
-  sc.src = 'catgame.js?v=4';
+  sc.src = 'catgame.js?v=5';
   sc.onload = () => {
     catGameLoading = false;
     window.CatGame.init(root);

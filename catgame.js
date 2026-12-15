@@ -6952,8 +6952,20 @@ function show() {
   idleSaid = false;
   nextGolden = Math.max(nextGolden, Date.now() + 8000);
   if (!inited) return;
+  quizCoins();
   render();
   if (!greeted) { greeted = true; setTimeout(() => { if (visible) greet(); }, 700); }
+}
+// Katzentaler aus den täglichen Rätseln (raetsel.js) abholen
+function quizCoins() {
+  let n = 0;
+  try { n = parseInt(localStorage.getItem('lol_quiz_coins'), 10) || 0; localStorage.removeItem('lol_quiz_coins'); } catch (e) {}
+  if (n > 0) {
+    addCoins(n, true);
+    note('🧩 Belohnung aus den Rätseln: +' + fmt(n) + ' Katzentaler!', 'pink');
+    sfx('coin');
+    save();
+  }
 }
 function hide() {
   visible = false;
