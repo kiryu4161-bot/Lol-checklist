@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Daily Quest – Dailys erledigen &amp; Charakter leveln</title>
+<meta name="theme-color" content="#0a0a14">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Daily Quest">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" type="image/png" href="logo.PNG">
+<link rel="apple-touch-icon" href="logo.PNG">
+<style>
+:root {
+  --bg: #0a0a14;
+  --surface: rgba(255,255,255,.04);
+  --surface-2: rgba(255,255,255,.075);
+  --line: rgba(200,170,110,.18);
+  --line-strong: rgba(200,170,110,.42);
+  --text: #ece5d3;
+  --muted: #a99b78;
+  --faint: #6f6347;
+  --gold: #c8aa6e;
+  --gold-2: #f0d9a0;
+  --green: #4caf50;
+  --blue: #5bc0eb;
+  --pink: #ff9fd6;
+  --danger: #e0766b;
+  --radius: 16px;
+  --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { color-scheme: dark; -webkit-text-size-adjust: 100%; }
+body {
+  font-family: var(--font); background: var(--bg); color: var(--text);
+  min-height: 100vh; line-height: 1.5; -webkit-font-smoothing: antialiased;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) calc(24px + env(safe-area-inset-bottom)) env(safe-area-inset-left);
+}
+body::before {
+  content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: var(--theme-bg,
+    radial-gradient(900px 520px at 88% -8%, rgba(120,90,200,.18), transparent 60%),
+    radial-gradient(800px 500px at -10% 110%, rgba(200,170,110,.10), transparent 60%));
+}
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+input, select { font: inherit; color: var(--text); }
+.wrap { max-width: 980px; margin: 0 auto; padding: 16px; }
+
+/* Header */
+header { display: flex; align-items: center; gap: 12px; padding: 6px 0 14px; }
+header h1 { font-size: 1.25rem; letter-spacing: .02em; color: var(--gold-2); flex: 1; }
+header h1 small { display: block; font-size: .78rem; color: var(--muted); font-weight: 500; letter-spacing: 0; }
+.iconbtn { width: 42px; height: 42px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); font-size: 1.15rem; display: grid; place-items: center; }
+.iconbtn:hover { border-color: var(--line-strong); }
+.sync-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--faint); display: inline-block; margin-right: 6px; vertical-align: middle; }
+.sync-dot.ok { background: var(--green); box-shadow: 0 0 8px var(--green); }
+.sync-dot.busy { background: var(--gold); animation: pulse 1s infinite; }
+.sync-dot.err { background: var(--danger); }
+@keyframes pulse { 50% { opacity: .35; } }
+
+.grid { display: grid; grid-template-columns: 340px 1fr; gap: 16px; align-items: start; }
+@media (max-width: 820px) {
+  .grid { grid-template-columns: 1fr; gap: 0; }
+  .grid > div { display: contents; }
+  .grid .card { margin-bottom: 16px; } .grid .card + .card { margin-top: 0; }
+  .hero { order: 1; } .today-card { order: 2; } .heat-card { order: 3; } .shop-card { order: 4; } .ach-card { order: 5; }
+}
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
+.card + .card { margin-top: 16px; }
+.card h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+
+/* Charakter */
+.hero { text-align: center; }
+.avatar-stage { position: relative; width: 150px; height: 150px; margin: 4px auto 10px; border-radius: 50%;
+  background: radial-gradient(circle at 50% 40%, rgba(240,217,160,.18), rgba(255,255,255,.02) 70%);
+  border: 2px solid var(--line-strong); display: grid; place-items: center; }
+.avatar-stage.bump { animation: bump .5s ease; }
+@keyframes bump { 40% { transform: scale(1.12) rotate(-4deg); } }
+.avatar { font-size: 78px; line-height: 1; animation: idle 3s ease-in-out infinite; }
+@keyframes idle { 50% { transform: translateY(-5px); } }
+.hat { position: absolute; top: -8px; left: 50%; transform: translateX(-50%) rotate(-8deg); font-size: 44px; }
+.pet { position: absolute; bottom: 2px; right: -6px; font-size: 38px; animation: idle 2.2s ease-in-out infinite reverse; }
+.aura { position: absolute; inset: -8px; border-radius: 50%; pointer-events: none; }
+.hero-name { font-size: 1.2rem; font-weight: 700; color: var(--gold-2); }
+.hero-rank { color: var(--muted); font-size: .9rem; }
+.lvl-badge { display: inline-block; margin: 8px 0 6px; padding: 3px 12px; border-radius: 999px; background: linear-gradient(135deg, #c8aa6e, #8a6d3b); color: #1a1408; font-weight: 800; }
+.bar { height: 12px; border-radius: 999px; background: rgba(255,255,255,.07); overflow: hidden; border: 1px solid var(--line); }
+.bar > i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #8a6d3b, var(--gold-2)); transition: width .6s cubic-bezier(.2,.9,.3,1.2); }
+.bar.blue > i { background: linear-gradient(90deg, #2a6f97, var(--blue)); }
+.bar-label { display: flex; justify-content: space-between; font-size: .78rem; color: var(--muted); margin-top: 4px; }
+.stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 14px; }
+.stat { background: var(--surface-2); border-radius: 12px; padding: 8px 10px; text-align: left; }
+.stat b { display: block; font-size: 1.15rem; color: var(--gold-2); }
+.stat span { font-size: .74rem; color: var(--muted); }
+
+/* Tasks */
+.today-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+.today-head h3 { font-size: 1.1rem; }
+.today-head .mult { font-size: .82rem; color: var(--blue); background: rgba(91,192,235,.1); border: 1px solid rgba(91,192,235,.3); padding: 2px 10px; border-radius: 999px; }
+.tasks { list-style: none; display: grid; gap: 8px; }
+.task { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; background: var(--surface-2); border: 1px solid transparent; cursor: pointer; user-select: none; -webkit-user-select: none; transition: transform .12s, background .2s, border-color .2s; -webkit-tap-highlight-color: transparent; }
+.task:hover { border-color: var(--line-strong); }
+.task:active { transform: scale(.985); }
+.task .check { width: 28px; height: 28px; border-radius: 9px; border: 2px solid var(--line-strong); display: grid; place-items: center; flex: none; font-weight: 900; color: #0a0a14; transition: background .2s; }
+.task .ic { font-size: 1.4rem; width: 30px; text-align: center; flex: none; }
+.task .nm { flex: 1; min-width: 0; }
+.task .nm small { display: block; color: var(--muted); font-size: .75rem; }
+.task .xp { font-weight: 800; color: var(--gold); font-size: .9rem; white-space: nowrap; }
+.task.done { background: rgba(76,175,80,.12); border-color: rgba(76,175,80,.35); }
+.task.done .check { background: var(--green); border-color: var(--green); }
+.task.done .nm > span { text-decoration: line-through; color: var(--muted); }
+.task.done .xp { color: var(--green); }
+.perfect { margin-top: 12px; padding: 10px 14px; border-radius: 12px; border: 1px dashed var(--line-strong); font-size: .88rem; color: var(--muted); text-align: center; }
+.perfect.got { border-style: solid; border-color: var(--green); color: var(--green); background: rgba(76,175,80,.08); }
+
+/* Heatmap */
+.heat { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+.heat .d { aspect-ratio: 1; border-radius: 5px; background: rgba(255,255,255,.05); position: relative; }
+.heat .d.today { outline: 2px solid var(--gold); outline-offset: 1px; }
+.heat .wd { font-size: .65rem; color: var(--faint); text-align: center; }
+
+/* Achievements & Shop */
+.ach { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.ach .a { padding: 10px; border-radius: 12px; background: var(--surface-2); opacity: .38; filter: grayscale(1); }
+.ach .a.on { opacity: 1; filter: none; border: 1px solid var(--line-strong); }
+.ach .a b { display: block; font-size: .85rem; }
+.ach .a span { font-size: .72rem; color: var(--muted); }
+.ach .a i { font-style: normal; font-size: 1.4rem; }
+.tabs { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
+.tabs button { padding: 6px 12px; border-radius: 999px; background: var(--surface-2); font-size: .85rem; border: 1px solid transparent; }
+.tabs button.on { border-color: var(--gold); color: var(--gold-2); }
+.shop { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; }
+.item { padding: 10px 6px; border-radius: 12px; background: var(--surface-2); text-align: center; border: 1px solid transparent; }
+.item .e { font-size: 2rem; display: block; height: 42px; line-height: 42px; }
+.item .n { font-size: .78rem; display: block; }
+.item .p { font-size: .75rem; color: var(--gold); }
+.item.owned .p { color: var(--muted); }
+.item.eq { border-color: var(--green); }
+.item.locked { opacity: .45; }
+.coins { color: var(--gold-2); font-weight: 800; font-size: .95rem; letter-spacing: 0; text-transform: none; }
+
+/* Dialog */
+dialog { margin: auto; max-width: min(560px, 94vw); width: 100%; background: #12121f; color: var(--text); border: 1px solid var(--line-strong); border-radius: 18px; padding: 18px; max-height: 88vh; }
+dialog::backdrop { background: rgba(0,0,0,.6); backdrop-filter: blur(3px); }
+dialog h3 { color: var(--gold-2); margin-bottom: 10px; }
+dialog h4 { margin: 16px 0 8px; font-size: .8rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+.row { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; flex-wrap: wrap; }
+.field { background: rgba(255,255,255,.06); border: 1px solid var(--line); border-radius: 10px; padding: 9px 11px; min-width: 0; }
+.field:focus { outline: 2px solid var(--gold); outline-offset: 0; }
+.btn { padding: 9px 14px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--line-strong); font-weight: 600; }
+.btn.primary { background: linear-gradient(135deg, #c8aa6e, #8a6d3b); color: #1a1408; border: 0; }
+.btn.danger { border-color: rgba(224,118,107,.5); color: var(--danger); }
+.edit-task { display: grid; grid-template-columns: 54px 1fr 74px 38px; gap: 6px; margin-bottom: 6px; }
+.edit-task .field { width: 100%; text-align: left; }
+.edit-task .field.emo { text-align: center; }
+.hint { font-size: .8rem; color: var(--muted); }
+.hint a { color: var(--gold-2); }
+
+/* Toast / Level up */
+.toasts { position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); transform: translateX(-50%); display: grid; gap: 6px; z-index: 50; width: max-content; max-width: 92vw; pointer-events: none; }
+.toast { background: #1b1b2c; border: 1px solid var(--line-strong); padding: 9px 16px; border-radius: 12px; font-size: .9rem; box-shadow: 0 8px 30px rgba(0,0,0,.5); animation: tin .3s ease; text-align: center; }
+@keyframes tin { from { transform: translateY(12px); opacity: 0; } }
+.float { position: fixed; pointer-events: none; font-weight: 900; color: var(--gold-2); text-shadow: 0 2px 8px rgba(0,0,0,.8); animation: up 1s ease-out forwards; z-index: 60; }
+@keyframes up { to { transform: translateY(-60px); opacity: 0; } }
+.levelup { position: fixed; inset: 0; display: none; place-items: center; z-index: 70; background: rgba(5,5,12,.75); backdrop-filter: blur(4px); }
+.levelup.show { display: grid; animation: tin .3s; }
+.levelup .box { text-align: center; padding: 30px; }
+.levelup .big { font-size: 96px; animation: bump 1s ease infinite; }
+.levelup h2 { font-size: 2.2rem; color: var(--gold-2); letter-spacing: .06em; }
+.levelup p { color: var(--muted); margin-top: 6px; }
+canvas#fx { position: fixed; inset: 0; pointer-events: none; z-index: 65; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<div class="wrap">
+  <header>
+    <h1>⚔️ Daily Quest<small id="sub">Erledige deine Dailys – level deinen Charakter</small></h1>
+    <button class="iconbtn" id="syncBtn" title="Synchronisieren" aria-label="Synchronisieren"><span class="sync-dot" id="syncDot" style="margin:0"></span></button>
+    <button class="iconbtn" id="setBtn" title="Einstellungen" aria-label="Einstellungen">⚙️</button>
+  </header>
+
+  <div class="grid">
+    <div>
+      <section class="card hero" aria-label="Charakter">
+        <div class="avatar-stage" id="stage">
+          <div class="aura" id="aura"></div>
+          <span class="avatar" id="avatar">🥚</span>
+          <span class="hat" id="hat"></span>
+          <span class="pet" id="pet"></span>
+        </div>
+        <div class="hero-name" id="heroName">Held</div>
+        <div class="hero-rank" id="heroRank">Eisen IV</div>
+        <div class="lvl-badge" id="lvl">Level 1</div>
+        <div class="bar"><i id="xpBar"></i></div>
+        <div class="bar-label"><span id="xpTxt">0 / 100 XP</span><span id="xpNext">bis Level 2</span></div>
+        <div class="stats">
+          <div class="stat"><b id="sMult">×1.00</b><span>Punkte-Multiplikator</span></div>
+          <div class="stat"><b id="sStreak">0 🔥</b><span>Tage-Streak</span></div>
+          <div class="stat"><b id="sTotal">0</b><span>Gesamt-XP</span></div>
+          <div class="stat"><b id="sDone">0</b><span>Dailys erledigt</span></div>
+        </div>
+      </section>
+
+      <section class="card heat-card">
+        <h2>Letzte 5 Wochen <span id="bestStreak" style="text-transform:none;letter-spacing:0"></span></h2>
+        <div class="heat" id="heat"></div>
+      </section>
+    </div>
+
+    <div>
+      <section class="card today-card">
+        <div class="today-head">
+          <h3 id="todayTitle">Heute</h3>
+          <span class="mult" id="multInfo">×1.00</span>
+        </div>
+        <div class="bar blue" style="margin-bottom:12px"><i id="dayBar"></i></div>
+        <ul class="tasks" id="tasks"></ul>
+        <div class="perfect" id="perfect">🏆 Alle Dailys erledigt = <b>+50 % Bonus-XP</b></div>
+      </section>
+
+      <section class="card shop-card">
+        <h2>Shop <span class="coins" id="coins">🪙 0</span></h2>
+        <div class="tabs" id="shopTabs"></div>
+        <div class="shop" id="shop"></div>
+        <p class="hint" style="margin-top:10px">Für je 5 XP bekommst du 1 🪙. Manche Items brauchen ein Mindest-Level.</p>
+      </section>
+
+      <section class="card ach-card">
+        <h2>Erfolge <span id="achCount" style="text-transform:none;letter-spacing:0"></span></h2>
+        <div class="ach" id="ach"></div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<div class="toasts" id="toasts"></div>
+<div class="levelup" id="levelup" role="dialog" aria-live="assertive">
+  <div class="box"><div class="big" id="luAvatar">🐱</div><h2 id="luTitle">LEVEL UP!</h2><p id="luText"></p><p style="margin-top:18px"><button class="btn primary" id="luOk">Weiter</button></p></div>
+</div>
+
+<dialog id="settings">
+  <h3>⚙️ Einstellungen</h3>
+
+  <h4>Charakter</h4>
+  <div class="row"><input class="field" id="nameIn" maxlength="24" placeholder="Name deines Charakters" style="flex:1"></div>
+
+  <h4>Deine Dailys</h4>
+  <div id="editList"></div>
+  <div class="row"><button class="btn" id="addTask">+ Daily hinzufügen</button></div>
+  <p class="hint">XP pro Daily: 5–100. Änderungen gelten sofort; bereits verdiente XP bleiben erhalten.</p>
+
+  <h4>Sync über alle Geräte (iPhone · iPad · PC)</h4>
+  <div id="syncOut">
+    <div class="row"><input class="field" id="tokIn" type="password" placeholder="GitHub-Token" autocomplete="off" style="flex:1"><button class="btn primary" id="tokBtn">Verbinden</button></div>
+    <p class="hint">Gleicher Token wie beim Admin-Login auf der Hauptseite (Fine-grained Token mit <i>Contents: Read and write</i> für dieses Repository). Einmal pro Gerät eingeben – danach wird automatisch in <code>dailys.json</code> gespeichert und auf allen Geräten geladen.</p>
+  </div>
+  <div id="syncIn" style="display:none">
+    <div class="row"><span><span class="sync-dot ok"></span>Verbunden – Fortschritt wird automatisch synchronisiert.</span></div>
+    <div class="row"><button class="btn" id="syncNow">Jetzt synchronisieren</button><button class="btn danger" id="tokOut">Trennen</button></div>
+  </div>
+  <p class="hint" id="syncMsg"></p>
+
+  <h4>Sonstiges</h4>
+  <div class="row">
+    <label class="row" style="margin:0"><input type="checkbox" id="soundIn"> Sounds</label>
+  </div>
+  <div class="row">
+    <button class="btn" id="exportBtn">Backup herunterladen</button>
+    <label class="btn" style="cursor:pointer">Backup laden<input type="file" id="importIn" accept="application/json" hidden></label>
+    <button class="btn danger" id="resetBtn">Alles zurücksetzen</button>
+  </div>
+  <p class="hint">Tipp: In Safari auf „Teilen → Zum Home-Bildschirm“ tippen, dann startet Daily Quest wie eine App. <a href="./">← Zur Arena Dedication</a></p>
+
+  <div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn primary" id="closeSet">Fertig</button></div>
+</dialog>
+
+<script>
+'use strict';
+// ====================== Konfiguration ======================
+const GH = { owner: 'kiryu4161-bot', repo: 'Lol-checklist', branch: 'main', path: 'dailys.json' };
+const TOKEN_KEY = 'kiryu_gh_token';        // gleicher Token wie auf der Hauptseite
+const LS_KEY = 'daily_quest_v1';
+const LS_SOUND = 'daily_quest_sound';
+
+const DEFAULT_TASKS = [
+  { id: 't1', icon: '💧', name: '2 Liter Wasser trinken', xp: 10 },
+  { id: 't2', icon: '🏃', name: 'Sport / Bewegung (20 Min)', xp: 25 },
+  { id: 't3', icon: '📚', name: 'Lernen / Lesen', xp: 20 },
+  { id: 't4', icon: '🧹', name: 'Aufräumen (10 Min)', xp: 15 },
+  { id: 't5', icon: '🥗', name: 'Gesund essen', xp: 15 },
+  { id: 't6', icon: '🎮', name: 'LoL: First Win of the Day', xp: 15 },
+  { id: 't7', icon: '😴', name: 'Vor Mitternacht schlafen', xp: 20 }
+];
+
+// Ränge = Titel je Level-Bereich
+const RANKS = ['Eisen', 'Bronze', 'Silber', 'Gold', 'Platin', 'Smaragd', 'Diamant', 'Meister', 'Großmeister', 'Challenger'];
+const DIV = ['IV', 'III', 'II', 'I'];
+// Charakter-Entwicklung (Katze 🐾)
+const EVOLUTION = [
+  { lv: 1, e: '🥚', n: 'Ei' }, { lv: 2, e: '🐣', n: 'Küken?!' }, { lv: 4, e: '🐱', n: 'Kätzchen' },
+  { lv: 7, e: '😺', n: 'Katze' }, { lv: 11, e: '😼', n: 'Kampfkatze' }, { lv: 16, e: '🐆', n: 'Gepard' },
+  { lv: 22, e: '🐯', n: 'Tiger' }, { lv: 30, e: '🦁', n: 'Löwe' }, { lv: 40, e: '🐉', n: 'Drache' }
+];
+
+const SHOP = {
+  hat: { label: '🎩 Hüte', items: [
+    { id: 'h_cap', e: '🧢', n: 'Cap', p: 30, lv: 1 }, { id: 'h_bow', e: '🎀', n: 'Schleife', p: 40, lv: 1 },
+    { id: 'h_top', e: '🎩', n: 'Zylinder', p: 80, lv: 3 }, { id: 'h_grad', e: '🎓', n: 'Doktorhut', p: 120, lv: 5 },
+    { id: 'h_helm', e: '⛑️', n: 'Helm', p: 160, lv: 8 }, { id: 'h_crown', e: '👑', n: 'Krone', p: 400, lv: 15 }
+  ]},
+  pet: { label: '🐟 Begleiter', items: [
+    { id: 'p_fish', e: '🐟', n: 'Fishy', p: 25, lv: 1 }, { id: 'p_mouse', e: '🐭', n: 'Maus', p: 50, lv: 2 },
+    { id: 'p_bfly', e: '🦋', n: 'Schmetterling', p: 90, lv: 4 }, { id: 'p_star', e: '⭐', n: 'Stern', p: 140, lv: 6 },
+    { id: 'p_fire', e: '🔥', n: 'Flamme', p: 220, lv: 10 }, { id: 'p_dragon', e: '🐲', n: 'Mini-Drache', p: 500, lv: 18 }
+  ]},
+  aura: { label: '✨ Auren', items: [
+    { id: 'a_gold', e: '🟡', n: 'Gold', p: 60, lv: 2, c: '0 0 30px 6px rgba(240,217,160,.55)' },
+    { id: 'a_blue', e: '🔵', n: 'Hextech', p: 120, lv: 5, c: '0 0 34px 8px rgba(91,192,235,.6)' },
+    { id: 'a_pink', e: '🩷', n: 'Yuumi', p: 160, lv: 7, c: '0 0 34px 8px rgba(255,159,214,.6)' },
+    { id: 'a_green', e: '🟢', n: 'Chemtech', p: 220, lv: 10, c: '0 0 38px 10px rgba(110,230,110,.55)' },
+    { id: 'a_void', e: '🟣', n: 'Void', p: 350, lv: 14, c: '0 0 44px 12px rgba(160,80,255,.65)' }
+  ]},
+  theme: { label: '🌌 Hintergründe', items: [
+    { id: 'b_night', e: '🌙', n: 'Nacht', p: 0, lv: 1, c: '' },
+    { id: 'b_rift', e: '🌿', n: 'Kluft', p: 100, lv: 3, c: 'radial-gradient(900px 600px at 80% -10%, rgba(60,160,90,.22), transparent 60%), radial-gradient(800px 500px at -10% 110%, rgba(30,90,140,.2), transparent 60%)' },
+    { id: 'b_sunset', e: '🌅', n: 'Sonnenuntergang', p: 150, lv: 6, c: 'radial-gradient(900px 600px at 80% -10%, rgba(255,120,60,.22), transparent 60%), radial-gradient(800px 500px at -10% 110%, rgba(200,60,140,.2), transparent 60%)' },
+    { id: 'b_ice', e: '❄️', n: 'Freljord', p: 200, lv: 9, c: 'radial-gradient(900px 600px at 80% -10%, rgba(140,210,255,.25), transparent 60%), radial-gradient(800px 500px at -10% 110%, rgba(200,230,255,.12), transparent 60%)' },
+    { id: 'b_void', e: '🕳️', n: 'Leere', p: 300, lv: 12, c: 'radial-gradient(900px 600px at 80% -10%, rgba(140,60,255,.28), transparent 60%), radial-gradient(800px 500px at -10% 110%, rgba(255,60,200,.15), transparent 60%)' }
+  ]}
+};
+const ALL_ITEMS = {};
+Object.values(SHOP).forEach(c => c.items.forEach(i => ALL_ITEMS[i.id] = i));
+
+// ====================== Zustand ======================
+function freshState() {
+  return { v: 1, name: 'Held', tasks: DEFAULT_TASKS.map(t => ({ ...t })), days: {}, owned: ['b_night'],
+           eq: { hat: null, pet: null, aura: null, theme: 'b_night' }, updated: 0 };
+}
+let S = load();
+function load() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(LS_KEY));
+    if (raw && raw.v === 1) return sanitize(raw);
+  } catch (e) {}
+  return freshState();
+}
+function sanitize(s) {
+  const f = freshState();
+  s = Object.assign(f, s);
+  if (!Array.isArray(s.tasks)) s.tasks = f.tasks;
+  if (!s.days || typeof s.days !== 'object') s.days = {};
+  if (!Array.isArray(s.owned)) s.owned = ['b_night'];
+  s.eq = Object.assign({ hat: null, pet: null, aura: null, theme: 'b_night' }, s.eq || {});
+  return s;
+}
+function saveLocal() { try { localStorage.setItem(LS_KEY, JSON.stringify(S)); } catch (e) {} }
+function touch(dayKey) {
+  const now = Date.now();
+  S.updated = now;
+  if (dayKey && S.days[dayKey]) S.days[dayKey].t = now;
+  saveLocal();
+  scheduleSync();
+}
+
+// ====================== Berechnungen ======================
+const pad = n => String(n).padStart(2, '0');
+const dkey = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const today = () => dkey(new Date());
+function addDays(key, n) { const [y, m, d] = key.split('-').map(Number); const x = new Date(y, m - 1, d); x.setDate(x.getDate() + n); return dkey(x); }
+
+function dayXp(d) { if (!d) return 0; let s = d.bonus || 0; for (const k in d.done) s += d.done[k]; return s; }
+function totalXp() { let s = 0; for (const k in S.days) s += dayXp(S.days[k]); return s; }
+function totalDone() { let s = 0; for (const k in S.days) s += Object.keys(S.days[k].done || {}).length; return s; }
+function needFor(lv) { return 80 + lv * 40; }            // XP von Level lv -> lv+1
+function levelInfo(xp) {
+  let lv = 1, rest = xp;
+  while (rest >= needFor(lv)) { rest -= needFor(lv); lv++; }
+  return { lv, rest, need: needFor(lv) };
+}
+function activeDay(k) { const d = S.days[k]; return !!(d && Object.keys(d.done || {}).length); }
+function streak() {
+  let k = today(), n = 0;
+  if (!activeDay(k)) k = addDays(k, -1);        // heute noch nichts? Streak von gestern zählt noch
+  while (activeDay(k)) { n++; k = addDays(k, -1); }
+  return n;
+}
+function bestStreak() {
+  const keys = Object.keys(S.days).filter(activeDay).sort();
+  let best = 0, cur = 0, prev = null;
+  for (const k of keys) { cur = (prev && addDays(prev, 1) === k) ? cur + 1 : 1; best = Math.max(best, cur); prev = k; }
+  return best;
+}
+function perfectDays() { let n = 0; for (const k in S.days) if (S.days[k].bonus) n++; return n; }
+// Charakter-Level und Streak erhöhen die Punkte, die jede Daily bringt
+function multiplier() {
+  const lv = levelInfo(totalXp()).lv;
+  const st = Math.min(streak(), 25);
+  return { lv: 1 + (lv - 1) * 0.05, st: st * 0.02, total: (1 + (lv - 1) * 0.05) * (1 + st * 0.02) };
+}
+function coins() {
+  let spent = 0;
+  for (const id of S.owned) if (ALL_ITEMS[id]) spent += ALL_ITEMS[id].p;
+  return Math.floor(totalXp() / 5) - spent;
+}
+function rankName(lv) {
+  const r = Math.min(Math.floor((lv - 1) / 4), RANKS.length - 1);
+  if (r >= 7) return RANKS[r];
+  return RANKS[r] + ' ' + DIV[(lv - 1) % 4];
+}
+function evo(lv) { let e = EVOLUTION[0]; for (const x of EVOLUTION) if (lv >= x.lv) e = x; return e; }
+
+const ACH = [
+  { id: 'first', i: '🌱', n: 'Erster Schritt', d: 'Erste Daily erledigt', ok: () => totalDone() >= 1 },
+  { id: 'perf1', i: '🏆', n: 'Perfekter Tag', d: 'Alle Dailys an einem Tag', ok: () => perfectDays() >= 1 },
+  { id: 'st3', i: '🔥', n: 'Warmgelaufen', d: '3 Tage Streak', ok: () => bestStreak() >= 3 },
+  { id: 'st7', i: '📅', n: 'Eine Woche!', d: '7 Tage Streak', ok: () => bestStreak() >= 7 },
+  { id: 'st30', i: '💎', n: 'Unaufhaltsam', d: '30 Tage Streak', ok: () => bestStreak() >= 30 },
+  { id: 'st100', i: '🌟', n: 'Legende', d: '100 Tage Streak', ok: () => bestStreak() >= 100 },
+  { id: 'lv5', i: '🐱', n: 'Kätzchen-Power', d: 'Level 5 erreicht', ok: () => levelInfo(totalXp()).lv >= 5 },
+  { id: 'lv10', i: '😼', n: 'Zweistellig', d: 'Level 10 erreicht', ok: () => levelInfo(totalXp()).lv >= 10 },
+  { id: 'lv25', i: '🐯', n: 'Raubkatze', d: 'Level 25 erreicht', ok: () => levelInfo(totalXp()).lv >= 25 },
+  { id: 'd50', i: '✅', n: 'Fleißig', d: '50 Dailys erledigt', ok: () => totalDone() >= 50 },
+  { id: 'd250', i: '🛡️', n: 'Pflichtbewusst', d: '250 Dailys erledigt', ok: () => totalDone() >= 250 },
+  { id: 'perf10', i: '👑', n: 'Perfektionist', d: '10 perfekte Tage', ok: () => perfectDays() >= 10 },
+  { id: 'shop', i: '🛍️', n: 'Shopping-Queen', d: 'Erstes Item gekauft', ok: () => S.owned.length > 1 },
+  { id: 'xp5k', i: '⚡', n: 'XP-Maschine', d: '5000 Gesamt-XP', ok: () => totalXp() >= 5000 }
+];
+
+// ====================== Aktionen ======================
+function toggleTask(id, ev) {
+  const k = today();
+  const task = S.tasks.find(t => t.id === id);
+  if (!task) return;
+  const before = levelInfo(totalXp()).lv;
+  const achBefore = new Set(ACH.filter(a => a.ok()).map(a => a.id));
+  const d = S.days[k] || (S.days[k] = { done: {}, bonus: 0, t: 0 });
+  if (d.done[id] != null) {
+    delete d.done[id];
+    if (d.bonus) { d.bonus = 0; }
+    touch(k);   // leerer Tag bleibt mit Zeitstempel stehen, damit der Sync das Abhaken übernimmt
+    sfx('undo');
+  } else {
+    const gain = Math.round(task.xp * multiplier().total);
+    d.done[id] = gain;
+    floatText(ev, '+' + gain + ' XP');
+    const allDone = S.tasks.every(t => d.done[t.id] != null);
+    if (allDone && !d.bonus) {
+      let sum = 0; for (const t in d.done) sum += d.done[t];
+      d.bonus = Math.round(sum * 0.5);
+      setTimeout(() => { toast('🏆 Perfekter Tag! +' + d.bonus + ' Bonus-XP'); confetti(120); sfx('perfect'); }, 250);
+    } else sfx('check');
+    touch(k);
+  }
+  const after = levelInfo(totalXp()).lv;
+  render();
+  ACH.forEach(a => { if (!achBefore.has(a.id) && a.ok()) setTimeout(() => toast(a.i + ' Erfolg: ' + a.n), 600); });
+  if (after > before) setTimeout(() => levelUp(after), 500);
+}
+
+function buyOrEquip(cat, id) {
+  const it = ALL_ITEMS[id];
+  const lv = levelInfo(totalXp()).lv;
+  if (!S.owned.includes(id)) {
+    if (lv < it.lv) return toast('🔒 Ab Level ' + it.lv + ' freigeschaltet');
+    if (coins() < it.p) return toast('🪙 Nicht genug Münzen (' + coins() + ' / ' + it.p + ')');
+    S.owned.push(id);
+    S.eq[cat] = id;
+    toast('🛍️ ' + it.n + ' gekauft & angelegt!');
+    sfx('buy');
+    if (S.owned.length === 2) setTimeout(() => toast('🛍️ Erfolg: Shopping-Queen'), 600);
+  } else {
+    S.eq[cat] = (S.eq[cat] === id && cat !== 'theme') ? null : id;
+  }
+  touch();
+  render();
+}
+
+// ====================== Rendering ======================
+let shopCat = 'hat';
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+function render() {
+  const xp = totalXp(), L = levelInfo(xp), m = multiplier(), st = streak();
+  const ev = evo(L.lv);
+  // Charakter
+  $('avatar').textContent = ev.e;
+  $('hat').textContent = S.eq.hat && ALL_ITEMS[S.eq.hat] ? ALL_ITEMS[S.eq.hat].e : '';
+  $('pet').textContent = S.eq.pet && ALL_ITEMS[S.eq.pet] ? ALL_ITEMS[S.eq.pet].e : '';
+  $('aura').style.boxShadow = S.eq.aura && ALL_ITEMS[S.eq.aura] ? ALL_ITEMS[S.eq.aura].c : 'none';
+  const th = ALL_ITEMS[S.eq.theme];
+  if (th && th.c) document.body.style.setProperty('--theme-bg', th.c); else document.body.style.removeProperty('--theme-bg');
+  $('heroName').textContent = S.name || 'Held';
+  $('heroRank').textContent = rankName(L.lv) + ' · ' + ev.n;
+  $('lvl').textContent = 'Level ' + L.lv;
+  $('xpBar').style.width = (L.rest / L.need * 100) + '%';
+  $('xpTxt').textContent = L.rest + ' / ' + L.need + ' XP';
+  $('xpNext').textContent = 'bis Level ' + (L.lv + 1);
+  $('sMult').textContent = '×' + m.total.toFixed(2);
+  $('sStreak').textContent = st + ' 🔥';
+  $('sTotal').textContent = xp.toLocaleString('de-DE');
+  $('sDone').textContent = totalDone();
+
+  // Heute
+  const k = today(), d = S.days[k] || { done: {} };
+  const dt = new Date();
+  $('todayTitle').textContent = 'Heute · ' + dt.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' });
+  $('multInfo').textContent = '×' + m.total.toFixed(2) + '  (Level +' + Math.round((m.lv - 1) * 100) + ' % · Streak +' + Math.round(m.st * 100) + ' %)';
+  const doneN = S.tasks.filter(t => d.done[t.id] != null).length;
+  $('dayBar').style.width = (S.tasks.length ? doneN / S.tasks.length * 100 : 0) + '%';
+  $('tasks').innerHTML = S.tasks.map(t => {
+    const done = d.done[t.id] != null;
+    const xpTxt = done ? '+' + d.done[t.id] + ' XP' : '+' + Math.round(t.xp * m.total) + ' XP';
+    return `<li class="task${done ? ' done' : ''}" data-id="${esc(t.id)}" role="checkbox" aria-checked="${done}" tabindex="0">
+      <span class="check">${done ? '✓' : ''}</span><span class="ic">${esc(t.icon)}</span>
+      <span class="nm"><span>${esc(t.name)}</span><small>Basis ${t.xp} XP</small></span><span class="xp">${xpTxt}</span></li>`;
+  }).join('') || '<li class="hint">Noch keine Dailys – füge welche in den ⚙️ Einstellungen hinzu.</li>';
+  const pf = $('perfect');
+  if (d.bonus) { pf.className = 'perfect got'; pf.innerHTML = '🏆 Perfekter Tag! <b>+' + d.bonus + ' Bonus-XP</b> kassiert'; }
+  else { pf.className = 'perfect'; pf.innerHTML = '🏆 Alle Dailys erledigt = <b>+50 % Bonus-XP</b> (' + doneN + ' / ' + S.tasks.length + ')'; }
+
+  // Heatmap (Montag-Start, 5 Wochen)
+  const wd = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
+  const dow = (dt.getDay() + 6) % 7;
+  const start = addDays(k, -dow - 28);
+  let h = wd.map(w => `<div class="wd">${w}</div>`).join('');
+  for (let i = 0; i < 35; i++) {
+    const key = addDays(start, i);
+    if (key > k) { h += '<div></div>'; continue; }
+    const dd = S.days[key];
+    const n = dd ? Object.keys(dd.done || {}).length : 0;
+    const ratio = S.tasks.length ? Math.min(n / S.tasks.length, 1) : 0;
+    const bg = n ? (dd.bonus ? 'var(--gold-2)' : `rgba(76,175,80,${0.25 + ratio * 0.65})`) : '';
+    h += `<div class="d${key === k ? ' today' : ''}" style="${bg ? 'background:' + bg : ''}" title="${key}: ${n} erledigt, ${dayXp(dd)} XP"></div>`;
+  }
+  $('heat').innerHTML = h;
+  $('bestStreak').textContent = 'Rekord: ' + bestStreak() + ' Tage';
+
+  // Shop
+  $('coins').textContent = '🪙 ' + coins();
+  $('shopTabs').innerHTML = Object.entries(SHOP).map(([c, v]) => `<button data-c="${c}" class="${c === shopCat ? 'on' : ''}">${v.label}</button>`).join('');
+  $('shop').innerHTML = SHOP[shopCat].items.map(it => {
+    const own = S.owned.includes(it.id), eq = S.eq[shopCat] === it.id, locked = !own && L.lv < it.lv;
+    const p = eq ? '✓ angelegt' : own ? 'anlegen' : locked ? '🔒 Lv ' + it.lv : '🪙 ' + it.p;
+    return `<button class="item${own ? ' owned' : ''}${eq ? ' eq' : ''}${locked ? ' locked' : ''}" data-id="${it.id}"><span class="e">${it.e}</span><span class="n">${esc(it.n)}</span><span class="p">${p}</span></button>`;
+  }).join('');
+
+  // Erfolge
+  let got = 0;
+  $('ach').innerHTML = ACH.map(a => { const on = a.ok(); if (on) got++; return `<div class="a${on ? ' on' : ''}"><i>${a.i}</i><b>${a.n}</b><span>${a.d}</span></div>`; }).join('');
+  $('achCount').textContent = got + ' / ' + ACH.length;
+}
+
+$('tasks').addEventListener('click', e => { const li = e.target.closest('.task'); if (li) toggleTask(li.dataset.id, e); });
+$('tasks').addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && e.target.classList.contains('task')) { e.preventDefault(); toggleTask(e.target.dataset.id, e); } });
+$('shopTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { shopCat = b.dataset.c; render(); } });
+$('shop').addEventListener('click', e => { const b = e.target.closest('.item'); if (b) buyOrEquip(shopCat, b.dataset.id); });
+
+// ====================== Effekte ======================
+function toast(msg) {
+  const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg;
+  $('toasts').appendChild(t); setTimeout(() => t.remove(), 2800);
+}
+function floatText(ev, txt) {
+  const f = document.createElement('div'); f.className = 'float'; f.textContent = txt;
+  const x = ev && ev.clientX ? ev.clientX : innerWidth / 2, y = ev && ev.clientY ? ev.clientY : innerHeight / 2;
+  f.style.left = (x - 30) + 'px'; f.style.top = (y - 20) + 'px';
+  document.body.appendChild(f); setTimeout(() => f.remove(), 1000);
+  $('stage').classList.remove('bump'); void $('stage').offsetWidth; $('stage').classList.add('bump');
+}
+function levelUp(lv) {
+  const ev = evo(lv), prev = evo(lv - 1);
+  $('luAvatar').textContent = ev.e;
+  $('luTitle').textContent = 'LEVEL ' + lv + '!';
+  $('luText').innerHTML = (ev !== prev ? '✨ Dein Charakter hat sich entwickelt: <b>' + ev.n + '</b>!<br>' : '') +
+    'Rang: ' + rankName(lv) + ' · Jede Daily bringt jetzt <b>+' + Math.round((lv - 1) * 5) + ' %</b> mehr XP';
+  $('levelup').classList.add('show');
+  confetti(200); sfx('level');
+}
+$('luOk').onclick = () => $('levelup').classList.remove('show');
+
+const fx = $('fx'), ctx = fx.getContext('2d'); let parts = [], raf = 0;
+function confetti(n) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  fx.width = innerWidth * devicePixelRatio; fx.height = innerHeight * devicePixelRatio;
+  const cols = ['#f0d9a0', '#c8aa6e', '#4caf50', '#5bc0eb', '#ff9fd6', '#ffffff'];
+  for (let i = 0; i < n; i++) parts.push({ x: innerWidth / 2, y: innerHeight / 2.5, vx: (Math.random() - .5) * 14, vy: -Math.random() * 13 - 3,
+    s: 4 + Math.random() * 5, c: cols[i % cols.length], r: Math.random() * 6, life: 90 + Math.random() * 50 });
+  if (!raf) loop();
+}
+function loop() {
+  ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+  ctx.clearRect(0, 0, innerWidth, innerHeight);
+  parts = parts.filter(p => p.life-- > 0);
+  for (const p of parts) { p.vy += .35; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += .2;
+    ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.fillStyle = p.c; ctx.globalAlpha = Math.min(1, p.life / 30); ctx.fillRect(-p.s / 2, -p.s / 2, p.s, p.s * .6); ctx.restore(); }
+  raf = parts.length ? requestAnimationFrame(loop) : (ctx.clearRect(0, 0, innerWidth, innerHeight), 0);
+}
+
+let soundOn = localStorage.getItem(LS_SOUND) !== '0', actx = null, victory = null;
+function sfx(kind) {
+  if (!soundOn) return;
+  try {
+    if (kind === 'level') { victory = victory || new Audio('victory.mp3'); victory.volume = .5; victory.currentTime = 0; victory.play().catch(() => {}); return; }
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const notes = { check: [660, 990], perfect: [523, 659, 784, 1047], buy: [880, 1320], undo: [440, 330] }[kind] || [660];
+    notes.forEach((f, i) => {
+      const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime + i * 0.08;
+      o.type = 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.18, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
+      o.connect(g).connect(actx.destination); o.start(t); o.stop(t + 0.25);
+    });
+  } catch (e) {}
+}
+
+// ====================== GitHub-Sync ======================
+let token = ''; try { token = localStorage.getItem(TOKEN_KEY) || ''; } catch (e) {}
+let syncTimer = null, syncing = false, pending = false;
+const ghUrl = () => `https://api.github.com/repos/${GH.owner}/${GH.repo}/contents/${GH.path}`;
+const ghHeaders = extra => Object.assign({ Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + token }, extra || {});
+const b64enc = s => btoa(unescape(encodeURIComponent(s)));
+const b64dec = s => decodeURIComponent(escape(atob(s.replace(/\s/g, ''))));
+function setDot(cls, title) { $('syncDot').className = 'sync-dot ' + (cls || ''); $('syncBtn').title = title || ''; }
+
+async function ghRead() {
+  const r = await fetch(ghUrl() + '?ref=' + GH.branch + '&ts=' + Date.now(), { headers: ghHeaders(), cache: 'no-store' });
+  if (r.status === 404) return { data: null, sha: null };
+  if (!r.ok) { const e = new Error(r.status === 401 ? 'Token ungültig oder abgelaufen' : 'GitHub-Fehler ' + r.status); e.status = r.status; throw e; }
+  const j = await r.json();
+  let data = null; try { data = JSON.parse(b64dec(j.content)); } catch (e) {}
+  return { data, sha: j.sha };
+}
+// Zwei Stände zusammenführen: pro Tag gewinnt der zuletzt geänderte, Käufe werden vereinigt
+function merge(a, b) {
+  if (!b || b.v !== 1) return a;
+  b = sanitize(b);
+  const newer = (b.updated || 0) > (a.updated || 0) ? b : a;
+  const out = Object.assign({}, newer, { days: {}, owned: [...new Set([...(a.owned || []), ...(b.owned || [])])] });
+  const keys = new Set([...Object.keys(a.days), ...Object.keys(b.days)]);
+  for (const k of keys) {
+    const x = a.days[k], y = b.days[k];
+    out.days[k] = !x ? y : !y ? x : ((y.t || 0) > (x.t || 0) ? y : x);
+  }
+  out.updated = Math.max(a.updated || 0, b.updated || 0);
+  return out;
+}
+function stable(v) {
+  if (Array.isArray(v)) return '[' + v.map(stable).join(',') + ']';
+  if (v && typeof v === 'object') return '{' + Object.keys(v).sort().map(k => JSON.stringify(k) + ':' + stable(v[k])).join(',') + '}';
+  return JSON.stringify(v === undefined ? null : v);
+}
+function scheduleSync(delay) {
+  if (!token) return;
+  clearTimeout(syncTimer);
+  syncTimer = setTimeout(sync, delay == null ? 1500 : delay);
+}
+async function sync() {
+  if (!token) { setDot('', 'Nur auf diesem Gerät gespeichert'); return; }
+  if (syncing) { pending = true; return; }
+  syncing = true; setDot('busy', 'Synchronisiere …');
+  try {
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const { data, sha } = await ghRead();
+      const merged = merge(S, data);
+      const changedLocal = JSON.stringify(merged) !== JSON.stringify(S);
+      S = merged; saveLocal();
+      if (changedLocal) render();
+      if (data && stable(sanitize(data)) === stable(S)) break; // Remote ist schon aktuell
+      const body = { message: 'Daily Quest: Fortschritt aktualisiert', content: b64enc(JSON.stringify(S, null, 1)), branch: GH.branch };
+      if (sha) body.sha = sha;
+      const r = await fetch(ghUrl(), { method: 'PUT', headers: ghHeaders({ 'Content-Type': 'application/json' }), body: JSON.stringify(body) });
+      if (r.ok) break;
+      if (r.status === 409 || r.status === 422) continue;
+      throw new Error(r.status === 401 ? 'Token ungültig oder abgelaufen' : r.status === 403 || r.status === 404 ? 'Token hat keine Schreibrechte' : 'GitHub-Fehler ' + r.status);
+    }
+    setDot('ok', 'Synchronisiert ' + new Date().toLocaleTimeString('de-DE'));
+    $('syncMsg').textContent = 'Zuletzt synchronisiert: ' + new Date().toLocaleTimeString('de-DE');
+  } catch (e) {
+    setDot('err', e.message);
+    $('syncMsg').textContent = '⚠ ' + e.message + ' – Fortschritt ist lokal gespeichert.';
+  } finally {
+    syncing = false;
+    if (pending) { pending = false; scheduleSync(300); }
+  }
+}
+function updateSyncUI() {
+  $('syncOut').style.display = token ? 'none' : '';
+  $('syncIn').style.display = token ? '' : 'none';
+  if (!token) setDot('', 'Nur auf diesem Gerät gespeichert – Sync in den Einstellungen aktivieren');
+}
+$('tokBtn').onclick = async () => {
+  const t = $('tokIn').value.trim(); if (!t) return;
+  $('syncMsg').textContent = 'Prüfe Token …';
+  try {
+    const r = await fetch(`https://api.github.com/repos/${GH.owner}/${GH.repo}`, { headers: { Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + t }, cache: 'no-store' });
+    if (!r.ok) throw new Error(r.status === 401 ? 'Token ungültig' : 'Kein Zugriff aufs Repository (' + r.status + ')');
+    token = t; localStorage.setItem(TOKEN_KEY, t); $('tokIn').value = '';
+    updateSyncUI(); await sync();
+  } catch (e) { $('syncMsg').textContent = '⚠ ' + e.message; }
+};
+$('tokOut').onclick = () => { token = ''; localStorage.removeItem(TOKEN_KEY); updateSyncUI(); $('syncMsg').textContent = 'Getrennt – Fortschritt bleibt auf diesem Gerät.'; };
+$('syncNow').onclick = () => sync();
+$('syncBtn').onclick = () => token ? sync() : openSettings();
+
+// ====================== Einstellungen ======================
+function openSettings() {
+  $('nameIn').value = S.name || '';
+  $('soundIn').checked = soundOn;
+  renderEdit(); updateSyncUI();
+  $('settings').showModal();
+}
+function renderEdit() {
+  $('editList').innerHTML = S.tasks.map((t, i) => `<div class="edit-task" data-i="${i}">
+    <input class="field emo" data-f="icon" value="${esc(t.icon)}" maxlength="4" aria-label="Emoji">
+    <input class="field" data-f="name" value="${esc(t.name)}" maxlength="60" aria-label="Name">
+    <input class="field" data-f="xp" type="number" min="5" max="100" step="5" value="${t.xp}" aria-label="XP">
+    <button class="btn danger" data-del="${i}" aria-label="Löschen" style="padding:0">✕</button></div>`).join('');
+}
+$('editList').addEventListener('change', e => {
+  const row = e.target.closest('.edit-task'); if (!row) return;
+  const t = S.tasks[+row.dataset.i], f = e.target.dataset.f;
+  if (f === 'xp') t.xp = Math.max(5, Math.min(100, Math.round(+e.target.value || 10)));
+  else if (f) t[f] = e.target.value.trim() || (f === 'icon' ? '⭐' : 'Daily');
+  touch(); render();
+});
+$('editList').addEventListener('click', e => {
+  const b = e.target.closest('[data-del]'); if (!b) return;
+  const t = S.tasks[+b.dataset.del];
+  if (!confirm('„' + t.name + '“ löschen? (Bereits verdiente XP bleiben.)')) return;
+  S.tasks.splice(+b.dataset.del, 1); touch(); renderEdit(); render();
+});
+$('addTask').onclick = () => {
+  S.tasks.push({ id: 't' + Date.now().toString(36), icon: '⭐', name: 'Neue Daily', xp: 15 });
+  touch(); renderEdit(); render();
+  const ins = $('editList').querySelectorAll('[data-f="name"]'); ins[ins.length - 1].select();
+};
+$('nameIn').onchange = e => { S.name = e.target.value.trim() || 'Held'; touch(); render(); };
+$('soundIn').onchange = e => { soundOn = e.target.checked; localStorage.setItem(LS_SOUND, soundOn ? '1' : '0'); };
+$('setBtn').onclick = openSettings;
+$('closeSet').onclick = () => $('settings').close();
+$('exportBtn').onclick = () => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' }));
+  a.download = 'daily-quest-backup-' + today() + '.json'; a.click();
+};
+$('importIn').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try { const d = JSON.parse(await f.text()); if (d.v !== 1) throw 0; S = sanitize(d); S.updated = Date.now(); saveLocal(); render(); scheduleSync(0); toast('✅ Backup geladen'); }
+  catch (err) { toast('⚠ Ungültige Backup-Datei'); }
+};
+$('resetBtn').onclick = () => {
+  if (!confirm('Wirklich ALLES zurücksetzen (Level, XP, Items)?')) return;
+  const keepTasks = S.tasks;
+  S = freshState(); S.tasks = keepTasks; S.updated = Date.now();
+  saveLocal(); render(); scheduleSync(0); toast('Zurückgesetzt');
+};
+
+// ====================== Start ======================
+let lastDay = today();
+function tick() { if (today() !== lastDay) { lastDay = today(); render(); } }
+setInterval(tick, 30000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { tick(); scheduleSync(0); } });
+addEventListener('focus', () => scheduleSync(0));
+updateSyncUI();
+render();
+scheduleSync(0);
+</script>
+</body>
+</html>
