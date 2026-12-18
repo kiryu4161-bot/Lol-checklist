@@ -3099,7 +3099,7 @@ function injectCss() {
   if (document.getElementById('cc-style')) return;
   const st = document.createElement('style');
   st.id = 'cc-style';
-  st.textContent = CSS + CSS_SKINS + CSS_UI + CSS_PET + CSS_PET_ROOM + CSS_PET_TOYS + CSS_PET_FAMILY + CSS_PET_FISH + CSS_PET_PHOTO + CSS_PET_POSES + CSS_PET_LIFE + CSS_PET_MORE + CSS_PET_CONTENT + CSS_PET_PLACES;
+  st.textContent = CSS + CSS_SKINS + CSS_UI + CSS_PET + CSS_PET_ROOM + CSS_PET_TOYS + CSS_PET_FAMILY + CSS_PET_FISH + CSS_PET_PHOTO + CSS_PET_POSES + CSS_PET_LIFE + CSS_PET_MORE + CSS_PET_CONTENT + CSS_PET_PLACES + CSS_PET_WORLD;
   document.head.appendChild(st);
 }
 
@@ -6909,7 +6909,9 @@ function checkAch(silent) {
     if (!S.ach[a.id] && a.test()) { S.ach[a.id] = Date.now(); achN++; fresh.push(a); }
   }
   if (fresh.length) {
-    addCoins(fresh.length * 3, true);
+    const petN = fresh.filter(a => a.cat === 'Kätzchen').length;
+    if (fresh.length - petN) addCoins((fresh.length - petN) * 3, true);
+    if (petN && S.home) pawAdd(petN * 3);
     if (!silent) {
       fresh.slice(-3).forEach(a => note('🏆 Erfolg: ' + a.icon + ' ' + a.name, 'ach'));
       if (fresh.length > 3) note('🏆 … und ' + (fresh.length - 3) + ' weitere Erfolge!', 'ach');
@@ -7710,6 +7712,7 @@ function petHead(b, u, r, o) {
   } else s += '<g class="cz-eyes" style="transform-origin:200px ' + Y + 'px">' + eye(160, u + 'ir', false, goofy ? 9 : 0, goofy ? 0.8 : 1) + eye(240, b.odd ? u + 'ir2' : u + 'ir', true, goofy ? -6 : 0, goofy ? 1.25 : 1) + '</g>';
   s += '<g class="cz-closed" opacity="0"><path d="M136 148q24 14 48 0M216 148q24 14 48 0" fill="none" stroke="#1c1410" stroke-width="3.5" stroke-linecap="round"/></g>';
   if (mood === 'disgust') s += '<path d="M146 112l24 8M254 112l-24 8" stroke="' + (b.isDark || tux ? '#a89a9c' : D) + '" stroke-width="4" stroke-linecap="round" opacity=".55"/>';
+  if (acc._old) s += '<g opacity=".6" filter="url(#' + u + 's)"><ellipse cx="184" cy="190" rx="20" ry="12" fill="#ece8e4"/><ellipse cx="216" cy="190" rx="20" ry="12" fill="#ece8e4"/><ellipse cx="200" cy="204" rx="13" ry="8" fill="#ece8e4"/></g><path d="M140 120q12 -10 28 -6M260 120q-12 -10 -28 -6" stroke="#ece8e4" stroke-width="4" stroke-linecap="round" fill="none" opacity=".85"/>';
   // Nase & Mund
   s += '<path d="M188 174C188 168 212 168 212 174C212 180 204 186 200 188C196 186 188 180 188 174Z" fill="url(#' + u + 'no)"/><ellipse cx="196" cy="172" rx="4" ry="2" fill="#fff" opacity=".6"/>';
   const ink = 'stroke="#3a2420" stroke-width="2.4" stroke-linecap="round" fill="none"';
@@ -8042,8 +8045,8 @@ function petCared() {
   p.streak = p.careDay === dayKey(y) ? p.streak + 1 : 1;
   p.bestStreak = Math.max(p.bestStreak || 0, p.streak);
   p.careDay = d;
-  const c = addCoins(10 + Math.min(p.streak, 7) * 3);
-  petLog('📅 Tag ' + p.streak + ' in Folge umsorgt – +' + c + ' Katzentaler.');
+  const c = pawAdd(10 + Math.min(p.streak, 7) * 3);
+  petLog('📅 Tag ' + p.streak + ' in Folge umsorgt – +' + c + ' Pfötchen.');
 }
 function petGain(stat, amt) {
   const p = S.pet;
@@ -8055,10 +8058,10 @@ function petWishDone(k) {
   const p = S.pet;
   if (!p.wish || p.wish.k !== k) return;
   p.wish = null;
-  const c = addCoins(8);
+  const c = pawAdd(8);
   petXp(20);
   p.wishes = (p.wishes || 0) + 1;
-  petLog('🌟 Wunsch erfüllt! +20 Freundschaft, +' + c + ' Katzentaler.');
+  petLog('🌟 Wunsch erfüllt! +20 Freundschaft, +' + c + ' Pfötchen.');
   czToast('🌟 Wunsch erfüllt! ' + S.pet.name + ' ist überglücklich.');
 }
 function petPet() {
@@ -8270,7 +8273,7 @@ function czRender(force) {
     cz.main.innerHTML =
       '<div class="cz-wrap"><header class="cz-head"><button class="cz-back" data-cz="close" aria-label="Zurück zur Fabrik">←</button>' +
         '<div class="cz-title"><b>' + esc(p.name) + '</b><small><span class="cz-persn">' + PET_PERS[p.pers].icon + ' ' + PET_PERS[p.pers].name + '</span>' + petStage(p) + ' · ' + Math.max(1, Math.floor(petAgeDays(p)) + 1) + '. Tag</small></div>' +
-        '<span class="cz-coin" id="cz-coins">🪙 ' + fmt(S.coins) + '</span>' +
+        '<span class="cz-coin" id="cz-coins">🐾 ' + fmt(H().paws) + '</span>' +
         '<div class="cz-lvl" title="Freundschaft"><span>💕 ' + p.lvl + '</span><div class="cz-bar mini"><i id="cz-xp"></i></div></div></header>' +
       '<div class="cz-scene" id="cz-scene">' +
         '<div class="cz-layer l0">' + L.back + '</div><div class="cz-layer l1">' + L.mid + '</div><div class="cz-layer lsh">' + L.shade + '</div>' +
@@ -8300,7 +8303,7 @@ function czRender(force) {
           '<button class="cz-act" data-cz="bleh"' + (p.sleep ? ' disabled' : '') + '><span>😛</span>Bleh!</button>' +
           '<button class="cz-act" data-cz="bath"' + (p.sleep ? ' disabled' : '') + '><span>🛁</span>Baden</button>' +
           '<button class="cz-act" data-cz="shop"><span>🛋️</span>Einrichten</button>' +
-          '<button class="cz-act" data-cz="family"><span>🐾</span>Familie</button>' +
+          '<button class="cz-act" data-cz="family"><span>💞</span>Familie</button>' +
           '<button class="cz-act" data-cz="fish"' + (p.sleep ? ' disabled' : '') + '><span>🎣</span>Angeln</button>' +
           '<button class="cz-act" data-cz="photo"><span>📸</span>Foto</button>' +
           '<button class="cz-act' + (czPlace() !== 'room' ? ' on' : '') + '" data-cz="places"' + (p.sleep ? ' disabled' : '') + '><span>🗺️</span>Orte</button>' +
@@ -8320,7 +8323,7 @@ function czRender(force) {
     const lv = document.querySelector('.cz-lvl span'); if (lv) lv.textContent = '💕 ' + p.lvl;
     czCatUpdate();
   }
-  setText(document.getElementById('cz-coins'), '🪙 ' + fmt(S.coins));
+  setText(document.getElementById('cz-coins'), '🐾 ' + fmt(H().paws));
   const xp = document.getElementById('cz-xp');
   if (xp) xp.style.width = Math.min(100, p.xp / petLvlNeed(p.lvl) * 100) + '%';
 }
@@ -8328,11 +8331,11 @@ function petSeasonSig() { return czSeason(); }
 function czAdoptView() {
   const b = PET_BREED[cz.adoptBreed];
   const extra = !!S.pet, cost = extra ? petAdoptCost() : 0;
-  cz.main.innerHTML = '<div class="cz-wrap adopt"><header class="cz-head"><button class="cz-back" data-cz="' + (extra ? 'adoptback' : 'close') + '" aria-label="Zurück">←</button><div class="cz-title"><b>' + (extra ? 'Tierheim' : 'Ein Kätzchen adoptieren') + '</b><small>' + (extra ? 'Ein Geschwisterchen für ' + esc(S.pet.name) + ' – 🪙 ' + cost + ' Schutzgebühr' : 'Such dir deinen neuen besten Freund aus') + '</small></div>' + (extra ? '<span class="cz-coin">🪙 ' + fmt(S.coins) + '</span>' : '') + '</header>' +
+  cz.main.innerHTML = '<div class="cz-wrap adopt"><header class="cz-head"><button class="cz-back" data-cz="' + (extra ? 'adoptback' : 'close') + '" aria-label="Zurück">←</button><div class="cz-title"><b>' + (extra ? 'Tierheim' : 'Ein Kätzchen adoptieren') + '</b><small>' + (extra ? 'Ein Geschwisterchen für ' + esc(S.pet.name) + ' – 🐾 ' + cost + ' Schutzgebühr' : 'Such dir deinen neuen besten Freund aus') + '</small></div>' + (extra ? '<span class="cz-coin">🐾 ' + fmt(H().paws) + '</span>' : '') + '</header>' +
     '<div class="cz-adoptcat">' + petCatSVG(b, { mood: 'happy', age: 0.15, acc: {} }) + '</div>' +
     '<div class="cz-panel"><div class="cz-breeds">' + PET_BREEDS.map(x => '<button class="cz-breed' + (x.id === cz.adoptBreed ? ' on' : '') + '" data-cz="breed" data-id="' + x.id + '"><i style="background:linear-gradient(135deg,' + x.base + ' 50%,' + (x.pat === 'calico' ? '#d98a44' : x.pat === 'points' || x.pat === 'tux' ? x.dark : x.mid) + ' 50%)"></i>' + x.name + '</button>').join('') + '</div>' +
     '<label class="cz-namel">Wie soll es heißen?<input id="cz-name" maxlength="18" placeholder="z. B. Mimi, Mochi, Krümel …" value="' + esc(cz.adoptName || '') + '"></label>' +
-    '<button class="cz-big" data-cz="adopt">🏡 ' + esc(b.name) + ' adoptieren' + (extra ? ' · 🪙 ' + cost : '') + '</button>' +
+    '<button class="cz-big" data-cz="adopt">🏡 ' + esc(b.name) + ' adoptieren' + (extra ? ' · 🐾 ' + cost : '') + '</button>' +
     '<div class="cz-tip">Dein Kätzchen braucht Futter, Spiel, Schlaf und Pflege – auch wenn du nicht da bist, vergeht die Zeit. Es kann nicht sterben, wird aber traurig, wenn du es vergisst. Glückliche Katzen bringen deiner Fischfabrik zusätzliche Fische.</div></div></div>';
 }
 function czSay(t, ms) {
@@ -8409,8 +8412,8 @@ function czClick(e) {
     if (S.pet) {
       const cost = petAdoptCost();
       if (petAll().length >= PET_FAMILY_MAX) { czToast('Euer Zuhause ist voll.'); return; }
-      if (S.coins < cost) { czToast('🪙 Dir fehlen noch ' + (cost - S.coins) + ' Katzentaler.'); return; }
-      S.coins -= cost;
+      if (H().paws < cost) { czToast('🐾 Dir fehlen noch ' + (cost - H().paws) + ' Pfötchen.'); return; }
+      H().paws -= cost;
     }
     cz.view = 'room';
     petAdopt(cz.adoptBreed, nm);
@@ -8474,7 +8477,7 @@ function czSheet(html) {
 function czFeedSheet() {
   const p = S.pet;
   czSheet('<div class="cz-sheetbox"><b>Was gibt es heute?</b>' + PET_FOOD.map(fd => {
-    const cost = fd.coins ? '🪙 ' + fd.coins : fd.fishSecs ? '🐟 ' + fmt(Math.max(100, cpsNoBuff() * fd.fishSecs)) : 'gratis';
+    const cost = fd.coins ? '🐾 ' + fd.coins : fd.fishSecs ? '🐟 ' + fmt(Math.max(100, cpsNoBuff() * fd.fishSecs)) : 'gratis';
     const wish = p.wish && p.wish.k === fd.id;
     return '<button class="cz-food' + (wish ? ' wish' : '') + '" data-cz="feed" data-id="' + fd.id + '"><span>' + fd.icon + '</span><div><b>' + fd.name + (wish ? ' 🌟' : '') + '</b><small>+' + fd.h + ' Sattheit' + (fd.f ? ', +' + fd.f + ' Laune' : '') + '</small></div><em>' + cost + '</em></button>';
   }).join('') + '<button class="cz-link" data-cz="sheetclose">Abbrechen</button></div>');
@@ -8975,8 +8978,8 @@ const CSS_PET_ROOM = `
    ================================================================ */
 const PET_FOOD = [
   { id: 'dry', icon: '🥣', name: 'Trockenfutter', h: 25, f: 0, txt: 'Knusper, knusper. Solide.' },
-  { id: 'wet', icon: '🥫', name: 'Nassfutter', h: 40, f: 6, fishSecs: 60, txt: 'Schön saftig!' },
-  { id: 'tuna', icon: '🐟', name: 'Thunfisch', h: 45, f: 12, fishSecs: 120, txt: 'THUNFISCH! Der beste Tag meines Lebens.' },
+  { id: 'wet', icon: '🥫', name: 'Nassfutter', h: 40, f: 6, coins: 3, txt: 'Schön saftig!' },
+  { id: 'tuna', icon: '🐟', name: 'Thunfisch', h: 45, f: 12, coins: 5, txt: 'THUNFISCH! Der beste Tag meines Lebens.' },
   { id: 'chicken', icon: '🍗', name: 'Hühnchen', h: 50, f: 14, coins: 6, txt: 'Zartes Hühnchen. Mjam.' },
   { id: 'shrimp', icon: '🦐', name: 'Garnelen', h: 35, f: 20, coins: 10, txt: 'Garnelen! Wie im Urlaub.' },
   { id: 'treat', icon: '🍪', name: 'Leckerli', h: 8, f: 12, coins: 3, txt: 'Ein Leckerli! Mehr! MEHR!' },
@@ -9138,7 +9141,7 @@ function czCurMood(p) {
   return p.h < 30 ? 'hungry' : p.e < 25 ? 'sleepy' : m >= 70 ? 'happy' : m < 35 ? 'sad' : 'ok';
 }
 function czCatHtml(p) {
-  const b = petLookOf(p), age = petAgeVal(p), acc = czPartyAcc(p.acc);
+  const b = petLookOf(p), age = petAgeVal(p), acc = czPartyAcc(p.acc, p);
   if (p.sleep) {
     if (!cz.sleepPose) cz.sleepPose = Math.random() < 0.35 ? 'belly' : 'curl';
     return czOthersHtml('bed') + '<div class="cz-catbox sleep' + (cz.sleepPose === 'belly' ? ' belly' : '') + '" data-cz="cat">' + (cz.sleepPose === 'belly' ? petBellySVG(b, { acc: acc }) : petSleepSVG(b)) + '<div class="cz-zzz"><i>z</i><i>z</i><i>Z</i></div>' + czDreamHtml(p) + '</div>';
@@ -9279,8 +9282,7 @@ function petFeed(id) {
   if (p.sleep) { czSay('Zzz … (sie schläft gerade)'); return; }
   if (p.h >= 96 && id !== 'treat') { czSay('Ich bin pappsatt. Noch ein Bissen und ich platze!'); return; }
   let cost = 0;
-  if (fd.coins && S.coins < fd.coins) { czToast('🪙 Dafür brauchst du ' + fd.coins + ' Katzentaler.'); return; }
-  if (fd.fishSecs) { cost = Math.max(100, cpsNoBuff() * fd.fishSecs); if (S.fish < cost) { czToast('🐟 Dafür brauchst du ' + fmt(cost) + ' Fische.'); return; } }
+  if (fd.coins && H().paws < fd.coins) { czToast('🐾 Dafür brauchst du ' + fd.coins + ' Pfötchen.'); return; }
   cz.pose = 'sit'; cz.spot = 'rug';
   const fav = id === p.prefs.ff, bad = id === p.prefs.bf;
   const picky = p.pers !== 'foodie' && !fav && !bad && p.h > 55 && Math.random() < (p.pers === 'cheeky' ? 0.25 : 0.15);
@@ -9294,8 +9296,7 @@ function petFeed(id) {
     save();
     return;
   }
-  if (fd.coins) S.coins -= fd.coins;
-  if (fd.fishSecs) S.fish -= cost;
+  if (fd.coins) H().paws -= fd.coins;
   const mult = bad ? 0.5 : 1;
   const g = petGain('h', fd.h * mult) + petGain('f', (fd.f + (fav ? 15 : 0) + (p.pers === 'foodie' ? 5 : 0)) * mult);
   petXp(Math.round(g / 5) + (fd.coins ? 4 : 0) + (fav ? 6 : 0));
@@ -9324,8 +9325,8 @@ function petBuyRoom(slot, id) {
   if (!p || !it) return;
   if (!petOwnedIn(slot, id)) {
     if (cz.pending !== 'r:' + slot + ':' + id) { cz.pending = 'r:' + slot + ':' + id; czShopSheet(); return; }
-    if (S.coins < it.cost) { czToast('🪙 Dir fehlen noch ' + (it.cost - S.coins) + ' Katzentaler.'); cz.pending = ''; czShopSheet(); return; }
-    S.coins -= it.cost; H().owned[slot + ':' + id] = 1; H().bought++;
+    if (H().paws < it.cost) { czToast('🐾 Dir fehlen noch ' + (it.cost - H().paws) + ' Pfötchen.'); cz.pending = ''; czShopSheet(); return; }
+    H().paws -= it.cost; H().owned[slot + ':' + id] = 1; H().bought++;
     petLog('🛋️ Neu gekauft: ' + it.name + '.');
     czJingle();
   }
@@ -9350,8 +9351,8 @@ function petBuyAcc(slot, id) {
   if (!a) return;
   if (!H().accOwned[slot + ':' + id]) {
     if (cz.pending !== 'a:' + slot + ':' + id) { cz.pending = 'a:' + slot + ':' + id; czShopSheet(); return; }
-    if (S.coins < a.cost) { czToast('🪙 Dir fehlen noch ' + (a.cost - S.coins) + ' Katzentaler.'); cz.pending = ''; czShopSheet(); return; }
-    S.coins -= a.cost; H().accOwned[slot + ':' + id] = 1; H().bought++;
+    if (H().paws < a.cost) { czToast('🐾 Dir fehlen noch ' + (a.cost - H().paws) + ' Pfötchen.'); cz.pending = ''; czShopSheet(); return; }
+    H().paws -= a.cost; H().accOwned[slot + ':' + id] = 1; H().bought++;
     petLog('🎀 Neu: ' + a.name + '.');
     czJingle();
   }
@@ -9367,8 +9368,8 @@ function petBuyToy(id) {
   if (!p || !t) return;
   if (H().toys[id]) { czSheet(''); petUseToy(id); return; }
   if (cz.pending !== 't:' + id) { cz.pending = 't:' + id; czToySheet(); return; }
-  if (S.coins < t.cost) { czToast('🪙 Dir fehlen noch ' + (t.cost - S.coins) + ' Katzentaler.'); cz.pending = ''; czToySheet(); return; }
-  S.coins -= t.cost; H().toys[id] = 1; H().bought++;
+  if (H().paws < t.cost) { czToast('🐾 Dir fehlen noch ' + (t.cost - H().paws) + ' Pfötchen.'); cz.pending = ''; czToySheet(); return; }
+  H().paws -= t.cost; H().toys[id] = 1; H().bought++;
   cz.pending = '';
   petLog('🧸 Neues Spielzeug: ' + t.name + '.');
   czJingle();
@@ -9376,13 +9377,13 @@ function petBuyToy(id) {
   save();
 }
 function czSheetHead(title) {
-  return '<div class="cz-shead"><b>' + title + '</b><span class="cz-coin">🪙 ' + fmt(S.coins) + '</span><button class="cz-x" data-cz="sheetclose" aria-label="Schließen">✕</button></div>';
+  return '<div class="cz-shead"><b>' + title + '</b><span class="cz-coin">🐾 ' + fmt(H().paws) + '</span><button class="cz-x" data-cz="sheetclose" aria-label="Schließen">✕</button></div>';
 }
 function czPriceBtn(owned, on, cost, pend) {
   if (on) return '<em class="on">✓ Aktiv</em>';
   if (owned) return '<em class="use">Benutzen</em>';
-  if (pend) return '<em class="buy pend">' + (S.coins >= cost ? 'Kaufen? 🪙 ' + cost : 'Zu teuer') + '</em>';
-  return '<em class="buy' + (S.coins < cost ? ' no' : '') + '">🪙 ' + cost + '</em>';
+  if (pend) return '<em class="buy pend">' + (H().paws >= cost ? 'Kaufen? 🐾 ' + cost : 'Zu teuer') + '</em>';
+  return '<em class="buy' + (H().paws < cost ? ' no' : '') + '">🐾 ' + cost + '</em>';
 }
 function czShopSheet() {
   const p = S.pet;
@@ -9428,7 +9429,7 @@ function czFeedSheet() {
   const p = S.pet;
   let h = '<div class="cz-sheetbox shop">' + czSheetHead('🍽️ Was gibt es heute?') + '<div class="cz-foods">';
   h += PET_FOOD.map(fd => {
-    const cost = fd.coins ? '🪙 ' + fd.coins : fd.fishSecs ? '🐟 ' + fmt(Math.max(100, cpsNoBuff() * fd.fishSecs)) : 'gratis';
+    const cost = fd.coins ? '🐾 ' + fd.coins : fd.fishSecs ? '🐟 ' + fmt(Math.max(100, cpsNoBuff() * fd.fishSecs)) : 'gratis';
     const wish = p.wish && p.wish.k === fd.id;
     const tag = p.known['f:' + fd.id] ? (fd.id === p.prefs.ff ? '<i class="tag love">❤️ Lieblingsessen</i>' : fd.id === p.prefs.bf ? '<i class="tag meh">🤢 mag sie nicht</i>' : '') : '';
     return '<button class="cz-food' + (wish ? ' wish' : '') + '" data-cz="feed" data-id="' + fd.id + '"><span>' + fd.icon + '</span><div><b>' + fd.name + (wish ? ' 🌟' : '') + '</b>' + tag + '<small>+' + fd.h + ' Sattheit' + (fd.f ? ', +' + fd.f + ' Laune' : '') + '</small></div><em>' + cost + '</em></button>';
@@ -9712,8 +9713,8 @@ function petTrick(id, treat) {
   if (p.sleep) { czSay('Zzz …'); return; }
   if (!petTrickAvail(p, t)) { czToast('🔒 Ab Freundschaftsstufe ' + t.lvl); return; }
   if (p.e < 8) { czSay('Ich bin zu müde für Kunststücke …'); return; }
-  if (treat && S.coins < 3) { czToast('🪙 Ein Leckerli kostet 3 Katzentaler.'); return; }
-  if (treat) S.coins -= 3;
+  if (treat && H().paws < 3) { czToast('🐾 Ein Leckerli kostet 3 Pfötchen.'); return; }
+  if (treat) H().paws -= 3;
   czSheet('');
   cz.pose = 'sit';
   const sk = p.tricks[id] || 0, learned = sk >= 100;
@@ -9740,10 +9741,10 @@ function petTrick(id, treat) {
       petGain('f', learned ? 4 : 6);
       if ((p.petXpHour || 0) < 25) { petXp(learned ? 1 : 3); p.petXpHour = (p.petXpHour || 0) + 1; }
       if (!learned && p.tricks[id] >= 100) {
-        const c = addCoins(15);
+        const c = pawAdd(15);
         petXp(10);
         petLog('🎓 ' + p.name + ' kann jetzt „' + t.name + '“!');
-        czToast('🎓 ' + p.name + ' hat „' + t.name + '“ gelernt! +' + c + ' 🪙');
+        czToast('🎓 ' + p.name + ' hat „' + t.name + '“ gelernt! +' + c + ' 🐾');
         czJingle();
       } else czSay(pick(learned ? ['Ta-daa!', 'Hab ich gut gemacht, oder?', '*verbeugt sich*'] : ['Hab ich das richtig gemacht?', 'So?', 'Ooh, das klappt ja!']));
       if (treat) czFace('happy', 1500);
@@ -9789,9 +9790,10 @@ function czFamilySheet() {
       (active ? '<em>Ausgewählt</em>' : '<div class="cz-tbs"><button class="cz-tb go" data-cz="switch" data-i="' + (k - 1) + '">Zu ' + esc(p.name) + '</button><button class="cz-tb" data-cz="breed" data-i="' + (k - 1) + '">💞</button></div>') + '</div>';
   });
   h += '</div>';
-  if (all.length < PET_FAMILY_MAX) h += '<button class="cz-big soft" data-cz="adopt2">🏡 Noch ein Kätzchen adoptieren · 🪙 ' + petAdoptCost() + '</button>';
+  if (all.length < PET_FAMILY_MAX) h += '<button class="cz-big soft" data-cz="adopt2">🏡 Noch ein Kätzchen adoptieren · 🐾 ' + petAdoptCost() + '</button>';
   else h += '<div class="cz-tip">Euer Zuhause ist voll – ' + PET_FAMILY_MAX + ' Katzen sind ein ganz schönes Gewusel!</div>';
   h += '<div class="cz-tip">💞 Wenn zwei Katzen Freundschaftsstufe 3 haben und glücklich sind, können sie ein Baby bekommen – mit einer Mischung aus Mamas und Papas Fell und Augen. Jede Katze im Haus gibt +5 % Fische.</div>';
+  h += '<button class="cz-link" data-cz="tree">🌳 Stammbaum ansehen</button>';
   h += '<button class="cz-link" data-cz="rename">✏️ ' + esc(S.pet.name) + ' umbenennen</button>';
   czSheet(h + '</div>');
 }
@@ -9871,8 +9873,8 @@ function petAdventOpen(d) {
   h.advent.open[d] = 1;
   const g = ADVENT_GIFTS[d];
   let txt;
-  if (g) { h.accOwned[g.acc] = 1; if (g.coins) addCoins(g.coins); txt = '🎁 Türchen ' + d + ': ' + g.txt + '!'; }
-  else { const c = addCoins(10 + (d * 7) % 16); txt = '🎁 Türchen ' + d + ': +' + c + ' Katzentaler!'; }
+  if (g) { h.accOwned[g.acc] = 1; if (g.coins) pawAdd(g.coins); txt = '🎁 Türchen ' + d + ': ' + g.txt + '!'; }
+  else { const c = pawAdd(10 + (d * 7) % 16); txt = '🎁 Türchen ' + d + ': +' + c + ' Pfötchen!'; }
   petLog(txt);
   czToast(txt);
   czJingle();
@@ -9888,7 +9890,7 @@ function czAdventSheet() {
   const order = [7, 15, 2, 20, 11, 24, 4, 18, 9, 13, 1, 22, 16, 6, 10, 19, 3, 23, 12, 8, 17, 5, 21, 14];
   order.forEach(d => {
     const opened = !!h.advent.open[d], can = op.includes(d);
-    s += '<button class="cz-door' + (opened ? ' open' : '') + (can ? ' can' : '') + (d === 24 ? ' big' : '') + '" data-cz="door" data-id="' + d + '"' + (can ? '' : ' disabled') + '><span>' + (opened ? (ADVENT_GIFTS[d] ? '🎁' : '🪙') : d) + '</span></button>';
+    s += '<button class="cz-door' + (opened ? ' open' : '') + (can ? ' can' : '') + (d === 24 ? ' big' : '') + '" data-cz="door" data-id="' + d + '"' + (can ? '' : ' disabled') + '><span>' + (opened ? (ADVENT_GIFTS[d] ? '🎁' : '🐾') : d) + '</span></button>';
   });
   czSheet(s + '</div><div class="cz-tip">Jeden Tag ein Türchen! Verpasste Türchen kannst du nachholen. An Nikolaus, am 13. und an Heiligabend gibt es besondere Geschenke.</div></div>');
 }
@@ -9943,7 +9945,7 @@ function czOthersHtml(part) {
     if (o.sleep) return '<div class="cz-catbox other" style="' + st + '" data-cz="switch" data-i="' + i + '">' + petSleepSVG(l) + '</div>';
     const m = petMood(o), mood = o.h < 30 ? 'hungry' : m >= 70 ? 'happy' : m < 35 ? 'sad' : 'ok';
     const loaf = ((o.born / 1000) | 0) % 2 === 0 || sl.sill;
-    return '<div class="cz-catbox other" style="' + st + '" data-cz="switch" data-i="' + i + '"><div class="cz-name">' + esc(o.name) + '</div>' + (loaf ? petLoafSVG(l, { mood: mood, age: age, acc: czPartyAcc(o.acc) }) : petCatSVG(l, { mood: mood, age: age, acc: czPartyAcc(o.acc) })) + '</div>';
+    return '<div class="cz-catbox other" style="' + st + '" data-cz="switch" data-i="' + i + '"><div class="cz-name">' + esc(o.name) + '</div>' + (loaf ? petLoafSVG(l, { mood: mood, age: age, acc: czPartyAcc(o.acc, o) }) : petCatSVG(l, { mood: mood, age: age, acc: czPartyAcc(o.acc, o) })) + '</div>';
   }).join('') + (part !== 'bed' ? czVisitorHtml() : '');
 }
 function czHearts(n) {
@@ -10256,7 +10258,7 @@ function pondCatArt() {
 }
 function pondHud() {
   const h = pondDay();
-  setText(document.getElementById('czf-coins'), '🪙 ' + fmt(S.coins));
+  setText(document.getElementById('czf-coins'), '🐾 ' + fmt(H().paws));
   setText(document.getElementById('czf-sub'), S.pet.name + ' schaut zu · heute ' + h.pondToday + ' gefangen');
 }
 function pondHint(t) { const e = document.getElementById('czf-hint'); if (e) { e.textContent = t; e.hidden = !t; } }
@@ -10306,8 +10308,8 @@ function pondCatch() {
   h.book = h.book || {};
   const rec = h.book[f.id] || 0;
   h.book[f.id] = Math.max(rec, cm);
-  const mult = (h.pondToday <= 20 ? 1 : 0.25) * (S.pUp.p34 ? 2 : 1);
-  const c = addCoins(f.coins * mult);
+  const mult = (h.pondToday <= 20 ? 1 : 0.25);
+  const c = pawAdd(f.coins * mult);
   if (!f.junk) { h.bag = h.bag || {}; h.bag[f.id] = (h.bag[f.id] || 0) + 1; }
   pond.lastId = f.id;
   const p = S.pet;
@@ -10320,7 +10322,7 @@ function pondCatch() {
   const line = f.id === 'cuke' ? 'AAAH! Wer wirft denn Gurken in den Teich?!' : f.junk ? pick(['Ein Stiefel? Den kannst du behalten.', 'Bäh. Das riecht nach Teich.']) : f.rar === 'Legendär' ? 'DER MONDFISCH! Ich werde ihn für immer ehren. Und dann essen.' : pick(['Für mich?! FÜR MICH?!', 'Wow, was für ein Fang!', 'Ich hab beim Fangen geholfen. Mental.', '*leckt sich das Mäulchen*']);
   const card = document.getElementById('czf-card');
   card.innerHTML = '<div class="czf-fishic">' + pondFishSVG(f) + '</div><b>' + f.n + '</b><span class="czf-rar r-' + f.rar.replace(/[^a-zA-ZäöüÄÖÜ]/g, '') + '">' + f.rar + '</span>' +
-    '<small>' + cm + ' cm' + (cm > rec && rec ? ' · 🏆 neuer Rekord!' : !rec ? ' · ✨ neu im Fischbuch!' : '') + ' · +' + c + ' 🪙' + (h.pondToday > 20 ? ' (ab dem 21. Fang heute weniger)' : '') + '</small>' +
+    '<small>' + cm + ' cm' + (cm > rec && rec ? ' · 🏆 neuer Rekord!' : !rec ? ' · ✨ neu im Fischbuch!' : '') + ' · +' + c + ' 🐾' + (h.pondToday > 20 ? ' (ab dem 21. Fang heute weniger)' : '') + '</small>' +
     '<p>„' + esc(line) + '“ – ' + esc(p.name) + '</p>' +
     '<div class="row">' + (!f.junk ? '<button class="cz-tb go" data-pf="feed">🍽️ ' + esc(p.name) + ' geben</button>' : '') + '<button class="cz-tb" data-pf="again">🎣 Weiter angeln</button></div>';
   card.hidden = false;
@@ -10876,7 +10878,7 @@ const GARDEN_CROPS = [
   { id: 'catnip', n: 'Katzenminze', ic: '🌿', cost: 5, min: 20, y: 2, txt: 'Macht Katzen ganz albern.' },
   { id: 'carrot', n: 'Möhren', ic: '🥕', cost: 6, min: 30, y: 3, txt: 'Knackig und süß.' },
   { id: 'berry', n: 'Erdbeeren', ic: '🍓', cost: 8, min: 45, y: 3, txt: 'Für Nachtisch und Salat.' },
-  { id: 'sunflower', n: 'Sonnenblume', ic: '🌻', cost: 10, min: 120, y: 1, txt: 'Bringt beim Ernten 30 Katzentaler.', coins: 30 },
+  { id: 'sunflower', n: 'Sonnenblume', ic: '🌻', cost: 10, min: 120, y: 1, txt: 'Bringt beim Ernten 30 Pfötchen.', coins: 30 },
   { id: 'pumpkin', n: 'Kürbis', ic: '🎃', cost: 15, min: 180, y: 1, txt: 'Groß, rund, perfekt für Suppe.' }
 ];
 const CROP = {}; GARDEN_CROPS.forEach(c => { CROP[c.id] = c; });
@@ -10918,6 +10920,13 @@ const SHOW_JUDGES = [
 ];
 const SHOW_RIVALS = ['Baron von Flausch', 'Prinzessin Pfötchen', 'Tiger aus der Nachbarschaft', 'Sir Schnurrbart', 'Lilli Samtpfote', 'Gustav Grummel'];
 
+/* Eigene Währung des Katzenzimmers – unabhängig vom Klicker */
+function pawAdd(n) {
+  const h = H();
+  n = Math.max(0, Math.floor(n));
+  h.paws = (h.paws || 0) + n; h.pawsAll = (h.pawsAll || 0) + n;
+  return n;
+}
 function G() {
   const h = H();
   if (!h.garden) h.garden = { plots: [null, null, null, null], pantry: {}, meals: {}, harvests: 0, cooked: 0 };
@@ -10926,6 +10935,8 @@ function G() {
 function petMoreLoad(h, o) {
   const obj = v => (v && typeof v === 'object' && !Array.isArray(v)) ? v : {};
   const num = (v, d) => (typeof v === 'number' && isFinite(v) && v >= 0) ? v : d;
+  h.paws = Math.floor(num(o.paws, 150));
+  h.pawsAll = Math.floor(num(o.pawsAll, 0));
   h.birds = Math.floor(num(o.birds, 0));
   h.traps = Math.floor(num(o.traps, 0));
   const g = obj(o.garden);
@@ -10962,11 +10973,11 @@ function petTask(k, n) {
 function czTasksHtml() {
   const ts = petTasks();
   const all = ts.list.every(t => t.done);
-  return '<div class="cz-tasks" id="cz-tasks"><div class="cz-taskhead"><b>📋 Tagesaufgaben</b><small>' + (all ? (ts.bonus ? '✨ Alles erledigt – bis morgen!' : '') : ts.list.filter(t => t.done).length + ' / 3 · alle drei: +50 🪙 Bonus') + '</small></div>' +
+  return '<div class="cz-tasks" id="cz-tasks"><div class="cz-taskhead"><b>📋 Tagesaufgaben</b><small>' + (all ? (ts.bonus ? '✨ Alles erledigt – bis morgen!' : '') : ts.list.filter(t => t.done).length + ' / 3 · alle drei: +50 🐾 Bonus') + '</small></div>' +
     ts.list.map((t, i) => {
       const P = TASK_POOL.find(p => p.k === t.k), ready = t.have >= t.n && !t.done;
       return '<div class="cz-task' + (t.done ? ' done' : '') + (ready ? ' ready' : '') + '"><span class="ic">' + P.ic + '</span><div><b>' + P.t + '</b><div class="cz-bar mini"><i style="width:' + (t.have / t.n * 100) + '%"></i></div></div>' +
-        (t.done ? '<em class="ok">✓</em>' : ready ? '<button class="cz-claim" data-cz="taskclaim" data-i="' + i + '">+20 🪙</button>' : '<em>' + t.have + '/' + t.n + '</em>') + '</div>';
+        (t.done ? '<em class="ok">✓</em>' : ready ? '<button class="cz-claim" data-cz="taskclaim" data-i="' + i + '">+20 🐾</button>' : '<em>' + t.have + '/' + t.n + '</em>') + '</div>';
     }).join('') + '</div>';
 }
 function czTasksRefresh() {
@@ -10977,19 +10988,19 @@ function petTaskClaim(i) {
   const ts = petTasks(), t = ts.list[i];
   if (!t || t.done || t.have < t.n) return;
   t.done = true;
-  const c = addCoins(20);
+  const c = pawAdd(20);
   petXp(10);
   sfx('up');
-  czToast('📋 +' + c + ' Katzentaler, +10 Freundschaft!');
+  czToast('📋 +' + c + ' Pfötchen, +10 Freundschaft!');
   if (ts.list.every(x => x.done) && !ts.bonus) {
     ts.bonus = true;
     H().taskDays = (H().taskDays || 0) + 1;
-    const b = addCoins(50);
+    const b = pawAdd(50);
     setTimeout(() => { czToast('🌟 Alle Tagesaufgaben geschafft! +' + b + ' Bonus-Taler'); petFx('lvl'); sfx('rare'); }, 900);
     petLog('📋 Alle Tagesaufgaben erledigt!');
   }
   czTasksRefresh();
-  const co = document.getElementById('cz-coins'); if (co) co.textContent = '🪙 ' + fmt(S.coins);
+  const co = document.getElementById('cz-coins'); if (co) co.textContent = '🐾 ' + fmt(H().paws);
   save();
 }
 
@@ -11177,7 +11188,7 @@ function gardenHarvest(i) {
   const n = c.y + (pl.w ? 1 : 0) - (c.id === 'pumpkin' || c.id === 'sunflower' ? (pl.w ? 1 : 0) : 0);
   g.plots[i] = null;
   g.harvests++;
-  if (c.coins) { const got = addCoins(c.coins); czToast('🌻 Sonnenblume geerntet – verkauft für ' + got + ' Katzentaler!'); }
+  if (c.coins) { const got = pawAdd(c.coins); czToast('🌻 Sonnenblume geerntet – verkauft für ' + got + ' Pfötchen!'); }
   else { g.pantry[c.id] = (g.pantry[c.id] || 0) + n; czToast('🧺 ' + n + '× ' + c.n + ' geerntet! Ab in die Vorratskammer.'); }
   petTask('harvest');
   petXp(4);
@@ -11191,14 +11202,14 @@ function gardenHarvest(i) {
 function czSeedSheet(i) {
   cz.seedPlot = i;
   const g = G();
-  czSheet('<div class="cz-sheetbox shop">' + czSheetHead('🌱 Was pflanzen wir?') + czPantryHtml() + '<div class="cz-foods">' + GARDEN_CROPS.map(c => '<button class="cz-food" data-cz="plant" data-id="' + c.id + '"><span>' + c.ic + '</span><div><b>' + c.n + '</b><small>' + czDur(c.min * 60000) + ' · ' + (c.coins ? '+' + c.coins + ' 🪙' : c.y + '× Ernte') + ' — ' + c.txt + '</small></div><em class="buy' + (S.coins < c.cost ? ' no' : '') + '">🪙 ' + c.cost + '</em></button>').join('') +
+  czSheet('<div class="cz-sheetbox shop">' + czSheetHead('🌱 Was pflanzen wir?') + czPantryHtml() + '<div class="cz-foods">' + GARDEN_CROPS.map(c => '<button class="cz-food" data-cz="plant" data-id="' + c.id + '"><span>' + c.ic + '</span><div><b>' + c.n + '</b><small>' + czDur(c.min * 60000) + ' · ' + (c.coins ? '+' + c.coins + ' 🐾' : c.y + '× Ernte') + ' — ' + c.txt + '</small></div><em class="buy' + (H().paws < c.cost ? ' no' : '') + '">🐾 ' + c.cost + '</em></button>').join('') +
     '</div><div class="cz-tip">💧 Tipp: Gießen lässt die Pflanze doppelt so schnell wachsen und bringt eine Extra-Ernte. Pflanzen wachsen auch, wenn du nicht da bist.' + (g.harvests ? '' : ' Aus der Ernte kannst du unter „Kochen“ leckere Gerichte zaubern!') + '</div></div>');
 }
 function gardenPlant(id) {
   const c = CROP[id], g = G(), i = cz.seedPlot;
   if (!c || i == null || g.plots[i]) return;
-  if (S.coins < c.cost) { czToast('🪙 Dir fehlen ' + (c.cost - S.coins) + ' Katzentaler.'); return; }
-  S.coins -= c.cost;
+  if (H().paws < c.cost) { czToast('🐾 Dir fehlen ' + (c.cost - H().paws) + ' Pfötchen.'); return; }
+  H().paws -= c.cost;
   g.plots[i] = { id: id, t0: petNow(), w: 0 };
   petTask('plant');
   czSheet('');
@@ -11327,12 +11338,12 @@ function petShowGo(k) {
   }, 900 + i * 900));
   setTimeout(() => {
     const prize = [60, 35, 20, 10][place - 1], tro = ['gold', 'silver', 'bronze'][place - 1];
-    const got = addCoins(prize);
+    const got = pawAdd(prize);
     if (tro) h.trophies[tro] = (h.trophies[tro] || 0) + 1;
     if (place === 1) { const a = S.pet; S.pet = p; petXp(30); S.pet = a; } else { const a = S.pet; S.pet = p; petXp(10); S.pet = a; }
     petLog('🏆 Katzenschau „' + cat.n + '“: ' + p.name + ' wird ' + place + '.!');
     const r = document.getElementById('czs-res');
-    if (r) r.innerHTML = '<div class="czs-result p' + place + '"><b>' + ['🥇 1. Platz!', '🥈 2. Platz!', '🥉 3. Platz!', '🎀 4. Platz – Teilnahme-Schleife'][place - 1] + '</b><small>' + ['Die Jury ist hin und weg!', 'Knapp daneben – fast perfekt!', 'Ein Pokal ist ein Pokal!', 'Nächstes Mal klappt es bestimmt.'][place - 1] + ' +' + got + ' Katzentaler' + (tro ? ' · Pokal kommt ins Regal' : '') + '</small></div>' +
+    if (r) r.innerHTML = '<div class="czs-result p' + place + '"><b>' + ['🥇 1. Platz!', '🥈 2. Platz!', '🥉 3. Platz!', '🎀 4. Platz – Teilnahme-Schleife'][place - 1] + '</b><small>' + ['Die Jury ist hin und weg!', 'Knapp daneben – fast perfekt!', 'Ein Pokal ist ein Pokal!', 'Nächstes Mal klappt es bestimmt.'][place - 1] + ' +' + got + ' Pfötchen' + (tro ? ' · Pokal kommt ins Regal' : '') + '</small></div>' +
       '<ol class="czs-board">' + board.map(x => '<li class="' + (x.me ? 'me' : '') + '"><span>' + esc(x.n) + '</span><em>' + x.s.toLocaleString('de-DE') + '</em></li>').join('') + '</ol>' +
       '<button class="cz-big" data-cz="sheetclose">Zurück ins Zimmer</button>';
     sfx(place === 1 ? 'rare' : 'up');
@@ -11981,12 +11992,12 @@ function atticSearch(i, el) {
     const r = Math.random(), notFound = ATTIC_FINDS.filter(f => !a.found[f.id]);
     let html;
     if (r < 0.14) {
-      const c = addCoins(2);
-      html = atticResult('💨', 'Nur Staub!', 'Hatschi! … Wenigstens lag eine Münze drin (+' + c + ' 🪙).');
+      const c = pawAdd(2);
+      html = atticResult('💨', 'Nur Staub!', 'Hatschi! … Wenigstens lag eine Münze drin (+' + c + ' 🐾).');
       czFace('shock', 1200); setTimeout(() => czSay('HATSCHI! 🤧'), 200);
     } else if (r < 0.55 || !notFound.length) {
-      const c = addCoins(Math.round(rnd(6, 18)) + (notFound.length ? 0 : 10));
-      html = atticResult('🪙', c + ' Katzentaler', 'In einer alten Manteltasche gefunden!');
+      const c = pawAdd(Math.round(rnd(6, 18)) + (notFound.length ? 0 : 10));
+      html = atticResult('🐾', c + ' Pfötchen', 'In einer alten Manteltasche gefunden!');
     } else {
       let tot = notFound.reduce((s, f) => s + f.w, 0), x = Math.random() * tot, f = notFound[0];
       for (const g of notFound) { x -= g.w; if (x <= 0) { f = g; break; } }
@@ -11994,7 +12005,7 @@ function atticSearch(i, el) {
       const n = Object.keys(a.found).length;
       let extra = '';
       if (n === 6 && !H().accOwned['hat:tophat']) { H().accOwned['hat:tophat'] = 1; extra = '<div class="cz-unlock">🎩 Freigeschaltet: <b>Zylinder</b> – findest du unter Einrichten → Accessoires!</div>'; }
-      if (n === ATTIC_FINDS.length) { const c = addCoins(250); extra += '<div class="cz-unlock">🏆 Alle Schätze gefunden! +' + c + ' Katzentaler</div>'; }
+      if (n === ATTIC_FINDS.length) { const c = pawAdd(250); extra += '<div class="cz-unlock">🏆 Alle Schätze gefunden! +' + c + ' Pfötchen</div>'; }
       html = atticResult(f.ic, f.n, f.d + '<br><small class="cz-found">Schatz ' + n + ' von ' + ATTIC_FINDS.length + '</small>' + extra, true);
       petLog('🕯️ Auf dem Dachboden gefunden: ' + f.n + '.');
       sfx('rare');
@@ -12140,11 +12151,11 @@ function beachShellTap(i) {
   petTask('shell');
   sfx(sh.w < 4 ? 'rare' : 'pop');
   let txt = '🐚 ' + sh.n + (first ? ' – neu in der Sammlung!' : '') + ' (' + sh.r + ')';
-  if (s.id === 'bottle') { const c = addCoins(50); b.notes = (b.notes || 0) + 1; txt = '🍾 Eine Flaschenpost! ' + pick(BOTTLE_NOTES) + ' (+' + c + ' 🪙)'; }
-  else addCoins(sh.w < 4 ? 15 : sh.w < 10 ? 5 : 2);
+  if (s.id === 'bottle') { const c = pawAdd(50); b.notes = (b.notes || 0) + 1; txt = '🍾 Eine Flaschenpost! ' + pick(BOTTLE_NOTES) + ' (+' + c + ' 🐾)'; }
+  else pawAdd(sh.w < 4 ? 15 : sh.w < 10 ? 5 : 2);
   const kinds = Object.keys(b.book).length;
   if (kinds >= 5 && !H().accOwned['hat:sunhat']) { H().accOwned['hat:sunhat'] = 1; setTimeout(() => czToast('👒 Freigeschaltet: Sonnenhut! (Einrichten → Accessoires)'), 2900); }
-  if (kinds === SHELLS.length && first) { const c = addCoins(200); setTimeout(() => czToast('🏆 Alle Muscheln gesammelt! +' + c + ' Katzentaler'), 5600); }
+  if (kinds === SHELLS.length && first) { const c = pawAdd(200); setTimeout(() => czToast('🏆 Alle Muscheln gesammelt! +' + c + ' Pfötchen'), 5600); }
   czToast(txt);
   if (S.pet && !S.pet.sleep) setTimeout(() => czSay(s.id === 'star' ? 'Ein Stern! Ist der vom Himmel gefallen?' : s.id === 'bottle' ? 'Post! Für MICH?' : pick(['*schnuppert an der Muschel* Riecht nach Fisch!', 'Ooh, glänzt die schön!', 'Darf ich die behalten?'])), 300);
   petLog('🐚 Am Strand gefunden: ' + sh.n + '.');
@@ -12209,8 +12220,8 @@ function czEventClaim() {
   if (!e || czEvClaimed(e)) return;
   H().ev = H().ev || {};
   H().ev[e.k] = new Date().getFullYear();
-  const c = addCoins(e.coins);
-  let txt = e.ic + ' ' + e.t + ' +' + c + ' Katzentaler';
+  const c = pawAdd(e.coins);
+  let txt = e.ic + ' ' + e.t + ' +' + c + ' Pfötchen';
   if (e.acc && !H().accOwned[e.acc]) { H().accOwned[e.acc] = 1; const a = PET_ACC.find(x => x.slot + ':' + x.id === e.acc); txt += ' und ' + (a ? a.icon + ' ' + a.name : 'ein Accessoire') + '!'; }
   if (e.love) { petAll().forEach(p => { p.f = Math.min(100, p.f + 15); }); czHearts(12); czLoveBlink(); }
   if (e.boost) petAll().forEach(p => { ['h', 'f', 'e', 'c'].forEach(k => { p[k] = Math.min(100, p[k] + 20); }); });
@@ -12222,7 +12233,14 @@ function czEventClaim() {
   cz.sig = ''; czRender(true); save();
 }
 /* ---------- Geburtstag ---------- */
-function czPartyAcc(acc) { return cz.partyUntil && petNow() < cz.partyUntil ? Object.assign({}, acc, { hat: 'party' }) : acc; }
+function czPartyAcc(acc, p) {
+  const party = cz.partyUntil && petNow() < cz.partyUntil, old = p && petIsSenior(p);
+  if (!party && !old) return acc;
+  const a = Object.assign({}, acc);
+  if (party) a.hat = 'party';
+  if (old) a._old = 1;
+  return a;
+}
 function czParty(p, cake) {
   cz.partyUntil = petNow() + 45000;
   czConfetti(50);
@@ -12239,7 +12257,7 @@ function czParty(p, cake) {
   let gift;
   if (toys.length && Math.random() < 0.5) { const t = pick(toys); H().toys[t.id] = 1; gift = t.icon + ' ' + t.name; }
   else if (accs.length) { const x = pick(accs); H().accOwned[x.slot + ':' + x.id] = 1; gift = x.icon + ' ' + x.name; }
-  else gift = '🪙 ' + addCoins(60) + ' Katzentaler';
+  else gift = '🐾 ' + pawAdd(60) + ' Pfötchen';
   petLog('🎂 ' + p.name + ' ist ' + m + (m === 1 ? ' Monat' : ' Monate') + ' alt geworden! Geschenk: ' + gift);
   setTimeout(() => { czToast('🎁 Geburtstagsgeschenk für ' + p.name + ': ' + gift + '!'); }, 1800);
   setTimeout(() => czSay(p === S.pet ? pick(['Alles für MICH?! 🥳', 'Das ist der beste Tag meines Lebens!', '*trägt stolz den Partyhut*']) : 'Hoch soll ' + p.name + ' leben! 🎉'), 600);
@@ -12312,23 +12330,23 @@ function czVisitorSheet() {
   const hearts = Array.from({ length: 7 }, (_, k) => k < v.fed ? '💗' : '🤍').join('');
   let body = '<div class="cz-find"><div class="cz-findic sv">' + petLoafSVG(PET_BREED[v.breed] || PET_BREEDS[0], { mood: fedToday ? 'happy' : 'ok', age: 1, acc: {} }) + '</div><b>' + (v.fed >= 3 ? esc(v.name) : 'Eine fremde Katze') + '</b><p>' +
     (v.fed === 0 ? 'Sie sitzt auf dem Zaun und beobachtet euch neugierig. Vielleicht hat sie Hunger?' : v.fed < 3 ? 'Sie kommt immer wieder. Langsam fasst sie Vertrauen.' : v.fed < 7 ? esc(v.name) + ' freut sich jedes Mal, euch zu sehen – und bringt manchmal Geschenke mit!' : esc(v.name) + ' würde so gern bei euch wohnen …') + '</p><div class="cz-hearts">' + hearts + '</div></div>';
-  body += fedToday ? '<div class="cz-tip">Heute hat ' + (v.fed >= 3 ? esc(v.name) : 'sie') + ' schon etwas bekommen. Komm morgen wieder vorbei!</div>' : '<button class="cz-big" data-cz="visfeed">🍪 Leckerli geben · 🪙 3</button>';
+  body += fedToday ? '<div class="cz-tip">Heute hat ' + (v.fed >= 3 ? esc(v.name) : 'sie') + ' schon etwas bekommen. Komm morgen wieder vorbei!</div>' : '<button class="cz-big" data-cz="visfeed">🍪 Leckerli geben · 🐾 3</button>';
   if (v.fed >= 7) body += full ? '<div class="cz-tip">🏡 ' + esc(v.name) + ' möchte bei euch einziehen – aber euer Zuhause ist schon voll (höchstens ' + PET_FAMILY_MAX + ' Katzen).</div>' : '<button class="cz-big alt" data-cz="visadopt">🏡 ' + esc(v.name) + ' bei euch aufnehmen</button>';
   czSheet('<div class="cz-sheetbox shop">' + czSheetHead('👀 Besuch am Zaun') + body + '</div>');
 }
 function visFeed() {
   const v = visDay();
   if (v.fedDay === dayKey()) return;
-  if (S.coins < 3) { czToast('🪙 Dir fehlen Katzentaler.'); return; }
-  S.coins -= 3;
+  if (H().paws < 3) { czToast('🐾 Dir fehlen Pfötchen.'); return; }
+  H().paws -= 3;
   v.fedDay = dayKey(); v.fed++;
   let msg = '🍪 *mampf* ' + (v.fed >= 3 ? v.name : 'Die fremde Katze') + ' schnurrt.';
   if (v.fed === 3) msg = '💗 Sie vertraut euch! Ihr Name ist ' + v.name + '.';
   else if (v.fed > 3) {
     const r = Math.random();
-    if (r < 0.5) { const c = addCoins(Math.round(rnd(10, 25))); msg = '🎁 ' + v.name + ' hat dir ' + c + ' Katzentaler mitgebracht! (Woher auch immer …)'; }
-    else if (r < 0.75) { const toys = PET_TOYS.filter(t => t.cost && !H().toys[t.id]); if (toys.length) { const t = pick(toys); H().toys[t.id] = 1; msg = '🎁 ' + v.name + ' hat dir etwas mitgebracht: ' + t.icon + ' ' + t.name + '!'; } else { const c = addCoins(15); msg = '🎁 ' + v.name + ' bringt ' + c + ' Katzentaler.'; } }
-    else { const c = addCoins(5); msg = '🎁 ' + v.name + ' legt dir stolz ' + pick(['ein Blatt', 'eine Feder', 'einen Kronkorken', 'eine (zum Glück) Spielzeugmaus']) + ' vor die Füße. (+' + c + ' 🪙)'; }
+    if (r < 0.5) { const c = pawAdd(Math.round(rnd(10, 25))); msg = '🎁 ' + v.name + ' hat dir ' + c + ' Pfötchen mitgebracht! (Woher auch immer …)'; }
+    else if (r < 0.75) { const toys = PET_TOYS.filter(t => t.cost && !H().toys[t.id]); if (toys.length) { const t = pick(toys); H().toys[t.id] = 1; msg = '🎁 ' + v.name + ' hat dir etwas mitgebracht: ' + t.icon + ' ' + t.name + '!'; } else { const c = pawAdd(15); msg = '🎁 ' + v.name + ' bringt ' + c + ' Pfötchen.'; } }
+    else { const c = pawAdd(5); msg = '🎁 ' + v.name + ' legt dir stolz ' + pick(['ein Blatt', 'eine Feder', 'einen Kronkorken', 'eine (zum Glück) Spielzeugmaus']) + ' vor die Füße. (+' + c + ' 🐾)'; }
   }
   if (v.fed === 7) msg += ' 🏡 ' + v.name + ' möchte bei euch wohnen!';
   czToast(msg);
@@ -12482,6 +12500,853 @@ const CSS_PET_PLACES = `
   ['apet43', '🐭', 'Mäusejägerin', 'Erwische 5-mal die Dachboden-Maus.', () => !!S.home && !!S.home.attic && (S.home.attic.mice || 0) >= 5],
   ['apet44', '🍾', 'Flaschenpost', 'Finde eine Flaschenpost am Strand.', () => !!S.home && !!S.home.beach && (S.home.beach.notes || 0) >= 1, true],
   ['apet45', '🦀', 'Gezwickt!', 'Lass dich von einer Krabbe zwicken.', () => !!S.home && !!S.home.beach && (S.home.beach.pinched || 0) >= 1, true]
+].forEach(x => { A(x[0], 'Kätzchen', x[1], x[2], x[3], x[4], x[5]); ACH_BY_ID[x[0]] = ACH[ACH.length - 1]; });
+
+/* ================================================================
+   KATZENZIMMER: Neue Räume (Küche, Bad, Wintergarten), Tierarzt
+   & Impfpass, Reisen (Paris, Japan, Berge), Katzen-Café,
+   Altern & Stammbaum
+   ================================================================ */
+PLACES.forEach(p => { p.grp = 'home'; });
+PLACES.find(p => p.id === 'beach').grp = 'away';
+PLACES.splice(1, 0,
+  { id: 'kitchen', n: 'Küche', ic: '🍳', d: 'Hier wird gekocht – und am Kühlschrank genascht.', grp: 'home' },
+  { id: 'bath', n: 'Bad', ic: '🛁', d: 'Badewanne, Waschbecken und eine verlockende Klopapierrolle.', grp: 'home' },
+  { id: 'sunroom', n: 'Wintergarten', ic: '🪴', d: 'Sonnenplätze zum Dösen und Vögel am Futterhaus.', grp: 'home' }
+);
+PLACES.push(
+  { id: 'vet', n: 'Tierarzt', ic: '🩺', d: 'Dr. Eule untersucht deine Katzen. Mit Impfpass!', grp: 'away' },
+  { id: 'cafe', n: 'Katzen-Café', ic: '☕', d: 'Gäste bedienen und Trinkgeld verdienen.', grp: 'away' },
+  { id: 'paris', n: 'Paris', ic: '🗼', d: 'Croissants, Eiffelturm und Baskenmützen.', grp: 'trip' },
+  { id: 'japan', n: 'Japan', ic: '⛩️', d: 'Kirschblüten, Fuji und Winkekatzen.', grp: 'trip' },
+  { id: 'alps', n: 'Berge', ic: '🏔️', d: 'Almwiesen, Kühe und eine Holzhütte.', grp: 'trip' }
+);
+const TRIP_COST = 30;
+const TRIPS = { paris: 1, japan: 1, alps: 1 };
+Object.assign(PLACE_SPOTS, {
+  kitchen: ['kfloor', 'counter'], bath: ['bfloor', 'sink', 'tubrim'], sunroom: ['sfloor', 'perch', 'chair'],
+  vet: ['vtable'], cafe: ['cfloor', 'ccounter'], paris: ['tfloor'], japan: ['tfloor'], alps: ['tfloor']
+});
+Object.assign(CZ_SPOTS, {
+  kfloor: { left: 36, bottom: 3, w: 28 }, counter: { left: 31, bottom: 42.5, w: 14 },
+  bfloor: { left: 36, bottom: 3, w: 28 }, sink: { left: 11.5, bottom: 46, w: 14 }, tubrim: { left: 66, bottom: 35, w: 13 },
+  sfloor: { left: 36, bottom: 3, w: 28 }, perch: { left: 63, bottom: 50.5, w: 13 }, chair: { left: 9, bottom: 22, w: 18 },
+  vtable: { left: 36, bottom: 35, w: 25 },
+  cfloor: { left: 36, bottom: 3, w: 28 }, ccounter: { left: 12, bottom: 42, w: 14 },
+  tfloor: { left: 36, bottom: 3, w: 28 }
+});
+const SLOT_GENERIC = [{ left: 4, bottom: 3, w: 22 }, { left: 72, bottom: 3, w: 21 }, { left: 47, bottom: 42, w: 12, sill: true }];
+Object.assign(PLACE_SLOTS, {
+  kitchen: [{ left: 4, bottom: 3, w: 22 }, { left: 72, bottom: 3, w: 21 }, { left: 49, bottom: 41.5, w: 12, sill: true }],
+  bath: [{ left: 4, bottom: 3, w: 21 }, { left: 71, bottom: 3, w: 20 }, { left: 66, bottom: 35, w: 13, sill: true }],
+  sunroom: [{ left: 9, bottom: 22, w: 17 }, { left: 72, bottom: 3, w: 21 }, { left: 63, bottom: 50.5, w: 13, sill: true }],
+  cafe: [{ left: 4, bottom: 3, w: 20 }, { left: 77, bottom: 17, w: 14 }, { left: 12, bottom: 42, w: 13, sill: true }],
+  paris: [{ left: 4, bottom: 3, w: 21 }, { left: 66, bottom: 3, w: 18 }, { left: 18, bottom: 27, w: 12, sill: true }],
+  japan: [{ left: 4, bottom: 3, w: 21 }, { left: 66, bottom: 3, w: 18 }, { left: 49, bottom: 12, w: 11, sill: true }],
+  alps: [{ left: 6, bottom: 3, w: 21 }, { left: 66, bottom: 3, w: 18 }, { left: 7, bottom: 37, w: 12, sill: true }]
+});
+czSpotsAvail = (function (orig) {
+  return function () {
+    const pl = czPlace(), n = (S.pets2 || []).length;
+    if (['room', 'garden', 'attic', 'beach'].indexOf(pl) >= 0) return orig();
+    const list = PLACE_SPOTS[pl] || ['rug'];
+    return [list[0], list[0]].concat(n < 3 ? list.slice(1) : []);
+  };
+})(czSpotsAvail);
+const _czOthersHtml = czOthersHtml;
+czOthersHtml = function (part) { return czPlace() === 'vet' ? '' : _czOthersHtml(part); };
+
+/* ---------- Ortswechsel ---------- */
+const PLACE_SAY = {
+  room: ['Wieder drinnen. Gemütlich!', '*rollt sich auf den Teppich*'],
+  garden: ['Frische Luft! 🌻', 'Ooh, Schmetterlinge!', 'Der Garten! Mein Revier!'],
+  attic: ['Hier oben riecht es nach Abenteuer … und Staub.', '*schnüffel* Ich rieche eine Maus!'],
+  beach: ['DAS MEER! So viel Wasser … ich bleibe hier im Sand.', '*starrt misstrauisch die Wellen an*'],
+  kitchen: ['Riecht es hier nach Thunfisch? Ich glaube, es riecht nach Thunfisch.', '*setzt sich demonstrativ vor den Kühlschrank*'],
+  bath: ['Das Bad … Ich behalte die Badewanne im Auge.', 'Ooh, das Waschbecken! Mein Lieblingsbett!'],
+  sunroom: ['Sonne! Wärme! *legt sich sofort hin*', 'Vögel am Futterhaus! Ich gucke nur … erstmal.'],
+  vet: ['… Wo sind wir? WARUM riecht es hier nach Desinfektionsmittel?', '*versteckt sich hinter deinen Beinen*'],
+  cafe: ['Ein Café voller Menschen, die mich bewundern? Endlich!', '*setzt sich elegant in Pose*'],
+  paris: ['Bonjour! Ich fühle mich sehr … französisch. 🥐', 'Ooh là là, der Eiffelturm!'],
+  japan: ['Konnichiwa! 🌸 Die Blüten fallen wie Schnee!', 'Eine Winkekatze! Sie winkt MIR!'],
+  alps: ['Die Luft hier oben! Und … ist das eine KUH?!', '*atmet tief die Bergluft ein* 🏔️']
+};
+czGoPlace = function (pl) {
+  if (cz.busy || cz.brush || !PLACE_SPOTS[pl]) return;
+  if (pl !== 'room' && S.pet.sleep) { czSay('Zzz … (erst wecken)'); return; }
+  const h = H();
+  if (TRIPS[pl] && pl !== czPlace()) {
+    if (h.paws < TRIP_COST) { czToast('🎫 Eine Reise kostet ' + TRIP_COST + ' Pfötchen.'); return; }
+    h.paws -= TRIP_COST;
+    h.trips = h.trips || {};
+    h.trips[pl] = (h.trips[pl] || 0) + 1;
+    petTask('travel');
+    petLog('✈️ Reise nach ' + PLACES.find(x => x.id === pl).n + '!');
+  }
+  cz.place = pl;
+  cz.spot = PLACE_SPOTS[pl][0];
+  cz.pose = 'sit';
+  if (cz.play) petPlayEnd();
+  czSheet('');
+  cz.sig = '';
+  czRender(true);
+  sfx(TRIPS[pl] ? 'rare' : 'swish');
+  const winter = czSeason() === 'xmas' || czSeason() === 'winter';
+  const say = pl === 'beach' && winter ? ['Brrr! Der Sand ist ja eiskalt!'] : PLACE_SAY[pl] || ['Hier bin ich!'];
+  setTimeout(() => czSay(S.pet.sick && pl === 'vet' ? 'Mir geht es nicht so gut … *hust*' : pick(say)), 350);
+};
+czPlacesSheet = function () {
+  const at = atticDay(), info = {
+    attic: '🕯️ heute noch ' + at.left + ' Kisten', beach: '🐚 heute noch ' + beachShellsLeft() + ' Muscheln',
+    garden: '🌱 ' + G().plots.filter(p => p && plotStage(p, petNow()) === 3).length + ' Beete erntereif',
+    vet: petAll().some(p => p.sick) ? '🤒 Eine Katze ist krank!' : vetDueCats().length ? '🗓️ Check-up fällig' : '',
+    cafe: cafeReadyIn() ? '⏳ öffnet in ' + czDur(cafeReadyIn()) : '✨ Café kann öffnen!',
+    paris: '🎫 ' + TRIP_COST + ' Pfötchen', japan: '🎫 ' + TRIP_COST + ' Pfötchen', alps: '🎫 ' + TRIP_COST + ' Pfötchen'
+  };
+  if (TRIPS[czPlace()]) info[czPlace()] = '';
+  const grp = (g, title) => '<div class="cz-sub">' + title + '</div><div class="cz-places' + (g === 'home' ? ' grid' : '') + '">' + PLACES.filter(p => p.grp === g).map(p => '<button class="cz-placebtn' + (czPlace() === p.id ? ' on' : '') + '" data-cz="goplace" data-id="' + p.id + '"><span class="ic">' + p.ic + '</span><div><b>' + p.n + '</b>' + (g === 'home' ? '' : '<small>' + p.d + '</small>') + (info[p.id] ? '<em>' + info[p.id] + '</em>' : '') + '</div></button>').join('') + '</div>';
+  czSheet('<div class="cz-sheetbox shop">' + czSheetHead('🗺️ Wohin gehen wir?') + grp('home', '🏠 Zuhause') + grp('away', '🚶 Unterwegs') + grp('trip', '✈️ Reisen') +
+    '<button class="cz-link" data-cz="diary">📔 Reisetagebuch & Souvenirs</button></div>');
+};
+const _czPlaceLayers = czPlaceLayers;
+czPlaceLayers = function () {
+  const p = czPlace();
+  if (p === 'room') { const L = czRoomLayers(); L.back = L.back.replace(/<\/svg>$/, czSouvShelf() + '</svg>'); return L; }
+  const f = { kitchen: czKitchenLayers, bath: czBathLayers, sunroom: czSunroomLayers, vet: czVetLayers, cafe: czCafeLayers, paris: czParisLayers, japan: czJapanLayers, alps: czAlpsLayers }[p];
+  return f ? f() : _czPlaceLayers();
+};
+const _czGardenSig2 = czGardenSig;
+czGardenSig = function () {
+  const p = czPlace();
+  if (p === 'bath') return 'tp' + (H().tp === dayKey());
+  if (p === 'kitchen') return 'k' + RECIPES.some(recipeCan);
+  if (p === 'cafe') return 'c' + !cafeReadyIn();
+  if (TRIPS[p]) return 't' + tripTreatDone(p);
+  if (p === 'room') return 's' + Object.keys(H().souv || {}).length;
+  return _czGardenSig2();
+};
+function czOpenSVG() { return '<svg class="cz-room" viewBox="0 0 1000 760" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">'; }
+function czStdDefs(k, extra) {
+  return '<defs><linearGradient id="czs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + k.sky[0] + '"/><stop offset="1" stop-color="' + k.sky[1] + '"/></linearGradient>' +
+    '<radialGradient id="czl" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffe3a0" stop-opacity=".75"/><stop offset="1" stop-color="#ffe3a0" stop-opacity="0"/></radialGradient>' +
+    '<filter id="czbl"><feGaussianBlur stdDeviation="8"/></filter>' + (extra || '') + '</defs>';
+}
+function czWinView(x, y, w, h, k) {
+  let s = '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="url(#czs)"/>';
+  s += k.night ? '<circle cx="' + (x + w * 0.75) + '" cy="' + (y + h * 0.3) + '" r="12" fill="#fff3c4"/>' : '<circle cx="' + (x + w * 0.75) + '" cy="' + (y + h * 0.3) + '" r="16" fill="#fff6c8"/><ellipse cx="' + (x + w * 0.3) + '" cy="' + (y + h * 0.35) + '" rx="' + (w * 0.14) + '" ry="7" fill="#fff" opacity=".9"/>';
+  s += '<path d="M' + x + ' ' + (y + h * 0.8) + 'q' + (w * 0.3) + ' -' + (h * 0.2) + ' ' + (w * 0.6) + ' -' + (h * 0.05) + 't' + (w * 0.4) + ' 0V' + (y + h) + 'H' + x + 'Z" fill="' + (k.winter ? '#eef4f8' : k.night ? '#2b4a54' : '#9cc89a') + '"/>';
+  return s;
+}
+function czShadeStd(k, dim) {
+  return czOpenSVG() + czStdDefs(k) + (k.night ? '<rect width="1000" height="760" fill="#2a2050" opacity="' + (dim || 0.3) + '"/>' : k.dusk ? '<rect width="1000" height="760" fill="#ff9a5c" opacity=".08"/>' : '') + '</svg>';
+}
+function czHint(x, y, on) { return on ? '<g class="cz-ripe"><path d="M0 -8L2 -2 8 0 2 2 0 8 -2 2 -8 0 -2 -2Z" fill="#fff6b0" transform="translate(' + x + ' ' + y + ')"/><path d="M0 -6L1.5 -1.5 6 0 1.5 1.5 0 6 -1.5 1.5 -6 0 -1.5 -1.5Z" fill="#fff6b0" transform="translate(' + (x + 24) + ' ' + (y + 16) + ')"/></g>' : ''; }
+
+/* ======================= KÜCHE ======================= */
+function czKitchenLayers() {
+  const k = czSky(), fl = roomFloor('check'), O = czOpenSVG(), D = czStdDefs(k, fl.defs + '<pattern id="czkt" width="40" height="22" patternUnits="userSpaceOnUse"><rect width="40" height="22" fill="#fbfaf6"/><path d="M0 21.5h40M39.5 0v11M19.5 11v11" stroke="#e2dcd2" stroke-width="1.4"/></pattern>');
+  let back = O + D + '<rect width="1000" height="520" fill="#f6e4c6"/><rect y="300" width="1000" height="220" fill="url(#czkt)"/>';
+  back += '<rect x="396" y="96" width="210" height="190" rx="8" fill="#fff4e6"/>' + czWinView(408, 108, 186, 166, k) + '<path d="M501 108v166M408 190h186" stroke="#fff4e6" stroke-width="7"/><rect x="386" y="282" width="230" height="12" rx="4" fill="#e8c9a6"/>';
+  back += [[420, '#d9825c'], [470, '#e6a07a'], [560, '#d9825c']].map((p, i) => '<path d="M' + p[0] + ' 282h30l-4-22h-22z" fill="' + p[1] + '"/><g fill="#6fae6a"><ellipse cx="' + (p[0] + 15) + '" cy="250" rx="' + (8 + i * 2) + '" ry="14"/><ellipse cx="' + (p[0] + 8) + '" cy="256" rx="6" ry="10"/></g>').join('');
+  back += '<rect x="30" y="80" width="300" height="150" rx="8" fill="#9fd2c0"/><path d="M180 86v138" stroke="#7fb8a4" stroke-width="3"/><rect x="40" y="90" width="132" height="130" rx="6" fill="#acdac9"/><rect x="188" y="90" width="132" height="130" rx="6" fill="#acdac9"/><circle cx="166" cy="200" r="5" fill="#f2c14e"/><circle cx="196" cy="200" r="5" fill="#f2c14e"/>';
+  back += '<rect x="660" y="80" width="120" height="150" rx="8" fill="#9fd2c0"/><rect x="670" y="90" width="100" height="130" rx="6" fill="#acdac9"/><circle cx="758" cy="200" r="5" fill="#f2c14e"/>';
+  back += '<path d="M60 296h230" stroke="#8a6a4a" stroke-width="5"/>' + [80, 130, 180, 230, 270].map((x, i) => '<path d="M' + x + ' 296v26" stroke="#8a8a96" stroke-width="3"/>' + ['<circle cx="' + x + '" cy="332" r="11" fill="#a8a8b4"/>', '<path d="M' + (x - 5) + ' 322h10l-2 30h-6z" fill="#c9a06a"/>', '<ellipse cx="' + x + '" cy="336" rx="9" ry="14" fill="#a8a8b4"/>', '<path d="M' + (x - 6) + ' 322h12v14l-6 16-6-16z" fill="#8a8a96"/>', '<circle cx="' + x + '" cy="334" r="12" fill="none" stroke="#a8a8b4" stroke-width="4"/>'][i]).join('');
+  back += '</svg>';
+  let mid = O + D + fl.draw;
+  const canCook = RECIPES.some(recipeCan);
+  mid += '<rect x="0" y="440" width="780" height="168" fill="#9fd2c0"/><rect x="0" y="428" width="790" height="18" rx="4" fill="#d8b88a"/><path d="M0 446h780" stroke="#b8946a" stroke-width="3"/>';
+  for (let x = 10; x < 770; x += 128) mid += '<rect x="' + x + '" y="458" width="116" height="138" rx="6" fill="#acdac9"/><path d="M' + (x + 46) + ' 520h24" stroke="#f2c14e" stroke-width="5" stroke-linecap="round"/>';
+  mid += '<g data-cz="cookmenu" class="cz-hit"><rect x="70" y="412" width="200" height="18" rx="4" fill="#2a2a32"/><ellipse cx="120" cy="414" rx="30" ry="5" fill="#ff6a3a" opacity=".55"/><ellipse cx="220" cy="414" rx="30" ry="5" fill="#444"/>' +
+    '<path d="M86 412V368q0-10 10-10h52q10 0 10 10v44Z" fill="#e8584a"/><rect x="80" y="352" width="84" height="10" rx="5" fill="#c8402e"/><path d="M164 372h20" stroke="#c8402e" stroke-width="6" stroke-linecap="round"/>' +
+    '<g class="cz-steam" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"><path d="M108 346q-8-12 0-24t0-24"/><path d="M134 346q-8-12 0-24t0-24"/></g>' + czHint(240, 380, canCook) + '</g>';
+  mid += '<rect x="470" y="418" width="130" height="14" rx="6" fill="#c8ccd4"/><path d="M528 418v-38q0-12 14-12h10" stroke="#a8acb6" stroke-width="6" fill="none"/>';
+  mid += '<g transform="translate(640 400)"><rect width="110" height="26" rx="6" fill="#c9965a"/><ellipse cx="54" cy="6" rx="30" ry="9" fill="#9ac0d8"/><path d="M82 6l12-8v16Z" fill="#9ac0d8"/><circle cx="34" cy="4" r="2" fill="#2a3a4a"/></g>';
+  mid += '<g data-cz="fridge" class="cz-hit"><ellipse cx="895" cy="616" rx="100" ry="14" fill="#3a2216" opacity=".25" filter="url(#czbl)"/><rect x="800" y="160" width="190" height="456" rx="22" fill="#f6f2ea"/><path d="M800 330h190" stroke="#dcd6cc" stroke-width="4"/><rect x="818" y="230" width="10" height="70" rx="5" fill="#c8c2b8"/><rect x="818" y="360" width="10" height="110" rx="5" fill="#c8c2b8"/>' +
+    '<g transform="translate(900 220)"><ellipse rx="18" ry="10" fill="#7fc0e0"/><path d="M16 0l10-7v14Z" fill="#7fc0e0"/></g><rect x="880" y="380" width="70" height="90" fill="#fff" stroke="#e0d8cc" transform="rotate(4 915 425)"/><circle cx="912" cy="416" r="16" fill="#f6b08a" transform="rotate(4 915 425)"/><path d="M898 404l4-12 6 10M920 402l6-10 2 12" stroke="#f6b08a" stroke-width="5" transform="rotate(4 915 425)"/><circle cx="915" cy="378" r="7" fill="#e8584a"/>' +
+    czHint(960, 190, !fridgeDone()) + '</g>';
+  mid += '</svg>';
+  return { back: back, mid: mid, shade: czShadeStd(k), front: '', night: k.night };
+}
+function fridgeDone() { const f = H().fridgeAt || 0; return petNow() - f < 3600000; }
+function czFridge() {
+  const p = S.pet;
+  if (!p || p.sleep || cz.busy) return;
+  if (fridgeDone()) { czSay(pick(['Der Kühlschrank ist … leer? Unmöglich.', '*starrt den Kühlschrank an* Ich warte.', 'Noch nicht wieder? (in ' + czDur(3600000 - (petNow() - H().fridgeAt)) + ')'])); return; }
+  H().fridgeAt = petNow();
+  const snack = pick([['🧀', 'Ein Stück Käse!'], ['🥛', 'Ein Schlückchen Sahne!'], ['🍗', 'Hühnchen von gestern!'], ['🐟', 'Ein Sardinchen!']]);
+  petGain('h', 14); petGain('f', 10); petXp(2); petTask('feed');
+  czAnim('eat', 2200, snack[0], snack[1] + ' *schleckt* Das bleibt unter uns, okay?');
+  petLog(snack[0] + ' Kühlschrank geplündert.');
+  sfx('pop'); save();
+}
+
+/* ======================= BAD ======================= */
+function czBathLayers() {
+  const k = czSky(), fl = roomFloor('tiles'), O = czOpenSVG(), D = czStdDefs(k, fl.defs + '<pattern id="czbt" width="50" height="50" patternUnits="userSpaceOnUse"><rect width="50" height="50" fill="#e3f2f6"/><path d="M0 49.5h50M49.5 0v50" stroke="#c8e0e8" stroke-width="1.6"/></pattern>');
+  let back = O + D + '<rect width="1000" height="520" fill="url(#czbt)"/><rect width="1000" height="200" fill="#f8f0e6"/><path d="M0 200h1000" stroke="#9cc8d6" stroke-width="8"/>';
+  back += '<rect x="460" y="70" width="110" height="110" rx="10" fill="#fff"/><rect x="470" y="80" width="90" height="90" rx="6" fill="url(#czs)" opacity=".55"/><g fill="#fff" opacity=".7"><circle cx="490" cy="110" r="10"/><circle cx="530" cy="140" r="14"/><circle cx="545" cy="100" r="8"/></g><path d="M515 80v90M470 125h90" stroke="#fff" stroke-width="5"/>';
+  back += '<ellipse cx="190" cy="250" rx="78" ry="98" fill="#d8b88a"/><ellipse cx="190" cy="250" rx="66" ry="86" fill="#cfe8f2"/><path d="M150 200q20-30 50-20" stroke="#fff" stroke-width="8" fill="none" opacity=".6" stroke-linecap="round"/>';
+  back += '<rect x="290" y="290" width="120" height="10" rx="4" fill="#d8b88a"/><rect x="298" y="254" width="20" height="36" rx="6" fill="#f2a0b8"/><rect x="324" y="244" width="22" height="46" rx="6" fill="#a0d0e8"/><circle cx="335" cy="240" r="6" fill="#fff"/><rect x="352" y="262" width="18" height="28" rx="4" fill="#c8e8a8"/><rect x="376" y="250" width="26" height="40" rx="10" fill="#fff3c8"/>';
+  back += '<path d="M760 250h190" stroke="#c8ccd4" stroke-width="8" stroke-linecap="round"/><path d="M780 250h120v150q-60 20-120 0Z" fill="#f6b6c8"/><path d="M780 380q60 16 120 0" stroke="#fff" stroke-width="5" fill="none" stroke-dasharray="8 6"/><path d="M880 250h50v120h-50Z" fill="#a8d8e8"/>';
+  const tpDone = H().tp === dayKey();
+  back += '<g data-cz="tp" class="cz-hit"><path d="M420 370h50" stroke="#c8ccd4" stroke-width="6" stroke-linecap="round"/><rect x="424" y="352" width="42" height="40" rx="12" fill="#fff" stroke="#e8e4de" stroke-width="2"/><circle cx="445" cy="372" r="7" fill="#d8d0c4"/>' +
+    (tpDone ? '<path d="M466 380q10 40 -8 70q20 30 -10 60" stroke="#fff" stroke-width="16" fill="none" stroke-linecap="round"/>' : '<path d="M466 384v34" stroke="#fff" stroke-width="16"/>' + czHint(484, 350, true)) + '</g>';
+  back += '</svg>';
+  let mid = O + D + fl.draw;
+  mid += '<g><ellipse cx="185" cy="610" rx="130" ry="14" fill="#3a2216" opacity=".22" filter="url(#czbl)"/><rect x="70" y="420" width="230" height="190" rx="10" fill="#f6efe6"/><rect x="84" y="460" width="96" height="136" rx="6" fill="#fbf7f2"/><rect x="190" y="460" width="96" height="136" rx="6" fill="#fbf7f2"/><circle cx="168" cy="530" r="5" fill="#c8a46a"/><circle cx="202" cy="530" r="5" fill="#c8a46a"/>' +
+    '<rect x="60" y="402" width="250" height="22" rx="8" fill="#fff"/><ellipse cx="185" cy="406" rx="80" ry="12" fill="#d8eef4"/><path d="M185 400v-30q0-12 14-12h12" stroke="#c8ccd4" stroke-width="7" fill="none" stroke-linecap="round"/></g>';
+  mid += '<ellipse cx="500" cy="672" rx="120" ry="32" fill="#f8c8d4"/><ellipse cx="500" cy="672" rx="104" ry="25" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="4 6" opacity=".8"/>';
+  mid += '<g data-cz="bath" class="cz-hit"><ellipse cx="780" cy="650" rx="210" ry="18" fill="#3a2216" opacity=".22" filter="url(#czbl)"/><path d="M570 480h420v40q0 110-110 110H680q-110 0-110-110Z" fill="#fff"/><path d="M582 500h396" stroke="#e8e4de" stroke-width="4"/><rect x="560" y="470" width="440" height="22" rx="11" fill="#f6f2ec"/>' +
+    '<path d="M610 620l-10 36M950 620l10 36" stroke="#d8b84a" stroke-width="10" stroke-linecap="round"/><g fill="#fff">' + [[620, 470, 24], [660, 458, 30], [710, 466, 26], [880, 462, 28], [930, 470, 22], [800, 456, 20]].map(b => '<circle cx="' + b[0] + '" cy="' + b[1] + '" r="' + b[2] + '" opacity=".95"/>').join('') + '</g>' +
+    '<g class="cz-duck" transform="translate(760 446)"><ellipse cx="0" cy="6" rx="24" ry="14" fill="#ffd34a"/><circle cx="14" cy="-10" r="11" fill="#ffd34a"/><path d="M24 -10l10 3-10 3Z" fill="#f08a2c"/><circle cx="16" cy="-12" r="2" fill="#1c1410"/></g>' +
+    '<path d="M960 470V420q0-16-18-16h-12" stroke="#c8ccd4" stroke-width="8" fill="none" stroke-linecap="round"/></g>';
+  mid += '</svg>';
+  return { back: back, mid: mid, shade: czShadeStd(k), front: '', night: k.night };
+}
+function czTP() {
+  const p = S.pet;
+  if (!p || p.sleep || cz.busy) return;
+  if (H().tp === dayKey()) { czSay(pick(['Das war ich nicht.', '*guckt unschuldig*', 'Die Rolle hat mich angegriffen!'])); return; }
+  H().tp = dayKey(); H().tpAll = (H().tpAll || 0) + 1;
+  const me = czMainBox(); if (me) { me.classList.remove('pounce'); void me.offsetWidth; me.classList.add('pounce'); }
+  const fx = document.getElementById('cz-fx');
+  if (fx && !reducedMotion()) for (let i = 0; i < 16; i++) { const e = document.createElement('i'); e.className = 'cz-confetti tp'; e.style.left = rnd(30, 70) + '%'; e.style.background = '#fff'; e.style.animationDelay = (i * 0.05) + 's'; e.style.setProperty('--rx', rnd(-80, 80) + 'px'); fx.appendChild(e); setTimeout(() => e.remove(), 3500); }
+  petGain('f', 15); sfx('swish');
+  czSay(pick(['*rollt die GANZE Rolle ab* Hihihi!', 'Schnee! Ich hab Schnee gemacht! ❄️', 'Ich räume das nicht auf.']), 2600);
+  cz.sig = ''; setTimeout(() => czRender(true), 400); save();
+}
+
+/* ======================= WINTERGARTEN ======================= */
+function czSunroomLayers() {
+  const k = czSky(), fl = roomFloor('honey'), O = czOpenSVG(), D = czStdDefs(k, fl.defs);
+  let back = O + D + '<rect width="1000" height="520" fill="url(#czs)"/>';
+  back += k.night ? '<circle cx="820" cy="120" r="26" fill="#fff3c4"/>' + [[120, 80], [300, 150], [560, 60], [700, 200]].map(p => '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="2" fill="#fff" class="cz-twinkle"/>').join('') : '<circle cx="820" cy="120" r="80" fill="#fff6c8" opacity=".5"/><circle cx="820" cy="120" r="34" fill="#fff6c8"/>';
+  back += '<path d="M0 360q140-70 300-30t320-20 380 30V520H0Z" fill="' + (k.winter ? '#e6eef4' : k.night ? '#2b4a54' : '#8cc070') + '"/><path d="M0 420q200-40 420-10t580-10V520H0Z" fill="' + (k.winter ? '#f4f8fb' : k.night ? '#24404a' : '#78b060') + '"/>';
+  back += '<g fill="' + (k.night ? '#1e3a3a' : '#5e9a4a') + '"><circle cx="120" cy="380" r="50"/><circle cx="180" cy="360" r="40"/><circle cx="880" cy="390" r="56"/></g>';
+  back += '<g class="cz-feeder"><path d="M770 0V150" stroke="#6a4a36" stroke-width="3"/><path d="M730 150l40-26 40 26Z" fill="#c96a5a"/><rect x="742" y="150" width="56" height="44" fill="#e8c9a6"/><rect x="736" y="192" width="68" height="8" rx="3" fill="#a87a4a"/><g fill="#d8a85a"><circle cx="760" cy="188" r="3"/><circle cx="772" cy="186" r="3"/><circle cx="784" cy="189" r="3"/></g></g>';
+  back += '<g fill="none" stroke="#fbfaf6" stroke-width="14">' + [0, 125, 250, 375, 500, 625, 750, 875, 1000].map(x => '<path d="M' + x + ' 0V520"/>').join('') + '<path d="M0 90H1000M0 330H1000"/></g><path d="M0 500h1000" stroke="#fbfaf6" stroke-width="30"/>';
+  back += '<g opacity=".25" fill="#fff"><path d="M20 20l80 0-60 60Z"/><path d="M520 120l60 0-50 50Z"/></g>';
+  back += '</svg>';
+  let mid = O + D + fl.draw;
+  mid += '<g><path d="M30 520h110l-14 70h-82Z" fill="#d9825c"/><path d="M85 520V330" stroke="#6a4a36" stroke-width="8"/>' + [-70, -40, -12, 14, 42, 70].map((a, i) => '<g transform="translate(85 ' + (330 - (i % 2) * 14) + ') rotate(' + a + ')"><path d="M0 0Q-14 -60 0 -110Q14 -60 0 0Z" fill="' + (i % 2 ? '#6fae4a' : '#5e9a4a') + '"/><path d="M0 -6V-100" stroke="#4e8a3a" stroke-width="2"/></g>').join('') + '</g>';
+  mid += '<g><ellipse cx="170" cy="646" rx="120" ry="16" fill="#3a2216" opacity=".22" filter="url(#czbl)"/><path d="M70 640q-20-150 40-190q60-30 120 0q60 40 40 190Z" fill="#d8b070"/><path d="M90 470q80-40 160 0" stroke="#b8904a" stroke-width="4" fill="none"/>' + [500, 530, 560, 590, 620].map(y => '<path d="M76 ' + y + 'h188" stroke="#c49a5a" stroke-width="3" opacity=".7"/>').join('') + '<ellipse cx="170" cy="560" rx="88" ry="24" fill="#f2c4cc"/></g>';
+  mid += '<g><path d="M600 410l60 -60h110l40 60" stroke="#8a6a4a" stroke-width="4" fill="none"/><path d="M620 410q100 40 200 0l-6 14q-94 36-188 0Z" fill="#a8d0e8"/><path d="M630 418q90 30 180 0" stroke="#fff" stroke-width="3" fill="none" stroke-dasharray="6 6"/></g>';
+  mid += '<g><ellipse cx="840" cy="640" rx="80" ry="12" fill="#3a2216" opacity=".2" filter="url(#czbl)"/><ellipse cx="840" cy="560" rx="70" ry="16" fill="#fbfaf6"/><path d="M840 576v60M810 636h60" stroke="#c9a06a" stroke-width="6"/><path d="M820 540h24l-4 22h-16Z" fill="#fff6c8" opacity=".9"/><circle cx="832" cy="536" r="6" fill="#f6e27a"/><rect x="856" y="530" width="18" height="30" rx="3" fill="#ffd0dc" opacity=".9"/></g>';
+  mid += [[300, '#e6a07a'], [430, '#d9825c'], [930, '#e6a07a']].map(p => '<path d="M' + p[0] + ' 520h44l-6 30h-32z" fill="' + p[1] + '"/><g fill="#78b85a"><ellipse cx="' + (p[0] + 22) + '" cy="496" rx="20" ry="26"/></g><g fill="#ff9ab8"><circle cx="' + (p[0] + 14) + '" cy="486" r="5"/><circle cx="' + (p[0] + 30) + '" cy="494" r="5"/></g>').join('');
+  mid += '</svg>';
+  let shade = czOpenSVG() + D;
+  if (!k.night) shade += '<g fill="#fff2b0" opacity=".26">' + [[260, 0], [520, 30], [740, 10]].map(p => '<path d="M' + p[0] + ' 560L' + (p[0] + 150) + ' 560L' + (p[0] + 230 + p[1]) + ' 740L' + (p[0] + 40 + p[1]) + ' 740Z"/>').join('') + '</g>';
+  else shade += '<rect width="1000" height="760" fill="#1a1846" opacity=".34"/>';
+  shade += '</svg>';
+  return { back: back, mid: mid, shade: shade, front: '', night: k.night };
+}
+
+/* ======================= TIERARZT ======================= */
+function vetInfo(p) { if (!p.vet) p.vet = { last: 0, vacc: 0, stamps: [] }; return p.vet; }
+function vetDue(p) { return p.sick || petNow() - vetInfo(p).last >= 7 * 86400000; }
+function vetDueCats() { return petAll().filter(vetDue); }
+function owlSVG(talk) {
+  return '<g class="cz-owl' + (talk ? ' talk' : '') + '"><ellipse cx="0" cy="190" rx="90" ry="14" fill="#3a2216" opacity=".25"/>' +
+    '<path d="M-70 70C-90 -40 90 -40 70 70C70 150 40 186 0 186C-40 186 -70 150 -70 70Z" fill="#a87a54"/>' +
+    '<path d="M-80 60C-80 150 -40 200 0 200C40 200 80 150 80 60L60 190H-60Z" fill="#fff"/><path d="M-6 70V190M6 70V190" stroke="#e6e0d8" stroke-width="3"/><path d="M-80 60L-40 110M80 60L40 110" stroke="#f0ece6" stroke-width="6"/>' +
+    '<path d="M-40 80C-40 150 40 150 40 80" fill="#e8d2b4"/><g stroke="#c8a888" stroke-width="2" fill="none">' + [96, 112, 128].map(y => '<path d="M-20 ' + y + 'l6 6 6-6 6 6 6-6 6 6 6-6"/>').join('') + '</g>' +
+    '<path d="M-56 -30L-70 -64L-34 -40ZM56 -30L70 -64L34 -40Z" fill="#8a5e3a"/>' +
+    '<circle cx="-28" cy="0" r="27" fill="#fff6e6"/><circle cx="28" cy="0" r="27" fill="#fff6e6"/><circle class="cz-owleye" cx="-26" cy="2" r="13" fill="#2a1a10"/><circle class="cz-owleye" cx="26" cy="2" r="13" fill="#2a1a10"/><circle cx="-22" cy="-3" r="4" fill="#fff"/><circle cx="30" cy="-3" r="4" fill="#fff"/>' +
+    '<circle cx="-28" cy="0" r="30" fill="none" stroke="#5a3a24" stroke-width="5"/><circle cx="28" cy="0" r="30" fill="none" stroke="#5a3a24" stroke-width="5"/><path d="M2 0h-4" stroke="#5a3a24" stroke-width="5"/>' +
+    '<path d="M-8 30L8 30L0 46Z" fill="#f2b14e"/><ellipse cx="-50" cy="34" rx="9" ry="5" fill="#ff9aa8" opacity=".6"/><ellipse cx="50" cy="34" rx="9" ry="5" fill="#ff9aa8" opacity=".6"/>' +
+    '<path d="M-30 64C-40 120 -10 150 20 140C40 134 44 116 40 100" stroke="#5a6a7a" stroke-width="5" fill="none"/><circle cx="40" cy="96" r="10" fill="#c8ccd4" stroke="#5a6a7a" stroke-width="3"/>' +
+    '<g class="cz-owlwing"><path d="M70 80C110 100 116 150 90 170C80 140 74 110 70 80Z" fill="#8a5e3a"/></g><path d="M-70 80C-110 100 -116 150 -90 170C-80 140 -74 110 -70 80Z" fill="#8a5e3a"/>' +
+    '<path d="M-20 190l-6 12M-8 190l-2 12M8 190l2 12M20 190l6 12" stroke="#f2b14e" stroke-width="5" stroke-linecap="round"/></g>';
+}
+function czVetLayers() {
+  const k = czSky(), fl = roomFloor('marble'), O = czOpenSVG(), D = czStdDefs(k, fl.defs);
+  let back = O + D + '<rect width="1000" height="520" fill="#d6eee4"/><rect y="340" width="1000" height="180" fill="#f6faf8"/><path d="M0 340h1000" stroke="#a8d4c4" stroke-width="8"/>';
+  back += '<rect x="60" y="90" width="160" height="200" rx="6" fill="#fff" stroke="#e0e8e4" stroke-width="3"/><text x="140" y="124" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="16" fill="#3a7a6a">GESUNDE KATZE</text><path d="M140 240C100 210 96 180 116 170C128 164 138 172 140 180C142 172 152 164 164 170C184 180 180 210 140 240Z" fill="#f28b9b"/><path d="M98 200h22l8-14 10 28 8-14h34" stroke="#fff" stroke-width="4" fill="none"/><g fill="#7ac6b0"><circle cx="90" cy="268" r="6"/><circle cx="140" cy="268" r="6"/><circle cx="190" cy="268" r="6"/></g>';
+  back += '<rect x="400" y="80" width="200" height="170" rx="8" fill="#fff"/>' + czWinView(410, 90, 180, 150, k) + '<path d="M500 90v150" stroke="#fff" stroke-width="6"/>';
+  back += '<rect x="700" y="96" width="150" height="104" rx="4" fill="#d8b84a"/><rect x="708" y="104" width="134" height="88" fill="#fffaf0"/><text x="775" y="136" text-anchor="middle" font-family="Georgia,serif" font-size="15" font-weight="700" fill="#5a3a24">Dr. Eule</text><text x="775" y="156" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#8a6a4a">Tierärztin</text><circle cx="775" cy="176" r="8" fill="#e8584a"/><path d="M771 182l-4 10M779 182l4 10" stroke="#e8584a" stroke-width="3"/>';
+  back += '<rect x="240" y="270" width="130" height="10" rx="3" fill="#c9a06a"/><path d="M256 270v-34h30v34M300 270v-44h26v44M338 270v-26h22v26" fill="#e8f6f2" stroke="#a8c8bc" stroke-width="2"/><rect x="300" y="232" width="26" height="10" fill="#f2c14e"/><text x="313" y="258" text-anchor="middle" font-size="12">🍬</text>';
+  back += '</svg>';
+  let mid = O + D + fl.draw;
+  mid += '<g><ellipse cx="140" cy="640" rx="90" ry="12" fill="#3a2216" opacity=".2" filter="url(#czbl)"/><rect x="60" y="590" width="160" height="40" rx="10" fill="#e8ecf0"/><rect x="70" y="582" width="140" height="14" rx="6" fill="#c8ccd4"/><rect x="106" y="602" width="68" height="20" rx="4" fill="#2a3a4a"/><text x="140" y="617" text-anchor="middle" font-family="monospace" font-size="14" fill="#7af0b0">' + vetWeight(S.pet).toFixed(1).replace('.', ',') + ' kg</text></g>';
+  mid += '<g><ellipse cx="500" cy="660" rx="230" ry="18" fill="#3a2216" opacity=".22" filter="url(#czbl)"/><path d="M330 490l-14 160M670 490l14 160M360 490l-6 150M640 490l6 150" stroke="#a8acb6" stroke-width="10" stroke-linecap="round"/><rect x="290" y="464" width="420" height="34" rx="12" fill="#d8dce4"/><rect x="300" y="458" width="400" height="16" rx="8" fill="#eef0f4"/><rect x="380" y="454" width="240" height="8" rx="3" fill="#fff" opacity=".9"/></g>';
+  mid += '<g data-cz="vetdoc" class="cz-hit" transform="translate(850 390)">' + owlSVG(false) + '</g>' + czHint(930, 330, vetDue(S.pet));
+  mid += '</svg>';
+  return { back: back, mid: mid, shade: czShadeStd(k, 0.2), front: '', night: k.night };
+}
+function vetWeight(p) {
+  if (!p) return 4;
+  const b = { brown: 1.3, blue: 1.05, siam: 0.9, white: 0.95 }[p.breed] || 1;
+  const a = Math.min(1, petAgeDays(p) / 8);
+  return (1.2 + a * 3.2) * b + (petIsSenior(p) ? 0.3 : 0) + ((p.fed || 0) % 7) / 20;
+}
+function czVetSheet(step) {
+  const p = S.pet, v = vetInfo(p), due = vetDue(p);
+  cz.vetStep = step || 0;
+  if (!due && !step) {
+    const days = Math.ceil((7 * 86400000 - (petNow() - v.last)) / 86400000);
+    czSheet('<div class="cz-sheetbox shop">' + czSheetHead('🩺 Dr. Eule') + '<div class="cz-vet"><svg viewBox="-110 -80 220 300" class="cz-owlsvg">' + owlSVG(true) + '</svg><p class="cz-speech">„' + esc(p.name) + ' ist kerngesund! Komm in ' + days + (days === 1 ? ' Tag' : ' Tagen') + ' zum nächsten Check-up.“</p></div><button class="cz-big" data-cz="vetpass">📘 Impfpass ansehen</button></div>');
+    return;
+  }
+  const steps = p.sick
+    ? [['⚖️', 'Wiegen'], ['🩺', 'Abhören'], ['💊', 'Medizin'], ['🍬', 'Leckerli & Stempel']]
+    : [['⚖️', 'Wiegen'], ['🩺', 'Abhören'], [vetVaccDue(p) ? '💉' : pick(['🦷', '✂️', '👂']), vetVaccDue(p) ? 'Impfung' : 'Kontrolle'], ['🍬', 'Leckerli & Stempel']];
+  cz.vetSteps = cz.vetSteps && step ? cz.vetSteps : steps;
+  const S2 = cz.vetSteps, i = cz.vetStep;
+  const say = [
+    '„Hallo ' + esc(p.name) + '! Hüpf mal auf die Waage … ' + vetWeight(p).toFixed(1).replace('.', ',') + ' kg. ' + (petAgeDays(p) < 2 ? 'Für ein Kätzchen genau richtig!' : 'Perfektes Gewicht!') + '“',
+    '„Jetzt hören wir mal das Herz ab … *bumm-bumm, bumm-bumm* ' + (p.sick ? 'Hmm, ein bisschen schnell. Und die Nase ist warm.' : 'Klingt wie ein kleiner Motor. Wunderbar!') + '“',
+    p.sick ? '„Da ist eine kleine Erkältung. Ein Löffelchen Medizin … so! In ein paar Stunden geht es dir besser.“' : S2[2][1] === 'Impfung' ? '„Ein kleiner Piks für die Impfung … *piks* … Schon vorbei! Ganz tapfer!“' : '„' + (S2[2][0] === '🦷' ? 'Zähne zeigen! … Blitzeblank.' : S2[2][0] === '✂️' ? 'Krallen schneiden … schnipp, schnipp. Fertig!' : 'Ohren angucken … sauber wie frisch gewaschen!') + '“',
+    '„Fertig! Ein Leckerli für die tapferste Katze – und ein Stempel in den Impfpass.“'
+  ][i];
+  const prog = S2.map((s, k) => '<span class="' + (k < i ? 'done' : k === i ? 'on' : '') + '">' + s[0] + '</span>').join('<i></i>');
+  czSheet('<div class="cz-sheetbox shop">' + czSheetHead('🩺 Untersuchung bei Dr. Eule') + '<div class="cz-vprog">' + prog + '</div><div class="cz-vet"><svg viewBox="-110 -80 220 300" class="cz-owlsvg">' + owlSVG(true) + '</svg><p class="cz-speech">' + say + '</p></div>' +
+    '<button class="cz-big" data-cz="vetnext">' + (i < S2.length - 1 ? 'Weiter: ' + S2[i + 1][0] + ' ' + S2[i + 1][1] : '📘 Stempel abholen') + '</button></div>');
+  if (i === 1) { czHeartbeat(); }
+  if (i === 2) { if (S2[2][1] === 'Impfung') { czFace('shock', 1400); setTimeout(() => czHiss(), 300); setTimeout(() => czSay('Das hat … gar nicht wehgetan. *tut trotzdem beleidigt*'), 1500); } else if (p.sick) czSay('Bäh, die schmeckt nach Banane! 🍌'); else czSay('*lässt es sich gefallen*'); }
+  if (i === 0) czSay(pick(['Ich wiege genau richtig viel, danke.', '*sitzt sehr still auf der Waage*']));
+}
+function czHeartbeat() { if (!soundOn()) return; [0, 0.18, 0.8, 0.98, 1.6, 1.78].forEach(t => { try { tone(70, 40, 0.12, 'sine', 0.12, t); } catch (e) {} }); }
+function vetVaccDue(p) { return petNow() - vetInfo(p).vacc >= 30 * 86400000; }
+function vetNext() {
+  const p = S.pet, S2 = cz.vetSteps;
+  if (!S2) return;
+  if (cz.vetStep < S2.length - 1) { czVetSheet(cz.vetStep + 1); sfx('pop'); return; }
+  const v = vetInfo(p), kind = p.sick ? 'heal' : S2[2][1] === 'Impfung' ? 'vacc' : 'check';
+  v.last = petNow();
+  if (kind === 'vacc') v.vacc = petNow();
+  v.stamps.push({ t: petNow(), k: kind });
+  v.stamps = v.stamps.slice(-12);
+  if (p.sick) { p.sick = false; p.sickAcc = 0; H().cured = (H().cured || 0) + 1; petLog('💊 ' + p.name + ' ist wieder gesund!'); }
+  const c = pawAdd(15);
+  petGain('f', 10); petGain('h', 6); petXp(12);
+  petTask('vet');
+  cz.vetSteps = null;
+  sfx('rare');
+  czVetPass(true);
+  czToast('🍬 Leckerli von Dr. Eule & +' + c + ' Pfötchen!');
+  petLog('🩺 Check-up bei Dr. Eule. Stempel im Impfpass!');
+  cz.sig = ''; czRender(true); save();
+}
+function czVetPass(fresh) {
+  const p = S.pet, v = vetInfo(p);
+  const ic = { check: '🩺', vacc: '💉', heal: '💊' };
+  let cells = '';
+  for (let k = 0; k < 12; k++) { const s2 = v.stamps[k]; cells += '<div class="cz-stamp' + (s2 ? ' on' : '') + (fresh && k === v.stamps.length - 1 ? ' new' : '') + '">' + (s2 ? '<span>' + ic[s2.k] + '</span><small>' + new Date(s2.t).toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' }) + '</small>' : '') + '</div>'; }
+  czSheet('<div class="cz-sheetbox shop">' + czSheetHead('📘 Impfpass') + '<div class="cz-pass"><div class="cz-passhead">' + czMiniFace(p) + '<div><b>' + esc(p.name) + '</b><small>' + esc(PET_BREED[p.breed] ? PET_BREED[p.breed].name : 'Mischling') + ' · ' + petStage(p) + ' · ' + vetWeight(p).toFixed(1).replace('.', ',') + ' kg</small><small>Letzte Impfung: ' + (v.vacc ? new Date(v.vacc).toLocaleDateString('de-DE') : '—') + '</small></div></div><div class="cz-stamps">' + cells + '</div></div>' +
+    '<div class="cz-tip">Jede Woche ein Check-up bei Dr. Eule – alle 30 Tage gibt es eine Impfung. Bei 12 Stempeln ist der Pass voll! Vernachlässigte Katzen können krank werden.</div></div>');
+}
+/* Krankheit */
+const _petSim = petSim;
+petSim = function (ms, p) {
+  const r = _petSim(ms, p);
+  if (p && ms > 0) {
+    if (petMood(p) < 25) p.sickAcc = (p.sickAcc || 0) + ms;
+    else p.sickAcc = Math.max(0, (p.sickAcc || 0) - ms * 0.5);
+    if (!p.sick && p.sickAcc > 6 * 3600000) { p.sick = true; p.log.unshift([petNow(), '🤒 ' + p.name + ' hat sich erkältet. Ab zu Dr. Eule!']); }
+    if (p.sick) { p.e = clamp(p.e - ms / 3600000 * 2, 0, 100); p.f = clamp(p.f - ms / 3600000 * 2, 0, 100); }
+  }
+  return r;
+};
+const _czCurMood = czCurMood;
+czCurMood = function (p) {
+  if (p && p.sick && !(cz.face && petNow() < cz.face.until)) return 'sleepy';
+  return _czCurMood(p);
+};
+const _czCatHtml = czCatHtml;
+czCatHtml = function (p) {
+  let s = _czCatHtml(p);
+  if (p.sick) { const i = s.lastIndexOf('</div>'); s = s.slice(0, i) + '<div class="cz-sick"><svg viewBox="0 0 40 40"><g transform="rotate(30 20 20)"><rect x="17" y="2" width="6" height="30" rx="3" fill="#fff" stroke="#c8ccd4" stroke-width="1.5"/><rect x="18.5" y="14" width="3" height="16" fill="#e8584a"/><circle cx="20" cy="33" r="5" fill="#e8584a"/></g></svg></div>' + s.slice(i); }
+  return s;
+};
+const _czCatSig = czCatSig;
+czCatSig = function (p) { return _czCatSig(p) + '|' + !!p.sick + petAll().map(x => x.sick ? 1 : 0).join(''); };
+
+/* ======================= ALTERN & STAMMBAUM ======================= */
+const SENIOR_DAYS = 120;
+function petIsSenior(p) { return !!p && petAgeDays(p) >= SENIOR_DAYS; }
+const _petStage = petStage;
+petStage = function (p) { return petIsSenior(p) ? 'Seniorkatze' : _petStage(p); };
+function petAgeText(p) {
+  const d = petAgeDays(p);
+  if (d < 30) return Math.max(1, Math.floor(d) + 1) + (Math.floor(d) + 1 === 1 ? ' Tag' : ' Tage');
+  const m = Math.floor(d / 30);
+  return m < 12 ? m + (m === 1 ? ' Monat' : ' Monate') : Math.floor(m / 12) + (m < 24 ? ' Jahr' : ' Jahre');
+}
+function czTreeSheet() {
+  const all = petAll(), byName = {};
+  all.forEach(p => { byName[p.name] = p; });
+  const gen = p => { let g = 0, q = p; const seen = new Set([p.name]); while (q && q.parents && q.parents.length) { const par = q.parents.filter(n => !seen.has(n)).map(n => byName[n]).filter(Boolean)[0]; g++; if (!par) break; seen.add(par.name); q = par; } return g; };
+  const rows = {};
+  all.forEach(p => { const g = gen(p); (rows[g] = rows[g] || []).push(p); });
+  const outside = new Set();
+  all.forEach(p => (p.parents || []).forEach(n => { if (!byName[n]) outside.add(n); }));
+  const card = p => '<div class="cz-tcard' + (petIsSenior(p) ? ' old' : '') + '"><div class="cz-tface">' + petCatSVG(petLookOf(p), { mood: p.sick ? 'sleepy' : 'happy', age: petAgeVal(p), acc: Object.assign({}, p.acc, petIsSenior(p) ? { _old: 1 } : {}) }) + '</div><b>' + esc(p.name) + '</b><small>' + petStage(p) + '</small><small>' + petAgeText(p) + '</small>' + (p.parents && p.parents.length ? '<em>👪 ' + esc(p.parents.join(' & ')) + '</em>' : '') + '</div>';
+  let h = '<div class="cz-tree">';
+  if (outside.size) h += '<div class="cz-trow anc">' + [...outside].map(n => '<div class="cz-tcard ghost"><div class="cz-tface">🐾</div><b>' + esc(n) + '</b><small>ausgezogen</small></div>').join('') + '</div>';
+  Object.keys(rows).sort((a, b) => a - b).forEach((g, i) => { h += (i || outside.size ? '<div class="cz-tline"></div>' : '') + '<div class="cz-trow"><span class="cz-tgen">' + (+g === 0 ? 'Gründer' : g + '. Generation') + '</span>' + rows[g].map(card).join('') + '</div>'; });
+  h += '</div>';
+  czSheet('<div class="cz-sheetbox shop">' + czSheetHead('🌳 Stammbaum') + h + '<div class="cz-tip">Katzen werden mit der Zeit älter: Kätzchen → Jungkatze → Erwachsene → ab ' + Math.round(SENIOR_DAYS / 30) + ' Monaten Seniorkatze mit grauer Schnauze. Babys erscheinen eine Reihe tiefer bei ihren Eltern.</div></div>');
+}
+
+/* ======================= REISEN ======================= */
+const SOUVENIRS = [
+  { id: 'eiffel', t: 'paris', n: 'Eiffelturm-Modell', ic: '🗼', cost: 30 },
+  { id: 'croissant', t: 'paris', n: 'Croissant-Kissen', ic: '🥐', cost: 25 },
+  { id: 'paint', t: 'paris', n: 'Mini-Gemälde vom Montmartre', ic: '🎨', cost: 40 },
+  { id: 'maneki', t: 'japan', n: 'Winkekatze', ic: '🐱', cost: 40, svg: 1 },
+  { id: 'lantern', t: 'japan', n: 'Papierlaterne', ic: '🏮', cost: 25 },
+  { id: 'chime', t: 'japan', n: 'Windspiel', ic: '🎐', cost: 30 },
+  { id: 'bell', t: 'alps', n: 'Kuhglocke', ic: '🔔', cost: 25 },
+  { id: 'edelweiss', t: 'alps', n: 'Edelweiß im Topf', ic: '🌼', cost: 30 },
+  { id: 'cuckoo', t: 'alps', n: 'Kuckucksuhr', ic: '🕰️', cost: 40 }
+];
+function manekiSVG(x, y, s) {
+  return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><ellipse cx="0" cy="30" rx="22" ry="5" fill="#000" opacity=".15"/><path d="M-18 28C-22 0 -16 -12 0 -12C16 -12 22 0 18 28Z" fill="#fffaf2" stroke="#e8dcd0" stroke-width="1.2"/><circle cy="-20" r="16" fill="#fffaf2" stroke="#e8dcd0" stroke-width="1.2"/><path d="M-14 -30L-12 -42L-4 -34ZM14 -30L12 -42L4 -34Z" fill="#fffaf2" stroke="#e8dcd0" stroke-width="1.2"/><path d="M-12 -32L-11 -38L-7 -34ZM12 -32L11 -38L7 -34Z" fill="#f2a0b0"/>' +
+    '<path d="M-8 -22q3 -3 6 0M2 -22q3 -3 6 0" stroke="#2a1a10" stroke-width="1.6" fill="none"/><path d="M-2 -16h4l-2 2Z" fill="#f28b9b"/><path d="M-12 -6h24" stroke="#e8384a" stroke-width="4"/><circle cy="-2" r="4" fill="#f2c14e"/>' +
+    '<g class="cz-wave"><path d="M14 -8C24 -12 26 -26 20 -32" stroke="#fffaf2" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="20" cy="-33" r="5" fill="#fffaf2" stroke="#e8dcd0" stroke-width="1"/></g><ellipse cx="-6" cy="10" rx="8" ry="10" fill="#f2c14e"/><path d="M-10 6h8M-10 12h8" stroke="#c8962a" stroke-width="1.2"/></g>';
+}
+function czSouvShelf() {
+  const own = SOUVENIRS.filter(s => (H().souv || {})[s.id]);
+  if (!own.length) return '';
+  let s = '<g class="cz-souv"><rect x="60" y="356" width="250" height="10" rx="3" fill="#8a5a3a"/><path d="M76 366l8 12M294 366l-8 12" stroke="#6a4028" stroke-width="5"/>';
+  own.slice(0, 9).forEach((o, k) => { const x = 78 + (k % 9) * 27; s += o.svg ? manekiSVG(x, 330, 0.62) : '<text x="' + x + '" y="352" text-anchor="middle" font-size="24">' + o.ic + '</text>'; });
+  return s + '</g>';
+}
+function tripTreatDone(t) { return (H().tripTreat || {})[t] === dayKey(); }
+function czTripTreat() {
+  const t = czPlace(), p = S.pet;
+  if (!TRIPS[t] || !p || p.sleep || cz.busy) return;
+  if (tripTreatDone(t)) { czSay('Heute schon genascht. Aber … vielleicht noch ein kleines bisschen? Nein? Okay.'); return; }
+  H().tripTreat = H().tripTreat || {}; H().tripTreat[t] = dayKey();
+  const f = { paris: ['🥐', 'Ein echtes Pariser Croissant! So buttrig! 😻'], japan: ['🍙', 'Onigiri mit Lachs! Oishii! 🍣'], alps: ['🧀', 'Bergkäse! Der stinkt so herrlich!'] }[t];
+  petGain('h', 22); petGain('f', 18); petXp(6); petTask('feed');
+  czAnim('eat', 2400, f[0], f[1]);
+  petLog(f[0] + ' Spezialität in ' + PLACES.find(x => x.id === t).n + ' probiert.');
+  cz.sig = ''; sfx('pop'); save();
+}
+function czSouvSheet() {
+  const t = czPlace(), own = H().souv || {};
+  const list = SOUVENIRS.filter(s => s.t === t);
+  czSheet('<div class="cz-sheetbox shop">' + czSheetHead('🛍️ Souvenirs aus ' + ({ paris: 'Paris', japan: 'Japan', alps: 'den Bergen' })[t]) + '<div class="cz-foods">' + list.map(s => '<button class="cz-food" data-cz="souvbuy" data-id="' + s.id + '"><span>' + (s.svg ? '<svg viewBox="-30 -46 60 80" width="38">' + manekiSVG(0, 0, 1) + '</svg>' : s.ic) + '</span><div><b>' + s.n + '</b><small>Kommt aufs Reise-Regal im Zimmer</small></div>' + (own[s.id] ? '<em class="on">✓ Hast du</em>' : '<em class="buy' + (H().paws < s.cost ? ' no' : '') + '">🐾 ' + s.cost + '</em>') + '</button>').join('') + '</div><div class="cz-tip">Souvenirs stehen auf dem Reise-Regal in eurem Zimmer.</div></div>');
+}
+function souvBuy(id) {
+  const s = SOUVENIRS.find(x => x.id === id), h = H();
+  if (!s || (h.souv || {})[id]) return;
+  if (h.paws < s.cost) { czToast('🐾 Dir fehlen noch ' + (s.cost - h.paws) + ' Pfötchen.'); return; }
+  h.paws -= s.cost; h.souv = h.souv || {}; h.souv[id] = 1;
+  sfx('buy'); czToast('🛍️ ' + s.n + ' gekauft! Steht jetzt im Zimmer.');
+  petLog('🛍️ Souvenir gekauft: ' + s.n + '.');
+  czSouvSheet(); save();
+}
+function czDiarySheet() {
+  const h = H(), tr = h.trips || {}, own = h.souv || {};
+  czSheet('<div class="cz-sheetbox shop">' + czSheetHead('📔 Reisetagebuch') + '<div class="cz-diaryg">' + ['paris', 'japan', 'alps'].map(t => { const P = PLACES.find(x => x.id === t); return '<div class="cz-dtrip' + (tr[t] ? '' : ' unk') + '"><span>' + P.ic + '</span><b>' + P.n + '</b><small>' + (tr[t] ? tr[t] + '× besucht' : 'noch nicht besucht') + '</small><div>' + SOUVENIRS.filter(s => s.t === t).map(s => '<i class="' + (own[s.id] ? 'on' : '') + '">' + (own[s.id] ? s.ic : '❔') + '</i>').join('') + '</div></div>'; }).join('') + '</div><div class="cz-tip">Eine Reise kostet ' + TRIP_COST + ' Pfötchen. An jedem Ort gibt es eine Spezialität zum Naschen (einmal am Tag) und einen Souvenirstand.</div></div>');
+}
+function tripStand(x, y, title, c1, c2) {
+  return '<g data-cz="souv" class="cz-hit"><ellipse cx="' + (x + 110) + '" cy="' + (y + 222) + '" rx="120" ry="14" fill="#3a2216" opacity=".22" filter="url(#czbl)"/><rect x="' + x + '" y="' + (y + 110) + '" width="220" height="110" rx="6" fill="#c99668"/><rect x="' + (x + 10) + '" y="' + (y + 120) + '" width="200" height="40" fill="#f6ead2"/>' +
+    '<path d="M' + (x + 8) + ' ' + (y + 30) + 'v80M' + (x + 212) + ' ' + (y + 30) + 'v80" stroke="#8a5a3a" stroke-width="8"/>' +
+    '<path d="M' + (x - 10) + ' ' + (y + 30) + 'h240l-14 40H' + (x + 4) + 'Z" fill="' + c1 + '"/>' + [0, 1, 2, 3, 4, 5].map(i => '<path d="M' + (x - 10 + i * 40) + ' ' + (y + 30) + 'h20l-2 40h-20Z" fill="' + c2 + '"/>').join('') + '<path d="M' + (x + 4) + ' ' + (y + 70) + 'q20 14 40 0t40 0 40 0 40 0 40 0 12 0" fill="' + c1 + '"/>' +
+    '<rect x="' + (x + 40) + '" y="' + (y - 4) + '" width="140" height="34" rx="8" fill="#fffaf0" stroke="' + c1 + '" stroke-width="3"/><text x="' + (x + 110) + '" y="' + (y + 19) + '" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="16" fill="#5a3a24">' + title + '</text>' +
+    '<text x="' + (x + 50) + '" y="' + (y + 152) + '" font-size="26">🎁</text><text x="' + (x + 100) + '" y="' + (y + 152) + '" font-size="26">' + (czPlace() === 'paris' ? '🗼' : czPlace() === 'japan' ? '🏮' : '🔔') + '</text><text x="' + (x + 150) + '" y="' + (y + 152) + '" font-size="26">🛍️</text>' + czHint(x + 200, y + 10, true) + '</g>';
+}
+function czParisLayers() {
+  const k = czSky(), O = czOpenSVG();
+  const sky = k.night ? ['#1d2350', '#4a3a7a'] : k.dusk ? ['#f6a77a', '#fbd8a6'] : ['#f6c0b8', '#fde8d4'];
+  const D = czStdDefs({ sky: sky });
+  let back = O + D + '<rect width="1000" height="520" fill="url(#czs)"/>';
+  if (k.night) back += [[120, 60], [300, 120], [460, 40], [900, 90]].map(p => '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="2" fill="#fff" class="cz-twinkle"/>').join('');
+  else back += '<circle cx="200" cy="140" r="50" fill="#fff4d8" opacity=".8"/>';
+  let t = '<g transform="translate(740 0)"><path d="M-110 470L-20 60h40L110 470H70L10 140h-20L-70 470Z" fill="#7a6a5a"/><path d="M-70 470Q0 380 70 470" fill="' + sky[1] + '"/><rect x="-80" y="300" width="160" height="16" fill="#6a5a4a"/><rect x="-50" y="190" width="100" height="12" fill="#6a5a4a"/><path d="M0 60V10" stroke="#6a5a4a" stroke-width="6"/>';
+  for (let i = 0; i < 10; i++) t += '<path d="M' + (-100 + i * 9) + ' ' + (460 - i * 36) + 'L' + (100 - i * 9) + ' ' + (424 - i * 36) + 'M' + (100 - i * 9) + ' ' + (460 - i * 36) + 'L' + (-100 + i * 9) + ' ' + (424 - i * 36) + '" stroke="#5a4a3a" stroke-width="1.6" opacity=".55"/>';
+  if (k.night) t += [[0, 60], [-50, 196], [50, 196], [-80, 306], [80, 306]].map(p => '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="4" fill="#ffe08a" class="cz-bulb"/>').join('');
+  back += t + '</g>';
+  for (let i = 0; i < 9; i++) { const x = i * 120 - 20, h2 = 120 + (i * 37) % 60; back += '<rect x="' + x + '" y="' + (470 - h2) + '" width="118" height="' + h2 + '" fill="' + (i % 2 ? '#e8dccc' : '#f2e8da') + '"/><path d="M' + x + ' ' + (470 - h2) + 'l20 -30h78l20 30Z" fill="#6a7a9a"/><rect x="' + (x + 80) + '" y="' + (440 - h2 - 20) + '" width="14" height="30" fill="#8a5a4a"/>' + [0, 1].map(j => '<rect x="' + (x + 18 + j * 50) + '" y="' + (500 - h2) + '" width="30" height="40" fill="' + (k.night ? '#ffe08a' : '#bcd8ec') + '"/><path d="M' + (x + 14 + j * 50) + ' ' + (542 - h2) + 'h38" stroke="#2a2a3a" stroke-width="3"/>').join(''); }
+  back += '</svg>';
+  let mid = O + D + '<rect y="470" width="1000" height="290" fill="#cbbcae"/>';
+  for (let r = 0; r < 9; r++) for (let c = 0; c < 18; c++) mid += '<ellipse cx="' + (c * 60 + (r % 2) * 30) + '" cy="' + (490 + r * 32) + '" rx="26" ry="11" fill="#b8a898" opacity=".7"/>';
+  mid += '<g><path d="M300 610V330" stroke="#2a2a32" stroke-width="10"/><path d="M280 330h40l-6-40h-28Z" fill="#2a2a32"/><rect x="284" y="300" width="32" height="26" fill="' + (k.night ? '#ffe08a' : '#f6f0e0') + '"/>' + (k.night ? '<circle cx="300" cy="312" r="60" fill="url(#czl)"/>' : '') + '<ellipse cx="300" cy="612" rx="26" ry="8" fill="#2a2a32"/></g>';
+  mid += '<g data-cz="triptreat" class="cz-hit"><ellipse cx="170" cy="660" rx="110" ry="14" fill="#3a2216" opacity=".2" filter="url(#czbl)"/><ellipse cx="170" cy="560" rx="90" ry="20" fill="#fff"/><ellipse cx="170" cy="556" rx="90" ry="16" fill="#e8384a" opacity=".2"/><path d="M170 576v80M130 656h80" stroke="#2a2a32" stroke-width="6"/>' +
+    '<rect x="186" y="530" width="26" height="24" rx="4" fill="#fff" stroke="#e0d8cc" stroke-width="2"/><ellipse cx="199" cy="532" rx="12" ry="3" fill="#7a4a2a"/>' + (tripTreatDone('paris') ? '<path d="M126 552h40" stroke="#e8c080" stroke-width="3" stroke-dasharray="2 4"/>' : '<path d="M120 552q20-26 50 0q-6 6-25 6t-25-6Z" fill="#e0a050"/><path d="M130 548l6-10M146 544v-10M160 548l-6-10" stroke="#b87a30" stroke-width="2.4"/>' + czHint(150, 520, true)) + '</g>';
+  mid += tripStand(740, 420, 'SOUVENIRS', '#2f5fa8', '#fff');
+  mid += '</svg>';
+  return { back: back, mid: mid, shade: czShadeStd(k, 0.25), front: '', night: k.night };
+}
+function czJapanLayers() {
+  const k = czSky(), O = czOpenSVG();
+  const sky = k.night ? ['#1d2350', '#3b3f7a'] : ['#bfe0f6', '#fde8f0'];
+  const D = czStdDefs({ sky: sky });
+  let back = O + D + '<rect width="1000" height="520" fill="url(#czs)"/>';
+  back += '<path d="M220 470L480 120Q500 104 520 120L780 470Z" fill="' + (k.night ? '#3a4a7a' : '#7a96c8') + '"/><path d="M430 186L480 120Q500 104 520 120L570 186Q545 170 525 196Q505 176 485 196Q465 172 430 186Z" fill="#fff"/>';
+  if (k.night) back += '<circle cx="820" cy="110" r="30" fill="#fff6d8"/>'; else back += '<circle cx="820" cy="110" r="36" fill="#f6705a" opacity=".85"/>';
+  back += '<path d="M0 420q250-40 500-10t500-10V520H0Z" fill="' + (k.night ? '#2a4a3a' : '#8ac07a') + '"/>';
+  const blossom = (cx, cy, r) => '<g fill="#f8c0d0">' + [[0, 0, r], [-r * 0.8, r * 0.3, r * 0.7], [r * 0.8, r * 0.2, r * 0.75], [-r * 0.3, -r * 0.6, r * 0.6], [r * 0.4, -r * 0.5, r * 0.6]].map(b => '<circle cx="' + (cx + b[0]) + '" cy="' + (cy + b[1]) + '" r="' + b[2] + '"/>').join('') + '</g><g fill="#fde0ea">' + [[-r * 0.3, -r * 0.2], [r * 0.4, r * 0.1]].map(b => '<circle cx="' + (cx + b[0]) + '" cy="' + (cy + b[1]) + '" r="' + (r * 0.35) + '"/>').join('') + '</g>';
+  back += '<path d="M90 520V250M90 330l-50-60M90 300l60-70" stroke="#5a3a2a" stroke-width="18" fill="none" stroke-linecap="round"/>' + blossom(60, 220, 70) + blossom(160, 190, 60);
+  back += '<path d="M920 520V260M920 330l50-50M920 300l-60-60" stroke="#5a3a2a" stroke-width="18" fill="none" stroke-linecap="round"/>' + blossom(950, 220, 70) + blossom(850, 200, 56);
+  back += '<g transform="translate(250 0)"><rect x="-10" y="230" width="22" height="290" fill="#d9363e"/><rect x="208" y="230" width="22" height="290" fill="#d9363e"/><path d="M-50 220Q110 190 270 220L276 202Q110 170 -56 202Z" fill="#2a2a32"/><rect x="-40" y="222" width="300" height="22" fill="#d9363e"/><rect x="-20" y="270" width="260" height="16" fill="#d9363e"/><rect x="100" y="244" width="20" height="26" fill="#d9363e"/></g>';
+  back += '</svg>';
+  let mid = O + D + '<path d="M0 470H1000V760H0Z" fill="' + (k.night ? '#3a4a3a' : '#9ccc80') + '"/><path d="M380 470L620 470L760 760L240 760Z" fill="#e6dcc8"/>';
+  for (let i = 0; i < 40; i++) mid += '<circle cx="' + (300 + (i * 97) % 400) + '" cy="' + (490 + (i * 53) % 260) + '" r="3" fill="#cfc4ac"/>';
+  mid += '<g><path d="M120 640v-60h50v60M106 580h78l-10-20h-58ZM130 560v-30h30v30M116 530h58l-29-24Z" fill="#a8a8a0"/><rect x="132" y="590" width="26" height="22" fill="' + (k.night ? '#ffe08a' : '#7a7a72') + '"/></g>';
+  mid += '<g data-cz="triptreat" class="cz-hit"><ellipse cx="520" cy="676" rx="60" ry="10" fill="#3a2216" opacity=".2"/><rect x="470" y="640" width="100" height="34" rx="4" fill="#2a2a32"/><rect x="474" y="644" width="92" height="26" rx="2" fill="#d9363e"/>' + (tripTreatDone('japan') ? '' : '<path d="M488 662q12-24 24 0Z" fill="#fff"/><rect x="490" y="656" width="20" height="8" fill="#2a3a2a"/><path d="M524 662q12-24 24 0Z" fill="#fff"/><rect x="526" y="656" width="20" height="8" fill="#2a3a2a"/>' + czHint(560, 630, true)) + '</g>';
+  mid += tripStand(740, 420, 'おみやげ', '#d9363e', '#fff');
+  mid += [[790, 440], [900, 440]].map(p => '<g class="cz-sway" style="transform-origin:' + p[0] + 'px ' + (p[1] - 20) + 'px"><path d="M' + p[0] + ' ' + (p[1] - 20) + 'v10" stroke="#2a2a32" stroke-width="2"/><ellipse cx="' + p[0] + '" cy="' + (p[1] + 8) + '" rx="14" ry="18" fill="#ff7a5a"/><path d="M' + (p[0] - 14) + ' ' + (p[1] + 8) + 'h28" stroke="#d9363e" stroke-width="2"/></g>').join('');
+  mid += '</svg>';
+  let shade = czOpenSVG() + D + '<g class="cz-petals">' + [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(i => '<ellipse cx="' + ((i * 89) % 1000) + '" cy="' + ((i * 53) % 300) + '" rx="5" ry="3" fill="#f8c0d0" style="animation-delay:-' + (i * 0.8).toFixed(1) + 's"/>').join('') + '</g>' + (k.night ? '<rect width="1000" height="760" fill="#1a1846" opacity=".3"/>' : '') + '</svg>';
+  return { back: back, mid: mid, shade: shade, front: '', night: k.night };
+}
+function czAlpsLayers() {
+  const k = czSky(), O = czOpenSVG();
+  const sky = k.night ? ['#1d2350', '#3b3f7a'] : ['#6ab4ee', '#d6efff'];
+  const D = czStdDefs({ sky: sky });
+  let back = O + D + '<rect width="1000" height="520" fill="url(#czs)"/>';
+  back += k.night ? '<circle cx="180" cy="100" r="26" fill="#fff6d8"/>' : '<circle cx="180" cy="100" r="34" fill="#fff6c8"/>';
+  const peak = (x, y, w, c) => '<path d="M' + (x - w) + ' 470L' + x + ' ' + y + 'L' + (x + w) + ' 470Z" fill="' + c + '"/><path d="M' + (x - w * 0.28) + ' ' + (y + (470 - y) * 0.28) + 'L' + x + ' ' + y + 'L' + (x + w * 0.28) + ' ' + (y + (470 - y) * 0.28) + 'l-' + (w * 0.1) + ' 14 -' + (w * 0.1) + ' -10 -' + (w * 0.1) + ' 12Z" fill="#fff"/>';
+  back += peak(300, 140, 300, k.night ? '#3a4a6a' : '#8a9ab8') + peak(640, 90, 320, k.night ? '#34445e' : '#7a8aa8') + peak(900, 170, 240, k.night ? '#3a4a6a' : '#8a9ab8');
+  back += '<path d="M0 400q250-60 500-20t500-10V520H0Z" fill="' + (k.night ? '#2a4a3a' : '#7ab860') + '"/>';
+  back += [60, 110, 860, 920, 970].map((x, i) => '<path d="M' + x + ' ' + (420 - i % 2 * 10) + 'l-24 60h48Z" fill="#3e7a4a"/><path d="M' + x + ' ' + (400 - i % 2 * 10) + 'l-18 40h36Z" fill="#4a8a56"/>').join('');
+  back += '</svg>';
+  let mid = O + D + '<path d="M0 460Q500 440 1000 460V760H0Z" fill="' + (k.night ? '#2e5a3a' : '#8ccf6a') + '"/>';
+  for (let i = 0; i < 30; i++) mid += '<circle cx="' + ((i * 137) % 1000) + '" cy="' + (500 + (i * 71) % 250) + '" r="4" fill="' + ['#fff', '#f6e27a', '#c8a2f0'][i % 3] + '"/>';
+  mid += '<g><rect x="20" y="300" width="300" height="200" fill="#a8723e"/>' + [320, 350, 380, 410, 440, 470].map(y => '<path d="M20 ' + y + 'h300" stroke="#8a5a2e" stroke-width="3"/>').join('') + '<path d="M0 310L170 190L340 310Z" fill="#6a4a2a"/><path d="M0 310L170 190L340 310" stroke="#4a3020" stroke-width="10" fill="none"/>' +
+    '<rect x="60" y="340" width="70" height="60" fill="#fff6e0"/><path d="M95 340v60M60 370h70" stroke="#a8723e" stroke-width="5"/><rect x="200" y="380" width="80" height="120" rx="4" fill="#6a4a2a"/><circle cx="266" cy="440" r="5" fill="#f2c14e"/>' +
+    '<rect x="40" y="290" width="260" height="10" fill="#8a5a2e"/>' + [70, 120, 170, 220, 270].map(x => '<circle cx="' + x + '" cy="286" r="8" fill="#e8384a"/>').join('') + '</g>';
+  mid += '<g data-cz="triptreat" class="cz-hit"><rect x="130" y="580" width="150" height="14" rx="4" fill="#a8723e"/><path d="M146 594v40M264 594v40" stroke="#8a5a2e" stroke-width="8"/>' + (tripTreatDone('alps') ? '' : '<path d="M170 580q30-34 60 0Z" fill="#f6d36a"/><path d="M200 580v-30l30 30Z" fill="#e8c050"/><circle cx="186" cy="570" r="3" fill="#e8b840"/>' + czHint(240, 548, true)) + '</g>';
+  mid += '<g data-cz="cow" class="cz-hit cz-cow"><ellipse cx="760" cy="580" rx="120" ry="12" fill="#3a2216" opacity=".2"/><rect x="660" y="470" width="190" height="90" rx="40" fill="#fff"/><ellipse cx="700" cy="490" rx="30" ry="22" fill="#5a3a2a"/><ellipse cx="800" cy="520" rx="26" ry="20" fill="#5a3a2a"/>' +
+    '<path d="M680 550v34M720 552v32M800 552v32M836 550v34" stroke="#fff" stroke-width="16" stroke-linecap="round"/><path d="M850 490q24 10 10 50" stroke="#fff" stroke-width="6" fill="none"/>' +
+    '<g class="cz-cowhead"><ellipse cx="640" cy="480" rx="40" ry="34" fill="#fff"/><ellipse cx="628" cy="500" rx="28" ry="18" fill="#f6c0c8"/><circle cx="620" cy="500" r="3" fill="#5a3a3a"/><circle cx="636" cy="502" r="3" fill="#5a3a3a"/><circle cx="626" cy="470" r="5" fill="#1c1410"/><circle cx="652" cy="470" r="5" fill="#1c1410"/><path d="M612 452l-14-14M662 452l10-16" stroke="#e8d8a8" stroke-width="7" stroke-linecap="round"/><ellipse cx="606" cy="460" rx="12" ry="6" fill="#fff"/><ellipse cx="676" cy="456" rx="12" ry="6" fill="#fff"/><path d="M640 514v14" stroke="#8a6a4a" stroke-width="3"/><path d="M630 528h20l-4 16h-12Z" fill="#f2c14e"/></g></g>';
+  mid += tripStand(760, 260, 'ANDENKEN', '#3e7a4a', '#fff');
+  mid += '</svg>';
+  return { back: back, mid: mid, shade: czShadeStd(k, 0.3), front: '', night: k.night };
+}
+function czCow() {
+  const c = document.querySelector('.cz-cow');
+  if (c) { c.classList.remove('moo'); void c.getBBox; c.classList.add('moo'); }
+  try { tone(140, 110, 0.9, 'sawtooth', 0.05); } catch (e) {}
+  H().moos = (H().moos || 0) + 1;
+  czFace('shock', 1600);
+  setTimeout(() => czSay(pick(['MUUUH?! Was ist DAS für ein riesiges Tier?!', '*plustert sich auf* Ich bin GRÖSSER als du! … Bin ich nicht.', 'Die Kuh hat mich angemuht! 😾', 'Sie hat eine Glocke! Wie ich!'])), 300);
+}
+
+/* ======================= KATZEN-CAFÉ ======================= */
+const CAFE_CD = 60 * 60000;
+function cafeReadyIn() { const c = H().cafe || {}; return Math.max(0, (c.last || 0) + CAFE_CD - petNow()); }
+function czCafeLayers() {
+  const k = czSky(), fl = roomFloor('walnut'), O = czOpenSVG(), D = czStdDefs(k, fl.defs);
+  const open = !cafeReadyIn();
+  let back = O + D + '<rect width="1000" height="520" fill="#f4e2c8"/><rect y="360" width="1000" height="160" fill="#8a5a3a"/>' + [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(i => '<path d="M' + (i * 100 + 50) + ' 360v160" stroke="#6e4628" stroke-width="3"/>').join('') + '<rect y="352" width="1000" height="10" fill="#6e4628"/>';
+  back += '<rect x="560" y="80" width="400" height="250" rx="8" fill="#6e4628"/>' + czWinView(574, 94, 372, 222, k) + '<g fill="' + (k.night ? '#3a3a5a' : '#e8c8a8') + '"><rect x="600" y="200" width="70" height="116"/><rect x="690" y="170" width="90" height="146"/><rect x="800" y="210" width="60" height="106"/><rect x="870" y="190" width="70" height="126"/></g>' + [[615, 220], [710, 190], [745, 230], [890, 210]].map(p => '<rect x="' + p[0] + '" y="' + p[1] + '" width="18" height="22" fill="' + (k.night ? '#ffe08a' : '#bcd8ec') + '"/>').join('') + '<path d="M760 94v222" stroke="#6e4628" stroke-width="6"/>';
+  back += '<path d="M600 130q160-50 320 0" fill="none" id="czarc"/><text font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="28" fill="#fff" opacity=".85"><textPath href="#czarc" startOffset="50%" text-anchor="middle">Katzen-Café</textPath></text>';
+  back += '<g data-cz="cafeopen" class="cz-hit"><path d="M700 330l60-30 60 30" stroke="#2a2a32" stroke-width="2" fill="none"/><rect x="690" y="328" width="140" height="46" rx="8" fill="' + (open ? '#5fb05a' : '#c8b8a8') + '"/><text x="760" y="358" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="18" fill="#fff">' + (open ? 'GEÖFFNET' : 'PAUSE') + '</text>' + czHint(830, 320, open) + '</g>';
+  back += '<rect x="40" y="80" width="230" height="190" rx="8" fill="#8a5a3a"/><rect x="52" y="92" width="206" height="166" rx="4" fill="#2e3a34"/><g font-family="Georgia,serif" fill="#f6efe0" font-size="17"><text x="155" y="122" text-anchor="middle" font-size="20" font-weight="700">~ Karte ~</text><text x="70" y="156">Milchkaffee</text><text x="240" y="156" text-anchor="end">☕</text><text x="70" y="186">Fischtörtchen</text><text x="240" y="186" text-anchor="end">🍰</text><text x="70" y="216">Schnurr-Zeit</text><text x="240" y="216" text-anchor="end">😻</text></g><path d="M70 236q40 10 84 0" stroke="#f6efe0" stroke-width="2" fill="none" opacity=".5"/>';
+  back += [320, 470].map(x => '<path d="M' + x + ' 0v60" stroke="#2a2a32" stroke-width="2"/><path d="M' + (x - 26) + ' 86q26-34 52 0Z" fill="#f2c14e"/>' + (k.night ? '<circle cx="' + x + '" cy="96" r="60" fill="url(#czl)"/>' : '')).join('');
+  back += '</svg>';
+  let mid = O + D + fl.draw;
+  mid += '<g><rect x="0" y="440" width="330" height="170" fill="#a8723e"/><rect x="0" y="428" width="340" height="18" rx="4" fill="#e8d2b0"/>' + [30, 130, 230].map(x => '<rect x="' + x + '" y="460" width="84" height="130" rx="6" fill="#b8824e"/>').join('') +
+    '<path d="M30 428V370q0-30 60-30t60 30v58Z" fill="#dff0f6" opacity=".7" stroke="#fff" stroke-width="3"/><path d="M52 428q0-26 22-26t22 26Z" fill="#f6a0b8"/><path d="M96 428q0-20 18-20t18 20Z" fill="#fff3c8"/><circle cx="74" cy="400" r="6" fill="#e8384a"/>' +
+    '<rect x="200" y="360" width="90" height="68" rx="8" fill="#c8ccd4"/><rect x="214" y="372" width="62" height="20" rx="4" fill="#2a2a32"/><path d="M230 404v14M260 404v14" stroke="#5a5a66" stroke-width="5"/><rect x="236" y="414" width="18" height="12" rx="3" fill="#fff"/></g>';
+  mid += [[500, 590, 70], [830, 620, 78]].map(t => '<g><ellipse cx="' + t[0] + '" cy="' + (t[1] + 90) + '" rx="' + (t[2] + 20) + '" ry="12" fill="#3a2216" opacity=".2" filter="url(#czbl)"/><path d="M' + t[0] + ' ' + (t[1] + 10) + 'v76M' + (t[0] - 30) + ' ' + (t[1] + 86) + 'h60" stroke="#2a2a32" stroke-width="7"/><ellipse cx="' + t[0] + '" cy="' + t[1] + '" rx="' + t[2] + '" ry="' + (t[2] * 0.26) + '" fill="#f6efe6"/><ellipse cx="' + t[0] + '" cy="' + (t[1] + 3) + '" rx="' + t[2] + '" ry="' + (t[2] * 0.26) + '" fill="none" stroke="#d8ccbc" stroke-width="3"/><rect x="' + (t[0] - 14) + '" y="' + (t[1] - 22) + '" width="22" height="18" rx="3" fill="#fff"/><path d="M' + (t[0] + 8) + ' ' + (t[1] - 16) + 'q8 0 6 8" stroke="#fff" stroke-width="3" fill="none"/></g>').join('');
+  mid += '</svg>';
+  return { back: back, mid: mid, shade: czShadeStd(k, 0.22), front: '', night: k.night };
+}
+const cafe = { el: null, iv: 0 };
+function guestSVG(g) {
+  const hair = { bob: '<path d="M-22 -6C-26 -36 26 -36 22 -6L20 6H14V-8H-14V6H-20Z" fill="' + g.hair + '"/>', bun: '<circle cy="-34" r="10" fill="' + g.hair + '"/><path d="M-21 -4C-24 -34 24 -34 21 -4C14 -16 -14 -16 -21 -4Z" fill="' + g.hair + '"/>', spiky: '<path d="M-20 -8L-16 -28L-8 -20L0 -32L8 -20L16 -28L20 -8C10 -16 -10 -16 -20 -8Z" fill="' + g.hair + '"/>', long: '<path d="M-24 20C-30 -36 30 -36 24 20L16 20V-6H-16V20Z" fill="' + g.hair + '"/>', cap: '<path d="M-22 -8C-22 -30 22 -30 22 -8Z" fill="' + g.hair + '"/><path d="M14 -10h18" stroke="' + g.hair + '" stroke-width="6" stroke-linecap="round"/>' }[g.style];
+  const mood = g.mood || 'ok';
+  const mouth = mood === 'happy' ? '<path d="M-6 6q6 7 12 0" stroke="#5a3a2a" stroke-width="2.2" fill="#e8584a"/>' : mood === 'mad' ? '<path d="M-6 9q6-6 12 0" stroke="#5a3a2a" stroke-width="2.2" fill="none"/>' : '<path d="M-4 7h8" stroke="#5a3a2a" stroke-width="2.2" stroke-linecap="round"/>';
+  return '<svg viewBox="-40 -48 80 110"><path d="M-30 62C-30 30 -18 22 0 22C18 22 30 30 30 62Z" fill="' + g.shirt + '"/><path d="M-8 22l8 10 8-10" fill="#fff" opacity=".7"/>' + (g.style === 'long' ? hair : '') +
+    '<circle r="22" fill="' + g.skin + '"/>' + (g.style !== 'long' ? hair : '') + '<circle cx="-8" cy="-2" r="2.6" fill="#2a1a10"/><circle cx="8" cy="-2" r="2.6" fill="#2a1a10"/>' + (mood === 'mad' ? '<path d="M-12 -9l7 3M12 -9l-7 3" stroke="#2a1a10" stroke-width="2"/>' : '') +
+    '<ellipse cx="-13" cy="5" rx="4" ry="2.4" fill="#ff9aa8" opacity=".6"/><ellipse cx="13" cy="5" rx="4" ry="2.4" fill="#ff9aa8" opacity=".6"/>' + mouth + '</svg>';
+}
+function cafeGuest() {
+  const all = petAll();
+  const pers = all.map(p => p.pers);
+  const r = Math.random();
+  const req = r < 0.5 ? 'pers:' + pick(pers) : r < 0.62 ? 'any' : r < 0.82 ? 'coffee' : 'cake';
+  return {
+    req: req, born: performance.now(), pat: rnd(11000, 15000), mood: 'ok',
+    skin: pick(['#f6d2b4', '#e8b890', '#c88a60', '#8a5a3a', '#fbe0c8']), hair: pick(['#3a2416', '#6a4028', '#e8c070', '#c8402e', '#2a2a32', '#b88ad0']),
+    style: pick(['bob', 'bun', 'spiky', 'long', 'cap']), shirt: pick(['#7ac6f0', '#f6a0b8', '#9ad07a', '#f6c94e', '#c8a2f0', '#ff9a5c'])
+  };
+}
+function cafeReqIc(req) { return req === 'coffee' ? '☕' : req === 'cake' ? '🍰' : req === 'any' ? '😻' : PET_PERS[req.slice(5)].icon; }
+function cafeReqTxt(req) { return req === 'coffee' ? 'Kaffee' : req === 'cake' ? 'Kuchen' : req === 'any' ? 'irgendeine Katze' : PET_PERS[req.slice(5)].name.toLowerCase() + 'e Katze'; }
+function cafeOpen() {
+  if (cafe.el) return;
+  const wait = cafeReadyIn();
+  if (wait) { czToast('☕ Das Café macht gerade Pause – es öffnet wieder in ' + czDur(wait) + '.'); return; }
+  if (S.pet.sleep) { czToast('Deine Katze schläft – weck sie zuerst.'); return; }
+  const el = document.createElement('div');
+  el.className = 'czc';
+  cz.el.appendChild(el);
+  Object.assign(cafe, { el: el, t0: performance.now(), dur: 60000, tables: [null, null, null, null], sel: -1, tips: 0, served: 0, lost: 0, busy: {}, next: performance.now() + 600, done: false });
+  el.innerHTML = '<div class="czc-box"><div class="czc-top"><b>☕ Katzen-Café</b><span id="czc-tips">🐾 0</span><button class="cz-x" data-cc="quit">✕</button></div><div class="czc-time"><i id="czc-time"></i></div>' +
+    '<div class="czc-help" id="czc-help">Tippe einen Gast an – dann die passende Katze oder Kaffee/Kuchen!</div><div class="czc-tables" id="czc-tables"></div><div class="czc-tray" id="czc-tray"></div></div>';
+  el.addEventListener('click', cafeClick);
+  cafeDraw(true);
+  cafe.iv = setInterval(cafeTick, 120);
+  sfx('rare');
+}
+function cafeDraw(tray) {
+  const tb = document.getElementById('czc-tables');
+  if (!tb) return;
+  tb.innerHTML = cafe.tables.map((g, i) => '<button class="czc-table' + (cafe.sel === i ? ' sel' : '') + (g ? '' : ' empty') + (g && g.mood === 'happy' ? ' happy' : '') + (g && g.mood === 'mad' ? ' mad' : '') + '" data-cc="table" data-i="' + i + '">' +
+    (g ? '<div class="czc-guest">' + guestSVG(g) + '</div><div class="czc-req">' + (g.mood === 'happy' ? '💗' : g.mood === 'mad' ? '😤' : cafeReqIc(g.req)) + '</div>' + (g.tip ? '<div class="czc-tipfx">+' + g.tip + ' 🐾</div>' : '') + '<div class="czc-pat"><i style="width:' + Math.max(0, 100 - (performance.now() - g.born) / g.pat * 100) + '%"></i></div>' + (g.served ? '<div class="czc-cat">' + g.served + '</div>' : '') : '<span class="czc-free">frei</span>') +
+    '<svg class="czc-tsvg" viewBox="0 0 100 30"><ellipse cx="50" cy="12" rx="46" ry="10" fill="#f6efe6"/><ellipse cx="50" cy="14" rx="46" ry="10" fill="none" stroke="#d8ccbc" stroke-width="2"/><path d="M50 22v8" stroke="#2a2a32" stroke-width="4"/></svg></button>').join('');
+  if (tray) {
+    const now = performance.now();
+    document.getElementById('czc-tray').innerHTML = petAll().map((p, k) => '<button class="czc-catbtn' + (cafe.busy[k] > now || p.sleep ? ' busy' : '') + '" data-cc="cat" data-i="' + k + '">' + czMiniFace(p) + '<b>' + esc(p.name) + '</b><small>' + PET_PERS[p.pers].icon + ' ' + PET_PERS[p.pers].name + '</small></button>').join('') +
+      '<button class="czc-item" data-cc="item" data-id="coffee">☕<small>Kaffee</small></button><button class="czc-item" data-cc="item" data-id="cake">🍰<small>Kuchen</small></button>';
+  }
+}
+function cafeTick() {
+  if (!cafe.el || cafe.done) return;
+  const now = performance.now(), left = cafe.dur - (now - cafe.t0);
+  const tm = document.getElementById('czc-time'); if (tm) tm.style.width = Math.max(0, left / cafe.dur * 100) + '%';
+  let changed = false;
+  cafe.tables.forEach((g, i) => {
+    if (!g || g.leaving) return;
+    if (now - g.born > g.pat) { g.mood = 'mad'; g.leaving = true; cafe.lost++; changed = true; setTimeout(() => { cafe.tables[i] = null; if (cafe.sel === i) cafe.sel = -1; cafeDraw(); }, 900); }
+  });
+  if (now > cafe.next && left > 4000) {
+    const free = cafe.tables.map((g, i) => g ? -1 : i).filter(i => i >= 0);
+    if (free.length) { cafe.tables[pick(free)] = cafeGuest(); changed = true; sfx('pop'); }
+    cafe.next = now + rnd(1800, 3400) * (cafe.served > 8 ? 0.8 : 1);
+  }
+  const busyChanged = Object.keys(cafe.busy).some(k => cafe.busy[k] && cafe.busy[k] < now);
+  if (busyChanged) Object.keys(cafe.busy).forEach(k => { if (cafe.busy[k] < now) delete cafe.busy[k]; });
+  if (changed || busyChanged) cafeDraw(busyChanged);
+  if (!changed) cafe.tables.forEach((g, i) => { const b = document.querySelector('.czc-table[data-i="' + i + '"] .czc-pat i'); if (g && b) b.style.width = Math.max(0, 100 - (now - g.born) / g.pat * 100) + '%'; });
+  if (left <= 0) cafeEnd();
+}
+function cafeServe(i, kind, val) {
+  const g = cafe.tables[i];
+  if (!g || g.leaving) return;
+  const all = petAll();
+  let tip = 0, cat = null;
+  if (kind === 'cat') {
+    cat = all[val];
+    if (!cat || cat.sleep || cafe.busy[val] > performance.now()) return;
+    if (g.req === 'pers:' + cat.pers) tip = 8 + (petMood(cat) >= 70 ? 2 : 0);
+    else if (g.req === 'any') tip = 5;
+    else if (g.req.indexOf('pers:') === 0) tip = 2;
+    else tip = 1;
+    cafe.busy[val] = performance.now() + 3500;
+    g.served = czMiniFace(cat);
+  } else tip = g.req === val ? 4 : 0;
+  g.mood = tip >= 4 ? 'happy' : tip > 0 ? 'ok' : 'mad';
+  g.tip = tip; g.leaving = true;
+  cafe.tips += tip; cafe.served++;
+  cafe.sel = -1;
+  sfx(tip >= 8 ? 'rare' : tip ? 'up' : 'no');
+  const help = document.getElementById('czc-help');
+  if (help) help.textContent = tip >= 8 ? '💗 Perfekt! Der Gast ist begeistert!' : tip >= 4 ? '😊 Gut gemacht!' : tip ? '🙂 Ganz okay – aber gewünscht war: ' + cafeReqTxt(g.req) : '😤 Falsch! Gewünscht war: ' + cafeReqTxt(g.req);
+  const tp = document.getElementById('czc-tips'); if (tp) tp.textContent = '🐾 ' + cafe.tips;
+  cafeDraw(true);
+  setTimeout(() => { if (cafe.tables[i] === g) { cafe.tables[i] = null; cafeDraw(); } }, 1100);
+}
+function cafeClick(e) {
+  const t = e.target.closest('[data-cc]');
+  if (!t || !cafe.el) return;
+  const a = t.getAttribute('data-cc');
+  if (a === 'quit' || a === 'close') { cafeClose(); return; }
+  if (cafe.done) return;
+  if (a === 'table') { const i = +t.getAttribute('data-i'); if (cafe.tables[i] && !cafe.tables[i].leaving) { cafe.sel = cafe.sel === i ? -1 : i; const help = document.getElementById('czc-help'); if (help && cafe.sel >= 0) help.textContent = 'Gast möchte: ' + cafeReqIc(cafe.tables[i].req) + ' ' + cafeReqTxt(cafe.tables[i].req); cafeDraw(); } }
+  else if (a === 'cat' || a === 'item') {
+    if (cafe.sel < 0) { const free = cafe.tables.findIndex(g => g && !g.leaving); if (free < 0) return; cafe.sel = free; }
+    cafeServe(cafe.sel, a, a === 'cat' ? +t.getAttribute('data-i') : t.getAttribute('data-id'));
+  }
+}
+function cafeEnd() {
+  cafe.done = true;
+  clearInterval(cafe.iv);
+  const h = H(); h.cafe = h.cafe || {};
+  h.cafe.last = petNow(); h.cafe.served = (h.cafe.served || 0) + cafe.served; h.cafe.best = Math.max(h.cafe.best || 0, cafe.tips);
+  const got = pawAdd(cafe.tips);
+  petAll().forEach(p => { p.e = clamp(p.e - 8, 0, 100); p.f = clamp(p.f + 8, 0, 100); });
+  petTask('cafe', cafe.served);
+  petLog('☕ Café-Schicht: ' + cafe.served + ' Gäste, ' + got + ' Pfötchen Trinkgeld.');
+  const box = cafe.el.querySelector('.czc-box');
+  box.insertAdjacentHTML('beforeend', '<div class="czc-end"><div><b>☕ Feierabend!</b><p>' + cafe.served + ' Gäste bedient' + (cafe.lost ? ', ' + cafe.lost + ' sind ungeduldig gegangen' : '') + '.</p><div class="czc-big">+' + got + ' 🐾</div><small>Rekord: ' + h.cafe.best + ' 🐾 · Das Café öffnet in 1 Stunde wieder.</small><button class="cz-big" data-cc="close">Zurück</button></div></div>');
+  sfx('rare'); save();
+}
+function cafeClose() {
+  if (!cafe.el) return;
+  if (!cafe.done && cafe.served) cafeEnd();
+  clearInterval(cafe.iv);
+  cafe.el.remove(); cafe.el = null;
+  cz.sig = ''; czRender(true);
+}
+
+/* ---------- Ereignis-Banner: krank ---------- */
+const _czEventsHtml = czEventsHtml;
+czEventsHtml = function () {
+  const sick = petAll().filter(p => p.sick);
+  const extra = sick.length && czPlace() !== 'vet' ? '<div class="cz-event sick"><span class="ic">🤒</span><div><b>' + esc(sick[0].name) + ' ist krank!</b><small>Erkältet, müde und schlapp. Dr. Eule kann helfen.</small></div><button class="cz-claim" data-cz="goplace" data-id="vet">Zum Tierarzt</button></div>' : '';
+  const base = _czEventsHtml();
+  if (!extra) return base;
+  return base ? base.replace('<div class="cz-events">', '<div class="cz-events">' + extra) : '<div class="cz-events">' + extra + '</div>';
+};
+const _czEventSig = czEventSig;
+czEventSig = function () { return _czEventSig() + petAll().map(p => p.sick ? 's' : '-').join('') + czPlace(); };
+
+/* ---------- Verhalten an den neuen Orten ---------- */
+const _czLife2 = czLife;
+czLife = function () {
+  const p = S.pet, pl = czPlace();
+  if (p && !p.sleep && !cz.busy && !cz.moving && !(cz.face && petNow() < cz.face.until)) {
+    const r = Math.random();
+    if (p.sick && r < 0.03) { czFace('shock', 900); czSay(pick(['HATSCHI! 🤧', '*hust hust*', 'Mir ist so schlapp …'])); return true; }
+    if (pl === 'sunroom' && !czSky().night && r < 0.025) { czPose(pick(['loaf', 'sphinx']), rnd(20, 40)); petGain('e', 3); czSay(pick(['*döst in der Sonne* … so warm …', 'Sonnenbad! ☀️', '*schnurrt im Sonnenfleck*'])); return true; }
+    if (pl === 'sunroom' && r < 0.045) { czBug('bird'); return true; }
+    if (pl === 'kitchen' && r < 0.015) { czSay(pick(['Riecht hier was nach Fisch?', '*starrt den Kühlschrank an*', 'Wann gibt es Essen? Jetzt? Und jetzt?'])); return true; }
+    if (pl === 'bath' && r < 0.012) { czSay(pick(['Das Waschbecken ist genau meine Größe.', '*beäugt die Badewanne misstrauisch*'])); return true; }
+    if (pl === 'japan' && r < 0.02) { czSay(pick(['Die Blüten! *versucht ein Blütenblatt zu fangen* 🌸', 'Ich fühle mich sehr zen.'])); return true; }
+    if (pl === 'paris' && r < 0.02) { czSay(pick(['Ooh là là!', '*sieht sehr französisch aus*', 'Croissant? Croissant!'])); return true; }
+    if (pl === 'alps' && r < 0.02) { czSay(pick(['*atmet die Bergluft* Herrlich!', 'Die Kuh beobachtet mich.'])); return true; }
+    if (petIsSenior(p) && r < 0.012) { czSay(pick(['Früher, als ich ein Kätzchen war …', '*gähnt würdevoll*', 'In meinem Alter darf man öfter schlafen.'])); return true; }
+  }
+  return _czLife2();
+};
+
+/* ---------- Laden, Klicks ---------- */
+const _petMoreLoad2 = petMoreLoad;
+petMoreLoad = function (h, o) {
+  _petMoreLoad2(h, o);
+  const obj = v => (v && typeof v === 'object' && !Array.isArray(v)) ? v : {};
+  const num = (v, d) => (typeof v === 'number' && isFinite(v) && v >= 0) ? v : d;
+  h.souv = {}; Object.keys(obj(o.souv)).forEach(k => { if (SOUVENIRS.some(s => s.id === k)) h.souv[k] = 1; });
+  h.trips = {}; Object.keys(obj(o.trips)).forEach(k => { if (TRIPS[k]) h.trips[k] = Math.floor(num(o.trips[k], 0)); });
+  h.tripTreat = {}; Object.keys(obj(o.tripTreat)).forEach(k => { if (TRIPS[k] && typeof o.tripTreat[k] === 'string') h.tripTreat[k] = o.tripTreat[k].slice(0, 12); });
+  const c = obj(o.cafe);
+  h.cafe = { last: num(c.last, 0), served: Math.floor(num(c.served, 0)), best: Math.floor(num(c.best, 0)) };
+  h.tp = typeof o.tp === 'string' ? o.tp.slice(0, 12) : '';
+  h.tpAll = Math.floor(num(o.tpAll, 0));
+  h.fridgeAt = num(o.fridgeAt, 0);
+  h.cured = Math.floor(num(o.cured, 0));
+  h.moos = Math.floor(num(o.moos, 0));
+};
+const _petEnsure2 = petEnsure;
+petEnsure = function (p, o, home) {
+  const r = _petEnsure2(p, o, home) || p;
+  const num = (v, d) => (typeof v === 'number' && isFinite(v) && v >= 0) ? v : d;
+  o = o || {};
+  r.sick = !!o.sick || !!r.sick;
+  r.sickAcc = num(o.sickAcc, r.sickAcc || 0);
+  const v = o.vet && typeof o.vet === 'object' ? o.vet : (r.vet || {});
+  r.vet = { last: num(v.last, 0), vacc: num(v.vacc, 0), stamps: (Array.isArray(v.stamps) ? v.stamps : []).filter(s => s && ['check', 'vacc', 'heal'].indexOf(s.k) >= 0).slice(-12).map(s => ({ t: num(s.t, 0), k: s.k })) };
+  return r;
+};
+const _czMoreClick2 = czMoreClick;
+czMoreClick = function (a, t) {
+  if (a === 'kitchen' || a === 'fridge') czFridge();
+  else if (a === 'tp') czTP();
+  else if (a === 'vetdoc') czVetSheet(0);
+  else if (a === 'vetnext') vetNext();
+  else if (a === 'vetpass') czVetPass(false);
+  else if (a === 'tree') czTreeSheet();
+  else if (a === 'triptreat') czTripTreat();
+  else if (a === 'souv') czSouvSheet();
+  else if (a === 'souvbuy') souvBuy(t.getAttribute('data-id'));
+  else if (a === 'diary') czDiarySheet();
+  else if (a === 'cow') czCow();
+  else if (a === 'cafeopen') cafeOpen();
+  else return _czMoreClick2(a, t);
+  return true;
+};
+TASK_POOL.push(
+  { k: 'vet', n: 1, t: 'Bring eine Katze zum Check-up', ic: '🩺' },
+  { k: 'cafe', n: 5, t: 'Bediene 5 Gäste im Katzen-Café', ic: '☕' }
+);
+const CSS_PET_WORLD = `
+.cz-places.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cz-places.grid .cz-placebtn{grid-template-columns:1fr;text-align:center;padding:10px 4px;gap:2px}
+.cz-places.grid .cz-placebtn .ic{font-size:28px}.cz-places.grid .cz-placebtn b{font-size:13.5px}
+.cz-places.grid .cz-placebtn em{font-size:10px;padding:1px 6px}
+.cz-sheetbox .cz-sub{margin:12px 0 6px;font-weight:800;color:#8a5a3a;font-size:13px}
+.cz-sick{position:absolute;left:52%;top:30%;width:18%;pointer-events:none;animation:czsick 2s ease-in-out infinite}
+.cz-sick svg{width:100%;display:block}
+@keyframes czsick{50%{transform:rotate(6deg)}}
+.cz-event.sick{background:linear-gradient(135deg,#e8f6ff,#fff0f0);border-color:#c8e0f0}
+.cz-vet{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:center;margin:6px 0 12px}
+.cz-owlsvg{width:110px;display:block}
+.cz-speech{margin:0;background:#fff;border:2px solid #e8dcc8;border-radius:18px 18px 18px 4px;padding:10px 12px;font-size:14px;color:#5a3a22;line-height:1.4}
+.cz-vprog{display:flex;align-items:center;justify-content:center;gap:4px;margin:4px 0 8px}
+.cz-vprog span{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:19px;background:#f2ebe2;opacity:.5}
+.cz-vprog span.on{background:#ffe2b8;opacity:1;transform:scale(1.15)}.cz-vprog span.done{background:#d8f0d0;opacity:1}
+.cz-vprog i{width:14px;height:3px;background:#e8dcc8;border-radius:2px}
+.cz-owl .cz-owlwing{animation:czwing 1.2s ease-in-out infinite;transform-box:fill-box;transform-origin:0 0}
+.cz-owl.talk .cz-owlwing{animation-duration:.6s}
+@keyframes czwing{50%{transform:rotate(-14deg)}}
+.cz-owleye{animation:czowlblink 4s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes czowlblink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.cz-pass{background:linear-gradient(180deg,#5a7ab8,#4a6aa8);border-radius:18px;padding:12px;color:#fff}
+.cz-passhead{display:flex;gap:10px;align-items:center;margin-bottom:10px}.cz-passhead .cz-mini{width:40px;height:40px}
+.cz-passhead b{font-size:17px;display:block}.cz-passhead small{display:block;font-size:11.5px;opacity:.85}
+.cz-stamps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#fffaf0;border-radius:12px;padding:8px}
+.cz-stamp{aspect-ratio:1;border:2px dashed #d8ccbc;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#a8323a}
+.cz-stamp.on{border:3px solid #d84a5a;transform:rotate(-8deg);background:rgba(232,90,100,.08)}
+.cz-stamp span{font-size:20px}.cz-stamp small{font-size:9px;font-weight:800}
+.cz-stamp.new{animation:czstamp .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes czstamp{from{transform:scale(2.4) rotate(-20deg);opacity:0}to{transform:rotate(-8deg)}}
+.cz-tree{display:flex;flex-direction:column;align-items:center;gap:0;background:linear-gradient(180deg,#f4faf0,#fffaf2);border-radius:18px;padding:12px 6px}
+.cz-trow{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;position:relative;padding-top:16px}
+.cz-tgen{position:absolute;top:0;left:50%;transform:translateX(-50%);font-size:10.5px;font-weight:800;color:#8aaa7a;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
+.cz-tline{width:3px;height:16px;background:#c8dcb8;border-radius:2px}
+.cz-tcard{width:96px;background:#fff;border:2px solid #e2ecd6;border-radius:16px;padding:6px 4px;text-align:center}
+.cz-tcard.old{border-color:#d8d0e8}.cz-tcard.ghost{opacity:.55;border-style:dashed}
+.cz-tface{width:76px;height:62px;margin:0 auto;overflow:hidden;font-size:34px;line-height:62px}.cz-tface svg{width:100%;display:block}
+.cz-tcard b{display:block;font-size:13px;color:#4a3a22}.cz-tcard small{display:block;font-size:10.5px;color:#8a7a5a}.cz-tcard em{display:block;font-style:normal;font-size:9.5px;color:#a07a58;margin-top:2px}
+.cz-wave{animation:czwavep 1.2s ease-in-out infinite;transform-box:fill-box;transform-origin:0 100%}
+@keyframes czwavep{50%{transform:rotate(-24deg)}}
+.cz-diaryg{display:flex;flex-direction:column;gap:8px}
+.cz-dtrip{display:grid;grid-template-columns:44px 1fr;grid-template-rows:auto auto auto;column-gap:10px;background:#fff;border:1px solid #f0e2d0;border-radius:16px;padding:10px}
+.cz-dtrip span{grid-row:1/4;font-size:34px;text-align:center}.cz-dtrip b{font-size:15px;color:#5a3a22}.cz-dtrip small{font-size:11.5px;color:#9a7a5a}
+.cz-dtrip div{display:flex;gap:6px;margin-top:4px}.cz-dtrip i{font-style:normal;font-size:20px;opacity:.4}.cz-dtrip i.on{opacity:1}
+.cz-dtrip.unk{opacity:.7}
+.cz-petals ellipse{animation:czpetal 9s linear infinite}
+@keyframes czpetal{from{transform:translate(0,-40px) rotate(0)}to{transform:translate(-120px,800px) rotate(540deg)}}
+.cz-cow.moo .cz-cowhead{animation:czmoo .9s ease}
+@keyframes czmoo{30%{transform:translate(-6px,-6px) rotate(-6deg)}60%{transform:translate(-4px,-2px) rotate(4deg)}}
+.cz-cowhead{transform-box:fill-box;transform-origin:80% 80%}
+.cz-duck{animation:czbob 2.2s ease-in-out infinite}
+.cz-confetti.tp{width:14px;height:22px;border-radius:2px;box-shadow:0 1px 2px rgba(0,0,0,.1)}
+.czc{position:absolute;inset:0;z-index:60;background:rgba(60,36,20,.55);display:flex;align-items:flex-end;justify-content:center;animation:czfade .25s ease}
+.czc-box{position:relative;width:100%;max-width:560px;max-height:100%;overflow:auto;background:linear-gradient(180deg,#fff6ea,#f6e4cc);border-radius:24px 24px 0 0;padding:14px 14px calc(14px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.25)}
+.czc-top{display:flex;align-items:center;gap:10px}.czc-top b{font-size:18px;color:#5a3a22;flex:1}
+.czc-top span{font-weight:900;color:#c8601a;background:#fff;border-radius:999px;padding:4px 12px}
+.czc-time{height:8px;background:#ead8c0;border-radius:6px;margin:10px 0 6px;overflow:hidden}.czc-time i{display:block;height:100%;background:linear-gradient(90deg,#9ad37a,#f6c94e);border-radius:6px;transition:width .12s linear}
+.czc-help{text-align:center;font-size:13px;font-weight:700;color:#8a5a3a;min-height:20px;margin-bottom:6px}
+.czc-tables{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.czc-table{position:relative;height:150px;border:2px solid transparent;background:#fffaf2;border-radius:18px;cursor:pointer;font-family:inherit;padding:0;overflow:hidden}
+.czc-table.empty{background:#f6ead8;cursor:default}.czc-table.sel{border-color:#ff9a3a;box-shadow:0 0 0 4px rgba(255,154,58,.25)}
+.czc-table.happy{background:#eefae8}.czc-table.mad{background:#fdeceb}
+.czc-free{position:absolute;top:44%;left:0;right:0;text-align:center;color:#c8b49c;font-weight:800;font-size:13px}
+.czc-guest{position:absolute;left:50%;top:14px;width:70px;margin-left:-35px;animation:czcard .35s ease}
+.czc-guest svg{width:100%;display:block}
+.czc-req{position:absolute;right:8px;top:8px;background:#fff;border:2px solid #f0dcc4;border-radius:14px 14px 14px 4px;font-size:22px;padding:2px 6px;animation:czbob 1.6s ease-in-out infinite}
+.czc-pat{position:absolute;left:10px;right:10px;bottom:8px;height:6px;background:#f0e2d0;border-radius:4px;overflow:hidden}.czc-pat i{display:block;height:100%;background:#f6a04a;border-radius:4px}
+.czc-tsvg{position:absolute;left:10%;width:80%;bottom:12px}
+.czc-cat{position:absolute;left:8px;top:10px}.czc-cat .cz-mini{width:30px;height:30px}
+.czc-tipfx{position:absolute;left:0;right:0;top:40%;text-align:center;font-weight:900;color:#c8601a;font-size:18px;animation:czharv 1.1s ease-out forwards}
+.czc-tray{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;justify-content:center}
+.czc-catbtn,.czc-item{display:flex;flex-direction:column;align-items:center;gap:2px;background:#fff;border:2px solid #f0dcc4;border-radius:16px;padding:8px 10px;cursor:pointer;font-family:inherit;min-width:74px}
+.czc-catbtn b{font-size:12.5px;color:#5a3a22}.czc-catbtn small{font-size:10px;color:#a07a58}.czc-catbtn .cz-mini{width:30px;height:30px}
+.czc-catbtn.busy{opacity:.4;pointer-events:none}
+.czc-item{font-size:26px}.czc-item small{font-size:10.5px;color:#a07a58}
+.czc-catbtn:active,.czc-item:active{transform:scale(.94)}
+.czc-end{position:absolute;inset:0;background:rgba(255,248,238,.96);display:flex;align-items:center;justify-content:center;text-align:center;border-radius:inherit;animation:czfade .3s ease}
+.czc-end b{font-size:24px;color:#5a3a22}.czc-end p{color:#8a6a4a}.czc-big{font-size:40px;font-weight:900;color:#c8601a;margin:6px 0}
+.czc-end small{display:block;color:#a08a74;margin-bottom:12px}
+`;
+[
+  ['apet46', '☕', 'Café-Chefin', 'Bediene 50 Gäste im Katzen-Café.', () => !!S.home && !!S.home.cafe && S.home.cafe.served >= 50],
+  ['apet47', '🌍', 'Weltenbummlerin', 'Reise nach Paris, Japan und in die Berge.', () => !!S.home && !!S.home.trips && Object.keys(S.home.trips).length >= 3],
+  ['apet48', '🛍️', 'Souvenirjägerin', 'Sammle alle 9 Souvenirs.', () => !!S.home && !!S.home.souv && Object.keys(S.home.souv).length >= 9],
+  ['apet49', '📘', 'Kerngesund', 'Sammle 12 Stempel im Impfpass einer Katze.', () => typeof petAll === 'function' && !!S.pet && petAll().some(p => p.vet && p.vet.stamps.length >= 12)],
+  ['apet50', '💊', 'Gute Besserung', 'Lass eine kranke Katze von Dr. Eule behandeln.', () => !!S.home && (S.home.cured || 0) >= 1],
+  ['apet51', '👵', 'Würdevoll gealtert', 'Habe eine Seniorkatze in der Familie.', () => !!S.pet && petAll().some(petIsSenior)],
+  ['apet52', '🧻', 'Klopapier-Massaker', 'Lass deine Katze die Klopapierrolle abrollen.', () => !!S.home && (S.home.tpAll || 0) >= 1, true],
+  ['apet53', '🐄', 'Muuuh!', 'Erschrecke dich vor einer Kuh.', () => !!S.home && (S.home.moos || 0) >= 1, true]
 ].forEach(x => { A(x[0], 'Kätzchen', x[1], x[2], x[3], x[4], x[5]); ACH_BY_ID[x[0]] = ACH[ACH.length - 1]; });
 
 /* ================================================================
@@ -12775,7 +13640,7 @@ window.CatGame = {
     openGame: openGame, closeGame: closeGame, arcEnd: arcEnd, get arc() { return arc; }, applySkin: applySkin, setEvo: setEvo,
     konami: konami, moonTap: moonTap, milkTap: milkTap, autoBuy: autoBuy, buyAllUpgrades: buyAllUpgrades, afterChange: afterChange,
     get combo() { return combo; }, get laser() { return laser; }, get buffs() { return buffs; }, ACH: ACH, CARDS: CARDS, COS: COS, SKINS: SKINS, GAMES: GAMES,
-    cardBonus: cardBonus, save: save, petOpen: petOpen, petClose: petClose, petTick: petTick, petSim: petSim, petFeed: petFeed, petPet: petPet, petBrush: petBrush, petClean: petClean, petPlayStart: petPlayStart, petPlayCatch: petPlayCatch, petBath: petBath, petSleepToggle: petSleepToggle, petBonusPct: petBonusPct, petMood: petMood, get cz() { return cz; }, petUseToy: petUseToy, petBleh: petBleh, petBuyRoom: petBuyRoom, petBuyAcc: petBuyAcc, petBuyToy: petBuyToy, czIdle: czIdle, czPose: czPose, czFace: czFace, petComfy: petComfy, petLoad: petLoad, czRender: czRender, czShopSheet: czShopSheet, petSwitch: petSwitch, petBreed: petBreed, petBabyConfirm: petBabyConfirm, petTrick: petTrick, petAdventOpen: petAdventOpen, petDecorate: petDecorate, czSeason: czSeason, petAll: petAll, petMixLook: petMixLook, H: H, petHomeLoad: petHomeLoad, applySave: applySave, czAdventOpenable: czAdventOpenable, czTrickSheet: czTrickSheet, czFamilySheet: czFamilySheet, pondOpen: pondOpen, get pond() { return pond; }, pondDown: pondDown, pondUp: pondUp, petFeedFish: petFeedFish, czPhoto: czPhoto, czCatUpdate: czCatUpdate, czMoveTo: czMoveTo, petCatSVG: petCatSVG, PET_BREED: PET_BREED, PET_BREEDS: PET_BREEDS, czPlacesSheet: czPlacesSheet, atticDay: atticDay, atticSearch: atticSearch, atticMousePeek: atticMousePeek, beachDay: beachDay, beachShells: beachShells, beachShellTap: beachShellTap, czParty: czParty, czEventClaim: czEventClaim, czFireworkShow: czFireworkShow, visDay: visDay, visFeed: visFeed, visAdopt: visAdopt, czVisitorSheet: czVisitorSheet, czShellBook: czShellBook, czAtticBook: czAtticBook, petUseToy: petUseToy, czShopSheet: czShopSheet, G: G, petTasks: petTasks, petTask: petTask, czPlotTap: czPlotTap, gardenPlant: gardenPlant, czGoPlace: czGoPlace, czCookSheet: czCookSheet, petCook: petCook, czShowSheet: czShowSheet, petShowGo: petShowGo, petEatMeal: petEatMeal, czBug: czBug, czGroom: czGroom, czYawn: czYawn, czLoveBlink: czLoveBlink, czTogether: czTogether, czBellyTap: czBellyTap, uniqueCards: uniqueCards, skinCount: skinCount, permMult: permMult, UPGRADES: UPGRADES, upAvail: upAvail, permMult: permMult, kittenMult: kittenMult, catSVG: catSVG, SKIN_BY_ID: SKIN_BY_ID, B: B, PUP: PUP, STAR: STAR
+    cardBonus: cardBonus, save: save, petOpen: petOpen, petClose: petClose, petTick: petTick, petSim: petSim, petFeed: petFeed, petPet: petPet, petBrush: petBrush, petClean: petClean, petPlayStart: petPlayStart, petPlayCatch: petPlayCatch, petBath: petBath, petSleepToggle: petSleepToggle, petBonusPct: petBonusPct, petMood: petMood, get cz() { return cz; }, petUseToy: petUseToy, petBleh: petBleh, petBuyRoom: petBuyRoom, petBuyAcc: petBuyAcc, petBuyToy: petBuyToy, czIdle: czIdle, czPose: czPose, czFace: czFace, petComfy: petComfy, petLoad: petLoad, czRender: czRender, czShopSheet: czShopSheet, petSwitch: petSwitch, petBreed: petBreed, petBabyConfirm: petBabyConfirm, petTrick: petTrick, petAdventOpen: petAdventOpen, petDecorate: petDecorate, czSeason: czSeason, petAll: petAll, petMixLook: petMixLook, H: H, petHomeLoad: petHomeLoad, applySave: applySave, czAdventOpenable: czAdventOpenable, czTrickSheet: czTrickSheet, czFamilySheet: czFamilySheet, pondOpen: pondOpen, get pond() { return pond; }, pondDown: pondDown, pondUp: pondUp, petFeedFish: petFeedFish, czPhoto: czPhoto, czCatUpdate: czCatUpdate, czMoveTo: czMoveTo, czGoPlace: czGoPlace, czVetSheet: czVetSheet, vetNext: vetNext, czVetPass: czVetPass, czTreeSheet: czTreeSheet, cafeOpen: cafeOpen, cafeEnd: cafeEnd, cafeClose: cafeClose, get cafe() { return cafe; }, czSouvSheet: czSouvSheet, souvBuy: souvBuy, czDiarySheet: czDiarySheet, czFridge: czFridge, czTP: czTP, czCow: czCow, czTripTreat: czTripTreat, petIsSenior: petIsSenior, pawAdd: pawAdd, petCatSVG: petCatSVG, PET_BREED: PET_BREED, PET_BREEDS: PET_BREEDS, czPlacesSheet: czPlacesSheet, atticDay: atticDay, atticSearch: atticSearch, atticMousePeek: atticMousePeek, beachDay: beachDay, beachShells: beachShells, beachShellTap: beachShellTap, czParty: czParty, czEventClaim: czEventClaim, czFireworkShow: czFireworkShow, visDay: visDay, visFeed: visFeed, visAdopt: visAdopt, czVisitorSheet: czVisitorSheet, czShellBook: czShellBook, czAtticBook: czAtticBook, petUseToy: petUseToy, czShopSheet: czShopSheet, G: G, petTasks: petTasks, petTask: petTask, czPlotTap: czPlotTap, gardenPlant: gardenPlant, czGoPlace: czGoPlace, czCookSheet: czCookSheet, petCook: petCook, czShowSheet: czShowSheet, petShowGo: petShowGo, petEatMeal: petEatMeal, czBug: czBug, czGroom: czGroom, czYawn: czYawn, czLoveBlink: czLoveBlink, czTogether: czTogether, czBellyTap: czBellyTap, uniqueCards: uniqueCards, skinCount: skinCount, permMult: permMult, UPGRADES: UPGRADES, upAvail: upAvail, permMult: permMult, kittenMult: kittenMult, catSVG: catSVG, SKIN_BY_ID: SKIN_BY_ID, B: B, PUP: PUP, STAR: STAR
   }
 };
 })();
