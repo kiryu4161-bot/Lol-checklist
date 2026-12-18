@@ -299,7 +299,7 @@ const SPECIAL = [
     flavor: 'Für die Katzen, die nicht in den ersten Koffer gepasst haben.', req: () => S.expDone >= 3 },
   { id: 'mo2', cost: 5e9, icon: '📡', name: 'Mäuse-Satellit', desc: 'Gefangene Mäuse bringen dreimal so viel.',
     flavor: 'Überwacht jede Maus der Welt. Die Mäuse finden das übergriffig.', req: () => S.mice >= 15 },
-  { id: 'ar2', cost: 1e10, icon: '🏆', name: 'Highscore-Wand', desc: 'Rekord-Boni aus der Spielhalle zählen doppelt (bis 50 % pro Spiel).',
+  { id: 'ar2', cost: 1e10, icon: '🏆', name: 'Highscore-Wand', desc: 'Rekord-Boni aus der Spielhalle zählen doppelt (bis 20 % pro Spiel).',
     flavor: 'Eingerahmt, beleuchtet und regelmäßig angehimmelt.', req: () => arcadePlays() >= 15 },
   { id: 'ex3', cost: 5e10, icon: '🥪', name: 'Reiseproviant', desc: 'Expeditionen bringen 50 % mehr Fische.',
     flavor: 'Eine reisende Katze ist eine hungrige Katze.', req: () => S.expDone >= 10 },
@@ -347,7 +347,7 @@ const PUP = [
   { id: 'p25', cost: 250, icon: '🥗', name: 'Gurkensalat', desc: 'Entsorgte Gurken bringen zehnmal so viel.' },
   { id: 'p26', cost: 300, icon: '💰', name: 'Startkapital', desc: 'Starte jede neue Runde mit 1 Mio. Fischen.' },
   { id: 'p27', cost: 400, icon: '🦾', name: 'Robo-Pfote 2.0', desc: 'Die Robo-Pfote streichelt fünfmal pro Sekunde.' },
-  { id: 'p28', cost: 500, icon: '💗', name: 'Starke Leben', desc: 'Jedes Leben bringt +3 % statt +2 % Produktion.' },
+  { id: 'p28', cost: 500, icon: '💗', name: 'Starke Leben', desc: 'Jedes Leben bringt +1,5 % statt +1 % Produktion.' },
   { id: 'p29', cost: 750, icon: '🏢', name: 'Katzen-Konzern', desc: '+100 % Produktion.' },
   { id: 'p17', cost: 999, icon: '💎', name: 'Das neunte Leben', desc: '+100 % Produktion. Mehr Leben geht nicht. Oder?' },
   { id: 'p31', cost: 1500, icon: '🔟', name: 'Das zehnte Leben', desc: 'Doch, es geht mehr! Produktion ×3.' },
@@ -355,10 +355,10 @@ const PUP = [
   { id: 'p33', cost: 45, icon: '🏠', name: 'Katzenhaus', desc: 'Der Fabrik-Bonus aus dem Katzenzimmer ist 50 % stärker.' },
   { id: 'p34', cost: 90, icon: '🎣', name: 'Profi-Angel', desc: 'Beim Angeln gibt es doppelt so viele Katzentaler.' },
   { id: 'p35', cost: 180, icon: '🧶', name: 'Wollspinnerei', desc: 'Du bekommst 50 % mehr Wolle.' },
-  { id: 'p36', cost: 350, icon: '🏆', name: 'Rekordjagd', desc: 'Die Grenze für den Spielhallen-Rekord-Bonus steigt um 10 % pro Spiel.' },
+  { id: 'p36', cost: 350, icon: '🏆', name: 'Rekordjagd', desc: 'Die Grenze für den Spielhallen-Rekord-Bonus steigt um 5 % pro Spiel.' },
   { id: 'p37', cost: 600, icon: '🌧️', name: 'Fischregen', desc: 'Produktion ×1,5.' },
-  { id: 'p38', cost: 5000, icon: '🌟', name: 'Das elfte Leben', desc: 'Produktion ×10. Die Katzen haben aufgehört zu zählen.' },
-  { id: 'p39', cost: 12000, icon: '🐈', name: 'Katzengöttin', desc: 'Produktion ×25. Alle Fische verneigen sich.' }
+  { id: 'p38', cost: 5000, icon: '🌟', name: 'Das elfte Leben', desc: 'Produktion ×3. Die Katzen haben aufgehört zu zählen.' },
+  { id: 'p39', cost: 12000, icon: '🐈', name: 'Katzengöttin', desc: 'Produktion ×5. Alle Fische verneigen sich.' }
 ];
 const PUP_BY_ID = {};
 PUP.forEach(u => { PUP_BY_ID[u.id] = u; });
@@ -380,10 +380,10 @@ const STAR = [
   { id: 'st11', cost: 12, icon: '💞', name: 'Lebensquelle', desc: 'Leben wirken doppelt so stark.' },
   { id: 'st12', cost: 20, icon: '💥', name: 'Supernova', desc: 'Produktion ×10.' },
   { id: 'st13', cost: 50, icon: '🌌', name: 'Die unendliche Katze', desc: 'Produktion ×100. Das Universum ist offiziell eine Katzenfabrik.' },
-  { id: 'st14', cost: 80, icon: '🏠', name: 'Sternenkätzchen', desc: 'Der Fabrik-Bonus aus dem Katzenzimmer ist dreimal so stark.' },
-  { id: 'st15', cost: 120, icon: '🐾', name: 'Sternenpfoten', desc: 'Klicks ×50.' },
-  { id: 'st16', cost: 200, icon: '🪐', name: 'Planetenfabrik', desc: 'Produktion ×10, Gebäude 10 % günstiger.' },
-  { id: 'st17', cost: 500, icon: '💫', name: 'Urknall', desc: 'Produktion ×1000. Alles beginnt von vorn – nur mit mehr Fisch.' }
+  { id: 'st14', cost: 80, icon: '🏠', name: 'Sternenkätzchen', desc: 'Der Fabrik-Bonus aus dem Katzenzimmer ist doppelt so stark.' },
+  { id: 'st15', cost: 120, icon: '🐾', name: 'Sternenpfoten', desc: 'Klicks ×10.' },
+  { id: 'st16', cost: 200, icon: '🪐', name: 'Planetenfabrik', desc: 'Produktion ×3, Gebäude 10 % günstiger.' },
+  { id: 'st17', cost: 500, icon: '💫', name: 'Urknall', desc: 'Produktion ×10. Alles beginnt von vorn – nur mit mehr Fisch.' }
 ];
 const STAR_BY_ID = {};
 STAR.forEach(u => { STAR_BY_ID[u.id] = u; });
@@ -1084,11 +1084,11 @@ const XT = {
    DATEN: Skin-Seltenheiten & Skins
    ================================================================ */
 const SRAR = [
-  { id: 'c', name: 'Gewöhnlich', color: '#a7b0ba', wool: 5, craft: 40, bonus: 1 },
-  { id: 'r', name: 'Selten', color: '#4fa3ff', wool: 12, craft: 100, bonus: 2 },
-  { id: 'e', name: 'Episch', color: '#b06bff', wool: 30, craft: 260, bonus: 4 },
-  { id: 'l', name: 'Legendär', color: '#ffc44d', wool: 75, craft: 650, bonus: 8 },
-  { id: 'u', name: 'Ultimate', color: '#ff5fa2', wool: 200, craft: 1600, bonus: 15 }
+  { id: 'c', name: 'Gewöhnlich', color: '#a7b0ba', wool: 5, craft: 40, bonus: 0.5 },
+  { id: 'r', name: 'Selten', color: '#4fa3ff', wool: 12, craft: 100, bonus: 1 },
+  { id: 'e', name: 'Episch', color: '#b06bff', wool: 30, craft: 260, bonus: 2 },
+  { id: 'l', name: 'Legendär', color: '#ffc44d', wool: 75, craft: 650, bonus: 4 },
+  { id: 'u', name: 'Ultimate', color: '#ff5fa2', wool: 200, craft: 1600, bonus: 8 }
 ];
 const SRAR_BY_ID = {};
 SRAR.forEach(r => { SRAR_BY_ID[r.id] = r; });
@@ -1531,7 +1531,7 @@ const NEWS = [
   ['Tipp: Lass keine Gurke liegen. Die Katzen erschrecken sich furchtbar.', () => S.allTime > 2e4 && S.cukes < 3],
   ['Tipp: Expeditionen laufen weiter, auch wenn du die Seite schließt.', () => !!S.up.ex1],
   ['Tipp: Jeden Tag wartet ein voller Futternapf auf dich.', () => S.bestStreak < 3],
-  ['Tipp: Ab einer Milliarde Fische kannst du wiedergeboren werden – mit dauerhaften Boni.', () => S.allTime > 1e8 && S.ascensions === 0]
+  ['Tipp: Ab drei Milliarden Fischen kannst du wiedergeboren werden – mit dauerhaften Boni.', () => S.allTime > 3e8 && S.ascensions === 0]
 ];
 
 const BUILD_NEWS = [
@@ -2151,13 +2151,13 @@ function cardBonus(type) {
     CARDS.forEach(c => {
       const lv = Math.min(5, S.cards[c.id] || 0);
       if (!lv) return;
-      const add = c.v * lv;
+      const add = c.v * lv * (c.b === 'prod' || c.b === 'click' || c.b === 'all' ? 0.5 : 1);
       if (c.b === 'all') {
         cardCache.prod = (cardCache.prod || 0) + add;
         cardCache.click = (cardCache.click || 0) + add;
       } else cardCache[c.b] = (cardCache[c.b] || 0) + add;
     });
-    if (uniqueCards() >= CARDS.length) cardCache.prod = (cardCache.prod || 0) + 25;
+    if (uniqueCards() >= CARDS.length) cardCache.prod = (cardCache.prod || 0) + 15;
   }
   return cardCache[type] || 0;
 }
@@ -2185,8 +2185,8 @@ function arcRec(id) { return S.arc[id] || (S.arc[id] = { plays: 0, best: 0, fish
 function arcPlays(id) { return S.arc[id] ? S.arc[id].plays : 0; }
 function arcBest(id) { return S.arc[id] ? S.arc[id].best : 0; }
 function arcadePlays() { let n = 0; GAMES.forEach(g => { n += arcPlays(g.id); }); return n; }
-function recordCap() { return (S.up.ar2 ? 50 : 25) + (S.pUp.p36 ? 10 : 0); }
-function recordBonus(id) { return Math.min(recordCap(), arcBest(id) / (S.up.ar2 ? 20 : 40)); }
+function recordCap() { return (S.up.ar2 ? 20 : 10) + (S.pUp.p36 ? 5 : 0); }
+function recordBonus(id) { return Math.min(recordCap(), arcBest(id) / (S.up.ar2 ? 50 : 100)); }
 function arcadeBonusPct() { let s = 0; GAMES.forEach(g => { s += recordBonus(g.id); }); return s; }
 function arcadeMult() {
   return (1 + (S.up.ar1 ? 0.25 : 0) + (S.pUp.p18 ? 0.5 : 0) + cardBonus('arcade') / 100) * (S.sUp.st3 ? 2 : 1);
@@ -2222,13 +2222,13 @@ function kittenMult() {
   KIT.forEach((k, j) => { if (S.up['k' + j]) m *= 1 + ml * k[3]; });
   return m;
 }
-function lifeStep() { return (S.pUp.p28 ? 0.03 : 0.02) * (S.sUp.st11 ? 2 : 1); }
+function lifeStep() { return (S.pUp.p28 ? 0.015 : 0.01) * (S.sUp.st11 ? 2 : 1); }
 function starMult() {
-  return (1 + 0.1 * S.starsEarned) * (S.sUp.st1 ? 2 : 1) * (S.sUp.st12 ? 10 : 1) * (S.sUp.st13 ? 100 : 1) * (S.sUp.st16 ? 10 : 1) * (S.sUp.st17 ? 1000 : 1);
+  return (1 + 0.1 * S.starsEarned) * (S.sUp.st1 ? 2 : 1) * (S.sUp.st12 ? 10 : 1) * (S.sUp.st13 ? 100 : 1) * (S.sUp.st16 ? 3 : 1) * (S.sUp.st17 ? 10 : 1);
 }
 function permMult() {
   return (1 + lifeStep() * S.livesEarned) * (S.pUp.p6 ? 1.1 : 1) * (S.pUp.p9 ? 1.25 : 1) * (S.pUp.p17 ? 2 : 1) *
-    (S.pUp.p29 ? 2 : 1) * (S.pUp.p31 ? 3 : 1) * (S.pUp.p32 ? 5 : 1) * (S.pUp.p37 ? 1.5 : 1) * (S.pUp.p38 ? 10 : 1) * (S.pUp.p39 ? 25 : 1) *
+    (S.pUp.p29 ? 2 : 1) * (S.pUp.p31 ? 3 : 1) * (S.pUp.p32 ? 5 : 1) * (S.pUp.p37 ? 1.5 : 1) * (S.pUp.p38 ? 3 : 1) * (S.pUp.p39 ? 5 : 1) *
     (1 + cardBonus('prod') / 100) * (1 + skinBonusPct() / 100) * (1 + arcadeBonusPct() / 100) * starMult() * petMult();
 }
 function cpsBase() {
@@ -2264,7 +2264,7 @@ function clickBase() {
   CLICK_UP.forEach((_, k) => { if (S.up['c' + k]) base *= 2; });
   if (S.pUp.p4) base *= 2;
   if (S.sUp.st6) base *= 5;
-  if (S.sUp.st15) base *= 50;
+  if (S.sUp.st15) base *= 10;
   base *= 1 + cardBonus('click') / 100;
   if (curSkin().r === 'u') base *= 1.5;              // Ultimate-Skins: +50 % Klickstärke
   let pct = 0;
@@ -2310,7 +2310,8 @@ function advance(dt) {
   earn(g);
   return g;
 }
-function prestigeFor(all) { return Math.floor(Math.cbrt(all / 1e9)); }
+const LIFE_BASE = 3e9;
+function prestigeFor(all) { return Math.floor(Math.cbrt(all / LIFE_BASE)); }
 function pendingLives() { return Math.max(0, prestigeFor(S.allTime) - S.livesEarned); }
 function starsFor(lives) { return Math.floor(Math.sqrt(lives / 40)); }
 function pendingStars() { return starsFor(S.livesEarned + pendingLives()); }
@@ -3098,7 +3099,7 @@ function injectCss() {
   if (document.getElementById('cc-style')) return;
   const st = document.createElement('style');
   st.id = 'cc-style';
-  st.textContent = CSS + CSS_SKINS + CSS_UI + CSS_PET + CSS_PET_ROOM + CSS_PET_TOYS + CSS_PET_FAMILY + CSS_PET_FISH + CSS_PET_PHOTO;
+  st.textContent = CSS + CSS_SKINS + CSS_UI + CSS_PET + CSS_PET_ROOM + CSS_PET_TOYS + CSS_PET_FAMILY + CSS_PET_FISH + CSS_PET_PHOTO + CSS_PET_POSES + CSS_PET_LIFE + CSS_PET_MORE + CSS_PET_CONTENT + CSS_PET_PLACES;
   document.head.appendChild(st);
 }
 
@@ -3169,7 +3170,7 @@ function buildDom(root) {
     '<div class="cc-panel" id="cc-p-ach"></div>' +
     '<div class="cc-panel" id="cc-p-prestige">' +
       '<div class="cc-sec">Neun Leben</div>' +
-      '<div class="cc-text">Eine Katze hat neun Leben. Bei der <b>Wiedergeburt</b> startest du neu – aber jedes Leben gibt dir dauerhaft <b>+2 % Produktion</b> und Punkte für mächtige Dauer-Upgrades. Erfolge, Karten, Skins, Katzentaler und Leben bleiben erhalten.</div>' +
+      '<div class="cc-text">Eine Katze hat neun Leben. Bei der <b>Wiedergeburt</b> startest du neu – aber jedes Leben gibt dir dauerhaft <b>+1 % Produktion</b> und Punkte für mächtige Dauer-Upgrades. Erfolge, Karten, Skins, Katzentaler und Leben bleiben erhalten.</div>' +
       '<div class="cc-kv" id="cc-pkv"></div>' +
       '<div style="margin-top:12px"><button class="cc-btn pink" id="cc-rebirth" data-act="rebirth">🌟 Wiedergeburt</button></div>' +
       '<div class="cc-sec">Dauer-Upgrades <span id="cc-pleft"></span></div>' +
@@ -3393,6 +3394,7 @@ function sfx(k) {
     else if (k === 'hop') tone(520, 1040, 0.12, 'sine', 0.045);
     else if (k === 'swish') tone(900, 300, 0.12, 'sine', 0.035);
     else if (k === 'pop') { tone(700 + Math.random() * 300, 1400, 0.07, 'sine', 0.045); }
+    else if (k === 'hop') { tone(380, 760, 0.12, 'sine', 0.04); tone(760, 420, 0.1, 'sine', 0.03, 0.75); }
     else if (k === 'fish') tone(1200 + Math.random() * 200, 1800, 0.06, 'sine', 0.03);
     else if (k === 'hit') { tone(180, 60, 0.35, 'sawtooth', 0.05); tone(120, 50, 0.4, 'square', 0.03, 0.05); }
     else if (k === 'power') [523, 784, 1047, 1568].forEach((f, i) => tone(f, 0, 0.12, 'square', 0.025, i * 0.05));
@@ -3760,7 +3762,7 @@ function achInfo(id, btn) {
    ================================================================ */
 function updatePrestige() {
   const p = pendingLives();
-  const nextNeed = 1e9 * Math.pow(S.livesEarned + p + 1, 3);
+  const nextNeed = LIFE_BASE * Math.pow(S.livesEarned + p + 1, 3);
   const kv = [
     ['Freie Leben', fmt(S.lives)],
     ['Leben insgesamt', fmt(S.livesEarned) + '  (+' + fmt(S.livesEarned * lifeStep() * 100) + ' % Produktion)'],
@@ -4043,7 +4045,7 @@ function renderWard(force) {
     rarTag(sk.r) + '<p>' + esc(sk.d) + '</p></div></div>';
   h += '<div class="cc-bonuslist"><span class="cc-pill">🎨 ' + skinCount() + ' / ' + SKINS.length + ' Skins</span><span class="cc-pill">📈 +' + skinBonusPct() + ' % Produktion</span>' +
     '<span class="cc-pill">🧶 ' + fmt(S.wool) + ' Wollreste</span></div>';
-  h += '<div class="cc-text">Neue Skins gibt es in <b>Packs</b>, für Meilensteine und hinter geheimen Easter Eggs. Jeder Skin erhöht dauerhaft die Produktion (gewöhnlich +1 %, selten +2 %, episch +4 %, legendär +8 %, Ultimate +15 %). ' +
+  h += '<div class="cc-text">Neue Skins gibt es in <b>Packs</b>, für Meilensteine und hinter geheimen Easter Eggs. Jeder Skin erhöht dauerhaft die Produktion (gewöhnlich +0,5 %, selten +1 %, episch +2 %, legendär +4 %, Ultimate +8 %). ' +
     '<b>Ultimate-Skins</b> geben beim Tragen zusätzlich +50 % Klickstärke, verwandeln die Bühne und entwickeln sich bei Combo 25 und 50 weiter!</div>';
   const F = [['all', 'Alle'], ['c', 'Gewöhnlich'], ['r', 'Selten'], ['e', 'Episch'], ['l', 'Legendär'], ['u', 'Ultimate'], ['x', 'Besondere']];
   h += '<div class="cc-chips">' + F.map(f => '<button class="cc-chip' + (wardFilter === f[0] ? ' on' : '') + '" data-act="wfilter" data-v="' + f[0] + '">' + f[1] + '</button>').join('') + '</div>';
@@ -4070,7 +4072,7 @@ function skinInfo(id) {
   let html = '<div class="cc-skprev' + (secret ? ' secret' : '') + (s.r === 'u' ? ' ult' : '') + '" style="--rc:' + r.color + '">' +
     (secret ? '<img src="' + skinImg(id) + '" alt="">' : catSVG(s, { uid: 'pv' + (++skinUid) })) + '</div>' +
     (s.r === 'u' && !secret ? '<div class="cc-evochips"><button class="cc-chip on" data-m="evo0">Normal</button><button class="cc-chip" data-m="evo1">Combo 25</button><button class="cc-chip" data-m="evo2">Combo 50</button></div>' : '') +
-    '<h3>' + (secret ? 'Geheimer Skin' : esc(s.name)) + '</h3><p>' + rarTag(s.r) + ' <small>+' + r.bonus + ' % Produktion' + (s.r === 'u' ? ' · +50 % Klicks beim Tragen' : '') + '</small></p>' +
+    '<h3>' + (secret ? 'Geheimer Skin' : esc(s.name)) + '</h3><p>' + rarTag(s.r) + ' <small>+' + loc(r.bonus, 0, 1) + ' % Produktion' + (s.r === 'u' ? ' · +50 % Klicks beim Tragen' : '') + '</small></p>' +
     '<p>' + esc(secret ? s.hint : s.d) + '</p>' + (own ? '' : '<p><small>🔒 Noch nicht in deiner Sammlung. ' + esc(skinSrcText(s)) + '</small></p>');
   let btns = '<button class="cc-btn" data-m="close">Schließen</button>';
   if (own && S.skin !== id) btns += '<button class="cc-btn pink" data-m="wear">Anziehen</button>';
@@ -6428,7 +6430,7 @@ GAME_IMPL.memo = function (api) {
       const [a, b] = open;
       if (a.id === b.id) {
         combo++; bestCombo = Math.max(bestCombo, combo); matches++;
-        const gain = 20 * Math.min(5, combo);
+        const gain = 12 * Math.min(5, combo);
         score += gain;
         setTimeout(() => { a.done = b.done = true; a.pop = b.pop = 1; burst(a.x + a.w / 2, a.y + a.h / 2, 12); burst(b.x + b.w / 2, b.y + b.h / 2, 12); api.sfx(combo >= 3 ? 'power' : 'coin'); open = []; hud();
           if (cards.every(k => k.done)) roundClear(); }, 380);
@@ -6441,7 +6443,7 @@ GAME_IMPL.memo = function (api) {
     }
   }
   function roundClear() {
-    const bonus = Math.ceil(timeLeft) * 3;
+    const bonus = Math.ceil(timeLeft) * 2;
     score += bonus;
     banner = { txt: round < 2 ? 'Runde ' + (round + 1) + ' geschafft!' : 'Alle Runden geschafft!', sub: '+' + bonus + ' Zeitbonus', t: 0 };
     api.sfx('record');
@@ -7678,7 +7680,8 @@ function petHead(b, u, r, o) {
   const Y = 146;
   const pupW = mood === 'happy' ? 9 : mood === 'shock' ? 3.2 : mood === 'sad' || mood === 'disgust' ? 5 : 6.5;
   const pupH = mood === 'shock' ? 4 : 15;
-  const lid = mood === 'sad' ? { ly: -4, t: 6 } : mood === 'disgust' ? { ly: 0, t: -6 } : mood === 'bleh' ? { ly: -3, t: 0 } : null;
+  const lid = mood === 'sad' ? { ly: -4, t: 6 } : mood === 'disgust' ? { ly: 0, t: -6 } : mood === 'bleh' ? { ly: -3, t: 0 } : mood === 'sleepy' ? { ly: 4, t: 2 } : null;
+  const shut = mood === 'yawn' || mood === 'love' || mood === 'lick';
   const eye = (cx, grad, flip, pdx, ps) => {
     let top = null, bot = mood === 'disgust';
     if (lid) {
@@ -7691,16 +7694,20 @@ function petHead(b, u, r, o) {
     if (top) e += '<clipPath id="' + cid + '"><path d="' + top + 'L' + (cx + 28) + ' ' + (bot ? Y + 13 + botC : (Y + 30) + 'L' + (cx - 28) + ' ' + (Y + 30)) + 'Z"/></clipPath><g clip-path="url(#' + cid + ')">';
     e += '<path d="M' + (cx - 25) + ' ' + Y + 'C' + (cx - 18) + ' ' + (Y - 22) + ' ' + (cx + 18) + ' ' + (Y - 22) + ' ' + (cx + 25) + ' ' + Y + 'C' + (cx + 18) + ' ' + (Y + 20) + ' ' + (cx - 18) + ' ' + (Y + 20) + ' ' + (cx - 25) + ' ' + Y + 'Z" fill="#1c1410"/>' +
       '<ellipse cx="' + cx + '" cy="' + (Y + 1) + '" rx="20" ry="17" fill="url(#' + grad + ')"/>' +
-      '<ellipse class="cz-pupil" cx="' + (cx + pdx) + '" cy="' + (Y + 1) + '" rx="' + (pupW * ps) + '" ry="' + (pupH * ps) + '" fill="#0d0907"/>' +
+      '<g class="cz-look"><ellipse class="cz-pupil" cx="' + (cx + pdx) + '" cy="' + (Y + 1) + '" rx="' + (pupW * ps) + '" ry="' + (pupH * ps) + '" fill="#0d0907"/>' +
       '<ellipse cx="' + cx + '" cy="' + (Y + 10) + '" rx="13" ry="5" fill="#fff" opacity=".16"/><ellipse cx="' + (cx - 7) + '" cy="' + (Y - (top ? 1 : 7)) + '" rx="6" ry="5" fill="#fff" opacity=".95"/><circle cx="' + (cx - 12) + '" cy="' + (Y + (top ? 3 : -1)) + '" r="1.8" fill="#fff" opacity=".9"/><circle cx="' + (cx + 8) + '" cy="' + (Y + 7) + '" r="2.4" fill="#fff" opacity=".8"/>' +
-      '<path d="M' + (cx - 26) + ' ' + (Y + 1) + 'C' + (cx - 18) + ' ' + (Y - 23) + ' ' + (cx + 18) + ' ' + (Y - 23) + ' ' + (cx + 26) + ' ' + (Y + 1) + '" fill="none" stroke="#1c1410" stroke-width="3" stroke-linecap="round"/>';
+      '</g><path d="M' + (cx - 26) + ' ' + (Y + 1) + 'C' + (cx - 18) + ' ' + (Y - 23) + ' ' + (cx + 18) + ' ' + (Y - 23) + ' ' + (cx + 26) + ' ' + (Y + 1) + '" fill="none" stroke="#1c1410" stroke-width="3" stroke-linecap="round"/>';
     if (top) e += '</g><path d="' + top.replace('M' + (cx - 28), 'M' + (cx - 26)) + '" fill="none" stroke="#1c1410" stroke-width="3.2" stroke-linecap="round"/>';
     if (bot) e += '<path d="M' + (cx + 22) + ' ' + (Y + 11) + 'C' + (cx + 10) + ' ' + (Y + 6.5) + ' ' + (cx - 10) + ' ' + (Y + 6.5) + ' ' + (cx - 22) + ' ' + (Y + 11) + '" fill="none" stroke="#1c1410" stroke-width="2" opacity=".7"/>';
     return e + '</g>';
   };
   const goofy = mood === 'goofy';
   const eyeS = o.eyeS || 1.08;
-  s += '<g class="cz-eyes" style="transform-origin:200px ' + Y + 'px">' + eye(160, u + 'ir', false, goofy ? 9 : 0, goofy ? 0.8 : 1) + eye(240, b.odd ? u + 'ir2' : u + 'ir', true, goofy ? -6 : 0, goofy ? 1.25 : 1) + '</g>';
+  if (shut) {
+    // geschlossene Augen: Gähnen = zusammengekniffen, Liebe/Putzen = zufriedene Bögen
+    s += mood === 'yawn' ? '<path d="M136 140l22 8-22 8M264 140l-22 8 22 8" fill="none" stroke="#1c1410" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'
+      : '<path d="M136 152q24-18 48 0M216 152q24-18 48 0" fill="none" stroke="#1c1410" stroke-width="4" stroke-linecap="round"/><path d="M140 150l-6 4M260 150l6 4" stroke="#1c1410" stroke-width="2.5" stroke-linecap="round"/>';
+  } else s += '<g class="cz-eyes" style="transform-origin:200px ' + Y + 'px">' + eye(160, u + 'ir', false, goofy ? 9 : 0, goofy ? 0.8 : 1) + eye(240, b.odd ? u + 'ir2' : u + 'ir', true, goofy ? -6 : 0, goofy ? 1.25 : 1) + '</g>';
   s += '<g class="cz-closed" opacity="0"><path d="M136 148q24 14 48 0M216 148q24 14 48 0" fill="none" stroke="#1c1410" stroke-width="3.5" stroke-linecap="round"/></g>';
   if (mood === 'disgust') s += '<path d="M146 112l24 8M254 112l-24 8" stroke="' + (b.isDark || tux ? '#a89a9c' : D) + '" stroke-width="4" stroke-linecap="round" opacity=".55"/>';
   // Nase & Mund
@@ -7708,11 +7715,13 @@ function petHead(b, u, r, o) {
   const ink = 'stroke="#3a2420" stroke-width="2.4" stroke-linecap="round" fill="none"';
   if (mood === 'hungry') s += '<path d="M200 188v6M186 198q14 16 28 0q-14 6-28 0Z" fill="#c45a6a" stroke="#3a2420" stroke-width="2.2" stroke-linejoin="round"/>';
   else if (mood === 'disgust') s += '<path d="M200 188v6M182 204q6-8 12-2t12 0t12-6" ' + ink + '/><path d="M207 203Q212 214 218 206Z" fill="url(#' + u + 'to)" opacity=".9"/>';
+  else if (mood === 'yawn') s += '<path d="M200 186v4" ' + ink + '/><path d="M178 196Q200 186 222 196Q226 236 200 244Q174 236 178 196Z" fill="#7a2a36" stroke="#3a2420" stroke-width="2.4"/><path d="M186 230Q200 220 214 230Q206 242 200 242Q194 242 186 230Z" fill="url(#' + u + 'to)"/><path d="M184 198l3 7 3-6M216 198l-3 7-3-6" fill="#fff"/>';
+  else if (mood === 'lick') s += '<path d="M200 188v6M190 196q10 6 20 0" ' + ink + '/><path d="M194 198C193 210 198 216 204 214C208 212 208 204 206 198Z" fill="url(#' + u + 'to)" stroke="#c45a6a" stroke-width="1.4"/>';
   else if (mood === 'shock') s += '<path d="M200 188v5" ' + ink + '/><ellipse cx="200" cy="203" rx="6" ry="8" fill="#3a2420"/><ellipse cx="200" cy="206" rx="4" ry="3.5" fill="#c45a6a"/>';
   else if (mood === 'bleh') s += '<path d="M200 188v6" ' + ink + '/><path d="M184 198q16 10 32 0" fill="#3a2420" stroke="#3a2420" stroke-width="2.4" stroke-linejoin="round"/>' +
     '<g class="cz-tongue" style="transform-origin:200px 200px"><path d="M188 200C186 222 192 236 200 236C208 236 214 222 212 200Z" fill="url(#' + u + 'to)" stroke="#c45a6a" stroke-width="1.6"/><path d="M200 204v22" stroke="#c45a6a" stroke-width="1.6" stroke-linecap="round" opacity=".7"/><ellipse cx="194" cy="214" rx="2.4" ry="5" fill="#fff" opacity=".45"/></g>';
   else s += '<path d="M200 188v7M200 195q-8 8-16 2M200 195q8 8 16 2" ' + ink + '/>' + (goofy ? '<path d="M206 199C206 210 214 214 219 208C222 204 220 199 216 198Z" fill="url(#' + u + 'to)" stroke="#c45a6a" stroke-width="1.4"/>' : '');
-  const blush = mood === 'happy' || goofy || mood === 'bleh' ? 0.4 : mood === 'shock' || mood === 'disgust' ? 0 : 0.22;
+  const blush = mood === 'love' ? 0.6 : mood === 'happy' || goofy || mood === 'bleh' || mood === 'lick' ? 0.4 : mood === 'shock' || mood === 'disgust' ? 0 : 0.22;
   if (blush) s += '<ellipse cx="148" cy="182" rx="15" ry="8" fill="#ff8fa0" opacity="' + blush + '" filter="url(#' + u + 's)"/><ellipse cx="252" cy="182" rx="15" ry="8" fill="#ff8fa0" opacity="' + blush + '" filter="url(#' + u + 's)"/>';
   const wc = b.isDark || tux ? '#e8e2dc' : '#ffffff';
   s += '<g stroke="' + wc + '" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".85"><path d="M172 190q-44-8-80-2M172 196q-42 2-78 12M174 202q-36 10-66 28M228 190q44-8 80-2M228 196q42 2 78 12M226 202q36 10 66 28"/></g>';
@@ -7844,6 +7853,84 @@ function petSleepSVG(b, o) {
 }
 
 /* ================================================================
+   KATZENZIMMER: Weitere Posen – Sphinx (liegend) und Bauch-oben
+   ================================================================ */
+function petPatClip(b, u, D, L, clipId, cx, cy, rx, ry) {
+  let s = '<g filter="url(#' + u + 'f)"><g clip-path="url(#' + clipId + ')">';
+  if (b.pat === 'tabby') { s += '<g stroke="' + D + '" stroke-width="11" stroke-linecap="round" fill="none" opacity=".5" filter="url(#' + u + 's)">'; for (let k = -3; k <= 3; k++) s += '<path d="M' + (cx + k * rx * 0.28) + ' ' + (cy - ry) + 'q' + (k * 4) + ' ' + ry + ' 0 ' + (ry * 2) + '"/>'; s += '</g>'; }
+  if (b.pat === 'calico') s += '<g filter="url(#' + u + 's)"><ellipse cx="' + (cx - rx * 0.45) + '" cy="' + (cy - ry * 0.2) + '" rx="' + rx * 0.38 + '" ry="' + ry * 0.55 + '" fill="#d98a44"/><ellipse cx="' + (cx + rx * 0.5) + '" cy="' + (cy + ry * 0.1) + '" rx="' + rx * 0.32 + '" ry="' + ry * 0.5 + '" fill="#3a3234"/></g>';
+  if (b.pat === 'points') s += '<ellipse cx="' + (cx + rx * 0.7) + '" cy="' + cy + '" rx="' + rx * 0.5 + '" ry="' + ry + '" fill="' + D + '" opacity=".3" filter="url(#' + u + 'b)"/>';
+  s += furStrokes(petRand(13), cx, cy, rx * 0.92, ry * 0.85, 150, D, 0.16, 9) + furStrokes(petRand(14), cx, cy, rx * 0.92, ry * 0.85, 90, L, 0.2, 8);
+  return s + '</g></g>';
+}
+/* Sphinx: liegt flach, Vorderpfoten nach vorn gestreckt */
+function petSphinxSVG(b, o) {
+  o = o || {};
+  const u = 'px' + (++petUid), age = o.age === undefined ? 1 : o.age;
+  const headS = 1.1 - age * 0.14, bodyS = 0.86 + age * 0.14;
+  const B = b.base, L = b.light, D = b.dark, Mi = b.mid, pts = b.pat === 'points', tux = b.pat === 'tux';
+  const body = 'M58 404C54 336 112 286 200 286C288 286 346 336 342 404Z';
+  let s = '<svg class="cz-cat" viewBox="0 0 400 420" xmlns="http://www.w3.org/2000/svg">' + petDefs(b, u, '<clipPath id="' + u + 'cl"><path d="' + body + '"/></clipPath>');
+  s += '<ellipse cx="200" cy="404" rx="160" ry="16" fill="#5a3a24" opacity=".22" filter="url(#' + u + 'b)"/>';
+  s += '<g class="cz-breath" style="transform-origin:200px 404px"><g style="transform:scale(' + bodyS + ');transform-origin:200px 404px">';
+  const tc = pts ? D : B;
+  s += '<g class="cz-tail" style="transform-origin:330px 390px"><path d="M330 392C368 392 384 360 372 330" fill="none" stroke="' + Mi + '" stroke-width="28" stroke-linecap="round" filter="url(#' + u + 'f)"/><path d="M330 392C368 392 384 360 372 330" fill="none" stroke="' + tc + '" stroke-width="22" stroke-linecap="round"/></g>';
+  s += '<path d="' + body + '" fill="url(#' + u + 'bd)" filter="url(#' + u + 'f)"/>';
+  s += petPatClip(b, u, D, L, u + 'cl', 200, 345, 140, 60);
+  // Vorderpfoten nach vorn
+  const leg = tux ? '#f7f5f2' : (pts ? D : B), paw = tux ? '#ffffff' : (pts ? D : L);
+  s += '<g filter="url(#' + u + 'f)"><path d="M132 360C126 380 130 400 150 410L186 410C190 392 184 370 170 356Z" fill="' + leg + '"/><path d="M268 360C274 380 270 400 250 410L214 410C210 392 216 370 230 356Z" fill="' + leg + '"/>' +
+    '<ellipse cx="160" cy="408" rx="28" ry="12" fill="' + paw + '"/><ellipse cx="240" cy="408" rx="28" ry="12" fill="' + paw + '"/></g>';
+  s += '<path d="M150 412v-6M160 413v-7M170 412v-6M230 412v-6M240 413v-7M250 412v-6" stroke="' + Mi + '" stroke-width="1.6" stroke-linecap="round" opacity=".55"/>';
+  s += '</g>';
+  s += '<g style="transform:translateY(' + (118 + (1 - age) * 8) + 'px)">' + petHead(b, u, petRand(7), { mood: o.mood, acc: o.acc, headS: headS, eyeS: 1.06 + (1 - age) * 0.1 }) + '</g>';
+  return s + '</g></svg>';
+}
+/* Auf dem Rücken liegend, Bauch nach oben, Pfötchen in der Luft */
+function petBellySVG(b, o) {
+  o = o || {};
+  const u = 'pb' + (++petUid);
+  const B = b.base, L = b.light, D = b.dark, Mi = b.mid, pts = b.pat === 'points', tux = b.pat === 'tux';
+  const paw = tux ? '#ffffff' : (pts ? D : L), leg = tux ? '#f7f5f2' : (pts ? D : B);
+  let s = '<svg class="cz-cat" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">' + petDefs(b, u, '<clipPath id="' + u + 'cl"><ellipse cx="230" cy="196" rx="124" ry="62"/></clipPath>');
+  s += '<ellipse cx="220" cy="270" rx="170" ry="16" fill="#5a3a24" opacity=".22" filter="url(#' + u + 'b)"/>';
+  s += '<g class="cz-sleepbreath" style="transform-origin:220px 260px">';
+  // Schwanz
+  const tc = pts ? D : B;
+  s += '<g class="cz-tail" style="transform-origin:350px 210px"><path d="M346 214C376 220 392 244 384 262" fill="none" stroke="' + Mi + '" stroke-width="26" stroke-linecap="round" filter="url(#' + u + 'f)"/><path d="M346 214C376 220 392 244 384 262" fill="none" stroke="' + tc + '" stroke-width="20" stroke-linecap="round"/></g>';
+  // Beine nach oben (hinter dem Körper beginnend)
+  const legUp = (x, lean, cls) => '<g class="' + cls + '" style="transform-origin:' + x + 'px 160px"><path d="M' + (x - 14) + ' 170C' + (x - 16 + lean) + ' 130 ' + (x - 8 + lean) + ' 108 ' + (x + lean) + ' 100C' + (x + 10 + lean) + ' 108 ' + (x + 16 + lean) + ' 130 ' + (x + 14) + ' 170Z" fill="' + leg + '" filter="url(#' + u + 'f)"/>' +
+    '<ellipse cx="' + (x + lean) + '" cy="98" rx="17" ry="13" fill="' + paw + '" filter="url(#' + u + 'f)"/><ellipse cx="' + (x + lean) + '" cy="101" rx="7" ry="5.5" fill="#f2a7b0"/>' +
+    '<circle cx="' + (x + lean - 8) + '" cy="92" r="3" fill="#f2a7b0"/><circle cx="' + (x + lean) + '" cy="89" r="3" fill="#f2a7b0"/><circle cx="' + (x + lean + 8) + '" cy="92" r="3" fill="#f2a7b0"/></g>';
+  s += legUp(176, -10, 'cz-legA') + legUp(214, 6, 'cz-legB') + legUp(290, -4, 'cz-legC') + legUp(326, 10, 'cz-legD');
+  s += '<ellipse cx="230" cy="196" rx="124" ry="62" fill="url(#' + u + 'bd)" filter="url(#' + u + 'f)"/>';
+  s += petPatClip(b, u, D, L, u + 'cl', 230, 196, 124, 62);
+  // heller, flauschiger Bauch
+  s += '<ellipse cx="242" cy="184" rx="78" ry="36" fill="' + (tux ? '#f7f5f2' : L) + '" opacity="' + (tux ? 1 : 0.9) + '" filter="url(#' + u + 'f)"/>';
+  s += '<path d="M190 184q10 6 20 0M224 178q10 6 20 0M258 184q10 6 20 0M216 196q10 6 20 0M250 198q10 6 20 0" stroke="' + Mi + '" stroke-width="1.5" fill="none" opacity=".35"/>';
+  // Kopf links, leicht verdreht
+  s += '<g transform="translate(104 186) rotate(-26) scale(.72) translate(-200 -150)">' + petHead(b, u, petRand(7), { mood: o.mood || 'love', acc: o.acc, headS: 1, eyeS: 1.08 }) + '</g>';
+  return s + '</g></svg>';
+}
+const CSS_PET_POSES = `
+.cz-catbox .cz-look{transform:translate(calc(var(--lx,0) * 6px),calc(var(--ly,0) * 4px));transition:transform .18s ease-out}
+.cz-legA,.cz-legB,.cz-legC,.cz-legD{animation:czlegs 3.4s ease-in-out infinite}
+.cz-legB{animation-delay:-.8s}.cz-legC{animation-delay:-1.7s}.cz-legD{animation-delay:-2.4s}
+@keyframes czlegs{0%,100%{transform:rotate(0)}50%{transform:rotate(5deg)}}
+.cz-catbox.kick .cz-legC,.cz-catbox.kick .cz-legD{animation:czbunny .16s ease-in-out infinite alternate}
+.cz-catbox.kick .cz-legA,.cz-catbox.kick .cz-legB{animation:czgrab .3s ease-out forwards}
+@keyframes czbunny{from{transform:rotate(-14deg) translateY(4px)}to{transform:rotate(12deg) translateY(-6px)}}
+@keyframes czgrab{to{transform:rotate(16deg) translateY(10px)}}
+.cz-catbox.groom .cz-armR{animation:czgroom 2.6s ease-in-out}
+.cz-catbox.groom .cz-head{animation:czgroomhead 2.6s ease-in-out}
+@keyframes czgroom{0%,100%{transform:rotate(0)}18%,82%{transform:rotate(168deg)}30%,54%{transform:rotate(160deg)}42%,66%{transform:rotate(172deg)}}
+@keyframes czgroomhead{0%,100%{transform:none}20%,80%{transform:rotate(-6deg) translateY(6px)}}
+.cz-catbox.stretch svg.cz-cat{animation:czstretch 2.4s ease-in-out}
+@keyframes czstretch{0%,100%{transform:none}30%,70%{transform:scale(1.08,.86) translateY(7%)}}
+.cz-catbox.lovebl .cz-head{animation:cztilt 1.6s ease-in-out}
+`;
+
+/* ================================================================
    KATZENZIMMER: ein Tamagotchi mit eigenem, gemütlichem Look
    ================================================================ */
 const PET_HOUR = 3600 * 1000;
@@ -7891,7 +7978,7 @@ function petBonusPct() {
   if (!all.length) return 0;
   const m = all.reduce((a, p) => a + petMood(p), 0) / all.length;
   const lv = all.reduce((a, p) => a + p.lvl, 0);
-  return ((m >= 85 ? 30 : m >= 70 ? 18 : m >= 50 ? 8 : 0) + Math.min(40, lv) + (all.length - 1) * 5) * (S.pUp.p33 ? 1.5 : 1) * (S.sUp.st14 ? 3 : 1);
+  return Math.round(((m >= 85 ? 15 : m >= 70 ? 10 : m >= 50 ? 5 : 0) + Math.min(20, lv * 0.5) + (all.length - 1) * 3) * (S.pUp.p33 ? 1.5 : 1) * (S.sUp.st14 ? 2 : 1));
 }
 function petMult() { return 1 + petBonusPct() / 100; }
 function petNeedsCare() {
@@ -7987,6 +8074,7 @@ function petPet() {
   if (p.pets % 5 === 0) petWishDone('pet');
   if (Math.random() < 0.08 && !cz.face) { setTimeout(() => petBleh(false), 500); }
   petCared();
+  petTask('pet');
   petFx('heart');
   czPurr();
   czHeadTilt();
@@ -8001,12 +8089,13 @@ function petBrush(dist) {
     if (g > 0) { cz.brushGain = (cz.brushGain || 0) + g; if (Math.random() < 0.25) petFx('fluff'); }
     if (cz.brushGain >= 8) { cz.brushGain = 0; petXp(2); petGain('f', 2); petFx('heart'); czPurr(); }
   }
-  if (p.c >= 99 && !cz.brushDone) { cz.brushDone = true; petWishDone('brush'); petCared(); petLog('🪮 Frisch gebürstet und flauschig wie eine Wolke.'); czSay('So weich! Danke!'); save(); }
+  if (p.c >= 99 && !cz.brushDone) { cz.brushDone = true; petTask('brush'); petWishDone('brush'); petCared(); petLog('🪮 Frisch gebürstet und flauschig wie eine Wolke.'); czSay('So weich! Danke!'); save(); }
 }
 function petClean() {
   const p = S.pet;
   if (!p || !H().litter) { czSay('Das Katzenklo ist schon blitzsauber.'); return; }
   H().litter = 0; H().litAcc = 0;
+  petTask('litter');
   petGain('c', 15);
   petXp(5);
   petCared();
@@ -8033,6 +8122,7 @@ function petBath() {
   const p = S.pet;
   if (!p || cz.busy) return;
   if (p.sleep) { czSay('Zzz …'); return; }
+  petTask('bath');
   petGain('c', 35);
   petGain('f', -20);
   p.baths = (p.baths || 0) + 1;
@@ -8058,6 +8148,7 @@ function petPlayCatch() {
   const pl = cz.play, p = S.pet;
   if (!pl) return;
   pl.catches++;
+  petTask('play');
   petGain('f', 8); petGain('e', -3);
   petXp(2);
   czPounce();
@@ -8118,7 +8209,8 @@ function petOpen() {
     document.body.appendChild(cz.el);
     cz.el.addEventListener('click', czClick);
     cz.el.addEventListener('pointerdown', czDown);
-    cz.el.addEventListener('pointermove', czParPointer);
+    cz.el.addEventListener('pointermove', e => { czParPointer(e); if (e.target.closest && e.target.closest('#cz-scene')) czLookAt(e.clientX, e.clientY); });
+    cz.el.addEventListener('pointerdown', e => { if (e.target.closest && e.target.closest('#cz-scene')) czLookAt(e.clientX, e.clientY); });
     cz.el.addEventListener('pointermove', czMove);
     cz.el.addEventListener('pointerup', () => { cz.drag = null; });
     cz.el.addEventListener('pointercancel', () => { cz.drag = null; });
@@ -8137,7 +8229,7 @@ function petClose() {
   if (cz.play) petPlayEnd();
   czSheet('');
   cz.brush = false;
-  cz.pose = 'sit'; cz.face = null; cz.goofyUntil = 0;
+  cz.pose = 'sit'; cz.face = null; cz.goofyUntil = 0; cz.spot = 'rug'; cz.place = 'room';
   cz.el.hidden = true;
   document.documentElement.classList.remove('ccx-lock', 'cz-open');
   save();
@@ -8169,10 +8261,10 @@ function czRender(force) {
   if (cz.view === 'baby') return;
   if (!p || cz.view === 'adopt2') { if (force || !cz.main.querySelector('.adopt')) czAdoptView(); return; }
   const mood = petMood(p), all = petAll(), h = H();
-  const sig = [p.name, petSeasonSig(), p.sleep, petAgeVal(p), h.litter, p.h > 60, czSkyHour() | 0, cz.busy === 'play', !!cz.brush, JSON.stringify(h.room), h.orn.length, h.deco, czAdventOpenable().length, p.wish ? p.wish.k : '', all.map(x => x.name + x.sleep + petAgeVal(x) + (petMood(x) / 35 | 0) + x.acc.hat + x.acc.neck).join(','), czPar.tilt].join('|');
+  const sig = [p.name, petSeasonSig(), p.sleep, petAgeVal(p), h.litter, p.h > 60, czSkyHour() | 0, cz.busy === 'play', !!cz.brush, JSON.stringify(h.room), h.orn.length, h.deco, czAdventOpenable().length, p.wish ? p.wish.k : '', all.map(x => x.name + x.sleep + petAgeVal(x) + (petMood(x) / 35 | 0) + x.acc.hat + x.acc.neck).join(','), czPar.tilt, cz.place, czGardenSig(), czEventSig()].join('|');
   if (force || sig !== cz.sig) {
     cz.sig = sig;
-    const L = czRoomLayers();
+    const L = czPlaceLayers();
     const bok = L.night || p.sleep ? '<i class="cz-bokeh" style="left:-4%;top:-6%;width:16%;aspect-ratio:1;background:#ffd27a"></i><i class="cz-bokeh" style="right:-3%;top:4%;width:12%;aspect-ratio:1;background:#ffb3c1;animation-delay:-3s"></i>' : '<i class="cz-bokeh" style="left:-5%;top:-8%;width:14%;aspect-ratio:1;background:#fff3c4"></i>';
     if (p.sleep) h.dreams++;
     cz.main.innerHTML =
@@ -8197,6 +8289,7 @@ function czRender(force) {
           '<div class="cz-comfy">' + (p.streak > 1 ? '<span class="cz-streak">🔥 ' + p.streak + ' Tage</span><br>' : '') + '🛋️ Gemütlichkeit ' + petComfy() + '</div></div>' +
         '<div class="cz-stats" id="cz-stats">' + czStatHtml() + '</div>' +
         (p.wish ? '<div class="cz-wish">🌟 <b>Wunsch:</b> ' + esc(p.wish.txt) + '</div>' : '') +
+        czEventsHtml() + czTasksHtml() +
         '<div class="cz-acts">' +
           '<button class="cz-act" data-cz="feedmenu"><span>🍽️</span>Füttern</button>' +
           '<button class="cz-act" data-cz="toys"' + (p.sleep ? ' disabled' : '') + '><span>🧸</span>Spielen</button>' +
@@ -8210,6 +8303,10 @@ function czRender(force) {
           '<button class="cz-act" data-cz="family"><span>🐾</span>Familie</button>' +
           '<button class="cz-act" data-cz="fish"' + (p.sleep ? ' disabled' : '') + '><span>🎣</span>Angeln</button>' +
           '<button class="cz-act" data-cz="photo"><span>📸</span>Foto</button>' +
+          '<button class="cz-act' + (czPlace() !== 'room' ? ' on' : '') + '" data-cz="places"' + (p.sleep ? ' disabled' : '') + '><span>🗺️</span>Orte</button>' +
+          '<button class="cz-act" data-cz="cookmenu"><span>👩‍🍳</span>Kochen</button>' +
+          '<button class="cz-act" data-cz="show"><span>🏆</span>Schau' + (H().showDay !== dayKey() ? ' <em>!</em>' : '') + '</button>' +
+          '<button class="cz-act" data-cz="stats"><span>📖</span>Tagebuch</button>' +
         '</div>' +
         '<div class="cz-tip">' + (czSeason() === 'xmas' && h.deco ? '🎄 Tipp den Weihnachtsbaum an, um ihn zu schmücken – unter den Geschenken wartet der Adventskalender! ' : '') + 'Tippe ' + esc(p.name) + ' zum Streicheln an. Je glücklicher deine Katzen sind, desto mehr Fische fängt deine Fabrik.</div>' +
         '<details class="cz-diary"><summary>📖 Tagebuch</summary>' + p.log.slice(0, 12).map(l => '<div><small>' + new Date(l[0]).toLocaleString('de-DE', { weekday: 'short', hour: '2-digit', minute: '2-digit' }) + '</small> ' + esc(l[1]) + '</div>').join('') + '</details>' +
@@ -8236,7 +8333,7 @@ function czAdoptView() {
     '<div class="cz-panel"><div class="cz-breeds">' + PET_BREEDS.map(x => '<button class="cz-breed' + (x.id === cz.adoptBreed ? ' on' : '') + '" data-cz="breed" data-id="' + x.id + '"><i style="background:linear-gradient(135deg,' + x.base + ' 50%,' + (x.pat === 'calico' ? '#d98a44' : x.pat === 'points' || x.pat === 'tux' ? x.dark : x.mid) + ' 50%)"></i>' + x.name + '</button>').join('') + '</div>' +
     '<label class="cz-namel">Wie soll es heißen?<input id="cz-name" maxlength="18" placeholder="z. B. Mimi, Mochi, Krümel …" value="' + esc(cz.adoptName || '') + '"></label>' +
     '<button class="cz-big" data-cz="adopt">🏡 ' + esc(b.name) + ' adoptieren' + (extra ? ' · 🪙 ' + cost : '') + '</button>' +
-    '<div class="cz-tip">Dein Kätzchen braucht Futter, Spiel, Schlaf und Pflege – auch wenn du nicht da bist, vergeht die Zeit. Es kann nicht sterben, wird aber traurig, wenn du es vergisst. Eine glückliche Katze bringt deiner Fischfabrik bis zu +70 % Fische.</div></div></div>';
+    '<div class="cz-tip">Dein Kätzchen braucht Futter, Spiel, Schlaf und Pflege – auch wenn du nicht da bist, vergeht die Zeit. Es kann nicht sterben, wird aber traurig, wenn du es vergisst. Glückliche Katzen bringen deiner Fischfabrik zusätzliche Fische.</div></div></div>';
 }
 function czSay(t, ms) {
   const el = document.getElementById('cz-bubble');
@@ -8323,7 +8420,7 @@ function czClick(e) {
     czRender(true);
     setTimeout(() => czSay('Hallo! Ich bin ' + nm + '. Hier gefällt es mir!', 3600), 300);
   }
-  else if (a === 'cat') { if (!cz.brush && cz.busy !== 'play' && !String(cz.busy).startsWith('trick')) petPet(); }
+  else if (a === 'cat') { if (S.pet && S.pet.sleep && czBellyTap()) return; if (!cz.brush && cz.busy !== 'play' && !String(cz.busy).startsWith('trick')) petPet(); }
   else if (a === 'feedmenu') czFeedSheet();
   else if (a === 'feed') { czSheet(''); petFeed(t.getAttribute('data-id')); }
   else if (a === 'sheetclose' || (a === 'sheetbg' && e.target === t)) { cz.pending = ''; czSheet(''); }
@@ -8331,7 +8428,9 @@ function czClick(e) {
   else if (a === 'ball') petPlayCatch();
   else if (a === 'brush') { cz.brush = !cz.brush; cz.brushDone = false; cz.sig = ''; czRender(true); if (cz.brush) czSay('Oh, die Bürste! *schnurrt schon vorher*'); }
   else if (a === 'litter') petClean();
-  else if (a === 'bed' || a === 'sleep') petSleepToggle();
+  else if (a === 'bed' || a === 'sleep') { if (czPlace() !== 'room' && S.pet && !S.pet.sleep) { cz.place = 'room'; cz.spot = 'rug'; } petSleepToggle(); }
+  else if (czMoreClick(a, t)) {}
+  else if (a === 'stats') { const d = document.querySelector('.cz-diary'); if (d) { d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'center' }); } }
   else if (a === 'bowl') czFeedSheet();
   else if (a === 'bath') petBath();
   else if (a === 'bleh') petBleh(true);
@@ -8932,6 +9031,7 @@ function petHomeLoad(o, legacy) {
   h.pondDay = typeof o.pondDay === 'string' ? o.pondDay : '';
   h.pondToday = Math.floor(num(o.pondToday, 0));
   h.photos = Math.floor(num(o.photos, 0));
+  petMoreLoad(h, o);
   return h;
 }
 function H() { if (!S.home) S.home = petHomeLoad(null, S.pet); return S.home; }
@@ -9035,19 +9135,25 @@ function czCurMood(p) {
   if (cz.face && now < cz.face.until) return cz.face.mood;
   if (cz.goofyUntil && now < cz.goofyUntil) return 'goofy';
   const m = petMood(p);
-  return p.h < 30 ? 'hungry' : m >= 70 ? 'happy' : m < 35 ? 'sad' : 'ok';
+  return p.h < 30 ? 'hungry' : p.e < 25 ? 'sleepy' : m >= 70 ? 'happy' : m < 35 ? 'sad' : 'ok';
 }
 function czCatHtml(p) {
-  const b = petLookOf(p), age = petAgeVal(p), acc = p.acc;
-  if (p.sleep) return czOthersHtml('bed') + '<div class="cz-catbox sleep" data-cz="cat">' + petSleepSVG(b) + '<div class="cz-zzz"><i>z</i><i>z</i><i>Z</i></div>' + czDreamHtml(p) + '</div>';
+  const b = petLookOf(p), age = petAgeVal(p), acc = czPartyAcc(p.acc);
+  if (p.sleep) {
+    if (!cz.sleepPose) cz.sleepPose = Math.random() < 0.35 ? 'belly' : 'curl';
+    return czOthersHtml('bed') + '<div class="cz-catbox sleep' + (cz.sleepPose === 'belly' ? ' belly' : '') + '" data-cz="cat">' + (cz.sleepPose === 'belly' ? petBellySVG(b, { acc: acc }) : petSleepSVG(b)) + '<div class="cz-zzz"><i>z</i><i>z</i><i>Z</i></div>' + czDreamHtml(p) + '</div>';
+  }
+  cz.sleepPose = null;
   const mood = czCurMood(p), goofy = cz.goofyUntil && petNow() < cz.goofyUntil;
   const cls = 'cz-catbox' + (cz.busy ? ' ' + cz.busy : '') + (goofy ? ' goofy' : '') + (cz.pose === 'loaf' ? ' loaf' : '') + (cz.pose === 'box' ? ' inbox' : '');
-  const svg = cz.pose === 'loaf' ? petLoafSVG(b, { mood: mood, age: age, acc: acc }) : petCatSVG(b, { mood: mood, age: age, acc: acc });
+  const svg = cz.pose === 'loaf' ? petLoafSVG(b, { mood: mood, age: age, acc: acc }) : cz.pose === 'sphinx' ? petSphinxSVG(b, { mood: mood, age: age, acc: acc }) : petCatSVG(b, { mood: mood, age: age, acc: acc });
+  const free = !cz.busy || cz.busy === 'groom' || cz.busy === 'stretch' || cz.busy === 'yawnonly' || String(cz.busy).indexOf('trick') === 0;
+  const spot = czSpotStyle(!free);
   const box = cz.pose === 'box' ? '<svg class="cz-boxfront" viewBox="0 0 400 200" preserveAspectRatio="none"><path d="M10 40L-20 0 80 30Z" fill="#d6a476"/><path d="M390 40L420 0 320 30Z" fill="#d6a476"/><rect x="10" y="36" width="380" height="164" fill="#c99668"/><path d="M10 38h380" stroke="#a8784e" stroke-width="6"/><path d="M150 110h100" stroke="#8a5e3a" stroke-width="5" opacity=".35"/><text x="200" y="160" text-anchor="middle" font-size="26" font-family="sans-serif" font-weight="800" fill="#8a5e3a" opacity=".5">IF I FITS</text></svg>' : '';
-  return czOthersHtml('bed') + '<div class="' + cls + '" data-cz="cat">' + svg + box + '</div>';
+  return czOthersHtml('bed') + '<div class="' + cls + '" data-cz="cat"' + (spot ? ' style="' + spot + '"' : '') + '>' + svg + box + '</div>';
 }
 function czCatSig(p) {
-  return [p.name, p.sleep, czCurMood(p), petAgeVal(p), p.breed, cz.busy, cz.pose, !!(cz.goofyUntil && petNow() < cz.goofyUntil), p.acc.neck, p.acc.hat, (S.pets2 || []).map(o => o.name + o.sleep + (petMood(o) / 35 | 0) + o.acc.hat + o.acc.neck).join(',')].join('|');
+  return [p.name, p.sleep, cz.sleepPose, czCurMood(p), petAgeVal(p), p.breed, cz.busy, cz.pose, !!(cz.goofyUntil && petNow() < cz.goofyUntil), p.acc.neck, p.acc.hat, !!(cz.partyUntil && petNow() < cz.partyUntil), (S.pets2 || []).map(o => o.name + o.sleep + (petMood(o) / 35 | 0) + o.acc.hat + o.acc.neck).join(',')].join('|');
 }
 function czCatUpdate(force) {
   const w = document.getElementById('cz-catwrap'), p = S.pet;
@@ -9104,6 +9210,7 @@ function petUseToy(id) {
   const re = petToyReaction(id);
   cz.pose = 'sit';
   p.toyUses++;
+  petTask('toy');
   petGain('e', -4);
   petCared();
   const known = !p.known['t:' + id];
@@ -9118,8 +9225,9 @@ function petUseToy(id) {
     save(); czRender(false);
     return;
   }
-  const dur = { feather: 3200, mouse: 3000, laser: 3600, bell: 3000, plush: 3000, box: 1200, catnip: 2000, cuke: 2600 }[id] || 2600;
-  const anim = { feather: 'swat', mouse: 'hunt', laser: 'zoom', bell: 'chase', plush: 'kick', box: '', catnip: 'roll', cuke: 'leap' }[id];
+  const dur = { feather: 3200, mouse: 3000, laser: 3600, bell: 3000, plush: 3000, box: 1200, catnip: 2000, cuke: 2600, bubbles: 3000, wand: 3200, banana: 3000, tunnel: 3200 }[id] || 2600;
+  const anim = { feather: 'swat', mouse: 'hunt', laser: 'zoom', bell: 'chase', plush: 'kick', box: '', catnip: 'roll', cuke: 'leap', bubbles: 'swat', wand: 'chase', banana: 'kick', tunnel: 'hunt' }[id];
+  czToyExtra(id, dur);
   if (id === 'feather') czToyFx('t-feather', '<i class="stick"></i><span>🪶</span>', dur);
   if (id === 'mouse') czToyFx('t-mouse', '<span>🐭</span>', dur);
   if (id === 'laser') czToyFx('t-laser', '<i></i>', dur);
@@ -9173,7 +9281,7 @@ function petFeed(id) {
   let cost = 0;
   if (fd.coins && S.coins < fd.coins) { czToast('🪙 Dafür brauchst du ' + fd.coins + ' Katzentaler.'); return; }
   if (fd.fishSecs) { cost = Math.max(100, cpsNoBuff() * fd.fishSecs); if (S.fish < cost) { czToast('🐟 Dafür brauchst du ' + fmt(cost) + ' Fische.'); return; } }
-  cz.pose = 'sit';
+  cz.pose = 'sit'; cz.spot = 'rug';
   const fav = id === p.prefs.ff, bad = id === p.prefs.bf;
   const picky = p.pers !== 'foodie' && !fav && !bad && p.h > 55 && Math.random() < (p.pers === 'cheeky' ? 0.25 : 0.15);
   if ((bad && p.h >= 20) || picky) {
@@ -9193,6 +9301,7 @@ function petFeed(id) {
   petXp(Math.round(g / 5) + (fd.coins ? 4 : 0) + (fav ? 6 : 0));
   petCared();
   petWishDone(id);
+  petTask('feed');
   p.fed = (p.fed || 0) + 1;
   if (fav && !p.known['f:' + id]) { p.known['f:' + id] = 1; petLog('❤️ Lieblingsessen entdeckt: ' + fd.name + '!'); setTimeout(() => czToast('❤️ Lieblingsessen entdeckt: ' + fd.name + '!'), 600); }
   petLog(fd.icon + ' ' + fd.name + ' gefressen.' + (bad ? ' (widerwillig)' : ' „' + fd.txt + '“'));
@@ -9296,7 +9405,7 @@ function czShopSheet() {
     [['neck', 'Halsband & Co.'], ['hat', 'Auf dem Kopf']].forEach(g => {
       h += '<div class="cz-sub">' + g[1] + '</div><div class="cz-items">';
       h += '<button class="cz-item' + (!p.acc[g[0]] ? ' on' : '') + '" data-cz="buyacc" data-slot="' + g[0] + '" data-id=""><span>🚫</span><b>Nichts</b><small>&nbsp;</small>' + czPriceBtn(true, !p.acc[g[0]], 0, false) + '</button>';
-      h += PET_ACC.filter(a => a.slot === g[0] && (!a.season || a.season === czSeason() || H().accOwned[a.slot + ':' + a.id])).map(a => {
+      h += PET_ACC.filter(a => a.slot === g[0] && (a.secret ? !!H().accOwned[a.slot + ':' + a.id] : (!a.season || a.season === czSeason() || H().accOwned[a.slot + ':' + a.id]))).map(a => {
         const owned = !!H().accOwned[a.slot + ':' + a.id], on = p.acc[a.slot] === a.id, pend = cz.pending === 'a:' + a.slot + ':' + a.id;
         return '<button class="cz-item' + (on ? ' on' : '') + '" data-cz="buyacc" data-slot="' + a.slot + '" data-id="' + a.id + '"><span>' + a.icon + '</span><b>' + esc(a.name) + '</b><small>&nbsp;</small>' + czPriceBtn(owned, on, a.cost, pend) + '</button>';
       }).join('') + '</div>';
@@ -9326,6 +9435,7 @@ function czFeedSheet() {
   }).join('');
   const bag = H().bag || {}, fresh = POND_FISH.filter(f => bag[f.id] > 0);
   if (fresh.length) h += '</div><div class="cz-sub">🎣 Frischer Fang</div><div class="cz-foods">' + fresh.map(f => '<button class="cz-food" data-cz="feedfresh" data-id="' + f.id + '"><span class="czf-fishic sm">' + pondFishSVG(f) + '</span><div><b>' + f.n + '</b><small>+' + f.h + ' Sattheit, +' + (f.f + 6) + ' Laune</small></div><em>' + bag[f.id] + '×</em></button>').join('');
+  h += czMealsHtml();
   czSheet(h + '</div><div class="cz-tip">Katzen sind wählerisch: Deine hat ein Lieblingsessen und eins, das sie verschmäht. Manchmal hat sie auch einfach keine Lust.</div></div>');
 }
 
@@ -9333,12 +9443,14 @@ function czFeedSheet() {
 function czIdle() {
   const p = S.pet, now = petNow();
   if (!p || p.sleep || cz.busy || cz.brush) return;
+  if ((cz.pose === 'loaf' || cz.pose === 'box' || cz.pose === 'sphinx') && now > (cz.poseUntil || 0)) { cz.pose = 'sit'; czCatUpdate(); return; }
+  if (czLife()) return;
   if ((cz.pose === 'loaf' || cz.pose === 'box') && now > (cz.poseUntil || 0)) { cz.pose = 'sit'; czCatUpdate(); return; }
   if (cz.face && now < cz.face.until) return;
   const r = Math.random(), pers = p.pers;
   const loafP = (p.e < 50 ? 0.03 : 0.016) * (pers === 'lazy' ? 2 : 1);
   const blehP = pers === 'cheeky' ? 0.016 : 0.006;
-  if (cz.pose !== 'loaf' && cz.pose !== 'box' && r < loafP) {
+  if (cz.pose !== 'loaf' && cz.pose !== 'box' && cz.pose !== 'sphinx' && cz.spot !== 'tower' && r < loafP) {
     czPose('loaf', rnd(25, 60));
     p.loafs++;
     if (Math.random() < 0.5) czSay(pick(['*wird zum Brotlaib*', '*Pfötchen eingeklappt*', 'Ich bin jetzt ein Toast.', '*Kastenbrot-Modus*']));
@@ -9526,7 +9638,7 @@ function petSwitch(i) {
   if (!o || !S.pet) return;
   S.pets2[i] = S.pet;
   S.pet = o;
-  cz.pose = 'sit'; cz.face = null; cz.goofyUntil = 0; cz.brush = false;
+  cz.pose = 'sit'; cz.face = null; cz.goofyUntil = 0; cz.brush = false; cz.spot = 'rug'; cz.sleepPose = null;
   if (cz.play) petPlayEnd();
   cz.sig = '';
   czRender(true);
@@ -9624,6 +9736,7 @@ function petTrick(id, treat) {
       cz.busy = ''; czCatUpdate(true);
       petFx('heart');
       p.tricksDone++;
+      petTask('trick');
       petGain('f', learned ? 4 : 6);
       if ((p.petXpHour || 0) < 25) { petXp(learned ? 1 : 3); p.petXpHour = (p.petXpHour || 0) + 1; }
       if (!learned && p.tricks[id] >= 100) {
@@ -9818,18 +9931,20 @@ function czOthersHtml(part) {
   const others = S.pets2 || [];
   const p = S.pet;
   let bedUsed = !!(p && p.sleep);
+  const garden = czPlace() !== 'room';
   return others.map((o, i) => {
+    if (garden && (o.sleep || part === 'bed')) return '';
     const inBed = o.sleep && !bedUsed;
     if ((part === 'bed') !== inBed) { if (inBed) bedUsed = true; return ''; }
     const l = petLookOf(o), age = petAgeVal(o);
     if (o.sleep && !bedUsed) { bedUsed = true; return '<div class="cz-catbox other sleep" data-cz="switch" data-i="' + i + '">' + petSleepSVG(l) + '<div class="cz-zzz"><i>z</i><i>z</i><i>Z</i></div></div>'; }
-    const sl = OTHER_SLOTS[i % OTHER_SLOTS.length];
+    const sl = czSlotsFor()[i % OTHER_SLOTS.length];
     const st = 'left:' + sl.left + '%;bottom:' + sl.bottom + '%;width:' + (sl.w * (0.8 + age * 0.2)) + '%';
     if (o.sleep) return '<div class="cz-catbox other" style="' + st + '" data-cz="switch" data-i="' + i + '">' + petSleepSVG(l) + '</div>';
     const m = petMood(o), mood = o.h < 30 ? 'hungry' : m >= 70 ? 'happy' : m < 35 ? 'sad' : 'ok';
     const loaf = ((o.born / 1000) | 0) % 2 === 0 || sl.sill;
-    return '<div class="cz-catbox other" style="' + st + '" data-cz="switch" data-i="' + i + '"><div class="cz-name">' + esc(o.name) + '</div>' + (loaf ? petLoafSVG(l, { mood: mood, age: age, acc: o.acc }) : petCatSVG(l, { mood: mood, age: age, acc: o.acc })) + '</div>';
-  }).join('');
+    return '<div class="cz-catbox other" style="' + st + '" data-cz="switch" data-i="' + i + '"><div class="cz-name">' + esc(o.name) + '</div>' + (loaf ? petLoafSVG(l, { mood: mood, age: age, acc: czPartyAcc(o.acc) }) : petCatSVG(l, { mood: mood, age: age, acc: czPartyAcc(o.acc) })) + '</div>';
+  }).join('') + (part !== 'bed' ? czVisitorHtml() : '');
 }
 function czHearts(n) {
   const box = document.getElementById('cz-fx');
@@ -9866,7 +9981,7 @@ function czRoomLayers() {
   // Hinten: Wand, Fenster, Deko
   let back = open + defs + wall.draw + roomWindow(r.win, sky, night, dusk, season) + roomLights(r.lights) + roomDeco(r.deco);
   if (r.deco !== 'mona') back += '<rect x="760" y="140" width="130" height="100" rx="8" fill="#8a5a3a"/><rect x="770" y="150" width="110" height="80" rx="4" fill="#f6e7d0"/><path d="M780 220l30-36 22 22 16-14 22 28z" fill="#9cc5a1"/><circle cx="855" cy="172" r="9" fill="#ffd27a"/>';
-  back += '</svg>';
+  back += czTrophyShelf() + '</svg>';
   // Mitte: Boden & Möbel
   const seasonOn = H().deco && (season === 'xmas' || season === 'halloween' || season === 'easter');
   let mid = open + defs + floor.draw;
@@ -10187,6 +10302,7 @@ function pondCatch() {
   pond.st = 'caught';
   h.pondToday++;
   h.fishCaught = (h.fishCaught || 0) + 1;
+  if (!f.junk) petTask('fish');
   h.book = h.book || {};
   const rec = h.book[f.id] || 0;
   h.book[f.id] = Math.max(rec, cm);
@@ -10464,6 +10580,7 @@ function czImgOf(svgEl) {
   });
 }
 async function czPhoto() {
+  petTask('photo');
   const sc = document.getElementById('cz-scene'), p = S.pet;
   if (!sc || !p) return;
   czSheet('<div class="cz-sheetbox shop">' + czSheetHead('📸 Foto') + '<div class="cz-photo"><div class="cz-photowait">📸 Klick … das Foto wird entwickelt …</div></div></div>');
@@ -10542,6 +10659,1830 @@ const CSS_PET_PHOTO = `
 `;
 A('apet31', 'Kätzchen', '📸', 'Erinnerungsfoto', 'Mach ein Foto im Katzenzimmer.', () => !!S.home && (S.home.photos || 0) >= 1);
 ACH_BY_ID.apet31 = ACH[ACH.length - 1];
+
+/* ================================================================
+   KATZENZIMMER: Lebendiges Verhalten – herumhüpfen, aus dem Fenster
+   schauen, Schmetterlinge jagen, putzen, gähnen, Augen folgen dir
+   ================================================================ */
+const CZ_SPOTS = {
+  rug: { left: 31, bottom: 4, w: 38, name: 'Teppich' },
+  sill: { left: 45, bottom: 57.5, w: 18, name: 'Fensterbank' },
+  tower: { left: 83, bottom: 44, w: 16, name: 'Kratzturm' },
+  bedsit: { left: 9, bottom: 13, w: 25, name: 'Körbchen' },
+  lawn: { left: 36, bottom: 3, w: 28, name: 'Wiese' },
+  path: { left: 43.5, bottom: 31, w: 13, name: 'Weg' },
+  wall: { left: 79, bottom: 43, w: 13, name: 'Mauer' }
+};
+function czSpotsAvail() {
+  if (cz.place === 'garden') return ['lawn', 'lawn', 'path'].concat((S.pets2 || []).length < 3 ? ['wall'] : []);
+  const r = petRoom(), n = (S.pets2 || []).length, sleepOther = (S.pets2 || []).some(o => o.sleep);
+  const out = ['rug', 'rug'];
+  if (n < 3) out.push('sill');
+  if (r.tree === 'tower') out.push('tower');
+  if (!sleepOther) out.push('bedsit');
+  return out;
+}
+const GARDEN_SPOTS = ['lawn', 'path', 'wall'];
+const GARDEN_SLOTS = [
+  { left: 19, bottom: 23, w: 18 },
+  { left: 63, bottom: 23, w: 18 },
+  { left: 79, bottom: 43, w: 13, sill: true }
+];
+function czSpotStyle(base) {
+  const garden = cz.place === 'garden';
+  let s = cz.spot || 'rug';
+  if (base) s = garden ? 'lawn' : 'rug';
+  if (garden && GARDEN_SPOTS.indexOf(s) < 0) s = 'lawn';
+  if (!garden && GARDEN_SPOTS.indexOf(s) >= 0) s = 'rug';
+  const sp = CZ_SPOTS[s];
+  if (!sp || s === 'rug') return '';
+  return 'left:' + sp.left + '%;bottom:' + sp.bottom + '%;width:' + sp.w + '%';
+}
+function czMainBox() { return document.querySelector('#cz-catwrap .cz-catbox:not(.other)'); }
+function czMoveTo(spot, after) {
+  const el = czMainBox(), sp = CZ_SPOTS[spot];
+  if (!el || !sp || cz.busy) return;
+  if (cz.pose === 'box') return;
+  cz.spot = spot;
+  cz.pose = 'sit';
+  el.classList.add('hopping');
+  el.style.left = sp.left + '%'; el.style.bottom = sp.bottom + '%'; el.style.width = sp.w + '%';
+  cz.moving = true;
+  setTimeout(() => {
+    cz.moving = false;
+    const e2 = czMainBox(); if (e2) e2.classList.remove('hopping');
+    czCatUpdate(true);
+    if (after) after();
+  }, 950);
+  sfx('hop');
+}
+/* ---------- Augen folgen dem Finger / der Maus ---------- */
+function czLookAt(x, y) {
+  const el = czMainBox();
+  if (!el) return;
+  const r = el.getBoundingClientRect();
+  const cx = r.left + r.width / 2, cy = r.top + r.height * 0.35;
+  el.style.setProperty('--lx', clamp((x - cx) / (r.width * 1.2), -1, 1).toFixed(2));
+  el.style.setProperty('--ly', clamp((y - cy) / (r.height * 1.2), -1, 1).toFixed(2));
+  cz.lookT = petNow();
+}
+function czLookReset() {
+  const el = czMainBox();
+  if (el && petNow() - (cz.lookT || 0) > 2500 && !cz.bug) { el.style.setProperty('--lx', 0); el.style.setProperty('--ly', 0); }
+}
+/* ---------- Schmetterling / Vogel ---------- */
+const BUG_SVG = {
+  fly: '<svg viewBox="0 0 40 30"><g class="cz-wing"><ellipse cx="13" cy="10" rx="10" ry="7" fill="#f6b6c8" stroke="#d0567c" stroke-width="1.5"/><ellipse cx="14" cy="21" rx="7" ry="5" fill="#ffd6e2" stroke="#d0567c" stroke-width="1.5"/></g><g class="cz-wing r"><ellipse cx="27" cy="10" rx="10" ry="7" fill="#f6b6c8" stroke="#d0567c" stroke-width="1.5"/><ellipse cx="26" cy="21" rx="7" ry="5" fill="#ffd6e2" stroke="#d0567c" stroke-width="1.5"/></g><rect x="18.5" y="6" width="3" height="20" rx="1.5" fill="#5a3d2b"/><path d="M20 6l-4-5M20 6l4-5" stroke="#5a3d2b" stroke-width="1.2"/></svg>',
+  bird: '<svg viewBox="0 0 50 34"><path d="M8 20q10-14 24-6l10-4-6 8q-2 10-16 10Q8 28 8 20Z" fill="#7aa6c8"/><path class="cz-wing" d="M18 18q6-16 18-12q-8 8-18 12Z" fill="#5b8ab0"/><circle cx="35" cy="14" r="1.8" fill="#1c1410"/><path d="M42 15l6 1-6 2Z" fill="#f2b14e"/><path d="M14 26l-4 4M18 27l-2 5" stroke="#f2b14e" stroke-width="1.6"/></svg>'
+};
+function czBug(kind) {
+  const sc = document.getElementById('cz-scene'), fx = document.getElementById('cz-fx');
+  if (!sc || !fx || cz.bug || reducedMotion()) return;
+  const e = document.createElement('div');
+  e.className = 'cz-bug ' + kind;
+  e.innerHTML = BUG_SVG[kind];
+  fx.appendChild(e);
+  const t0 = performance.now(), dur = kind === 'bird' ? 4200 : 6500;
+  const win = kind === 'bird';
+  cz.bug = { el: e, kind: kind };
+  const step = (t) => {
+    if (!e.isConnected) { cz.bug = null; return; }
+    const k = (t - t0) / dur;
+    let x, y;
+    if (win) { x = 38 + k * 26; y = 16 + Math.sin(k * 9) * 3; }
+    else { x = 50 + Math.sin(k * 7.3) * 30 + Math.sin(k * 17) * 6; y = 30 + Math.cos(k * 5.1) * 18 + Math.sin(k * 23) * 4; }
+    e.style.left = x + '%'; e.style.top = y + '%';
+    e.style.transform = 'scaleX(' + (Math.cos(k * 7.3) > 0 ? 1 : -1) + ')';
+    const r = e.getBoundingClientRect();
+    czLookAt(r.left + r.width / 2, r.top + r.height / 2);
+    if (k < 1) requestAnimationFrame(step);
+    else { e.remove(); cz.bug = null; czBugEnd(kind); }
+  };
+  requestAnimationFrame(step);
+  if (win) czSay(pick(['*keckert* ekekekek!', '*starrt den Vogel an*', 'Vogel! VOGEL!', '*Schwanz zuckt aufgeregt*']), 3000);
+}
+function czBugEnd(kind) {
+  const p = S.pet;
+  if (!p || p.sleep) return;
+  H().birds = (H().birds || 0) + (kind === 'bird' ? 1 : 0);
+  if (kind === 'fly' && !cz.busy) {
+    cz.busy = 'trick-paw'; czCatUpdate(true);
+    setTimeout(() => {
+      cz.busy = ''; czCatUpdate(true);
+      if (Math.random() < 0.5) { czFace('happy', 1800); czSay(pick(['Hab ihn! … Ach nee, er ist weggeflogen.', 'Fast! Beim nächsten Mal!'])); }
+      else { czFace('love', 1800); petFx('heart'); petGain('f', 4); czSay(pick(['Ich hab ihn sanft angestupst. Wir sind jetzt Freunde.', '*stolz*'])); }
+    }, 1700);
+  }
+}
+/* ---------- Kleine Gewohnheiten ---------- */
+function czGroom() {
+  if (cz.busy || cz.pose !== 'sit') return;
+  cz.busy = 'groom'; czFace('lick', 2600);
+  czCatUpdate(true);
+  setTimeout(() => { cz.busy = ''; czCatUpdate(true); if (Math.random() < 0.4) czSay(pick(['*putzt sich gründlich*', 'Schönheit braucht Zeit.', '*leck leck*'])); }, 2600);
+  petGain('c', 2);
+}
+function czYawn() {
+  if (cz.busy) return;
+  cz.busy = cz.pose === 'sit' ? 'stretch' : 'yawnonly';
+  czFace('yawn', 2200);
+  czCatUpdate(true);
+  setTimeout(() => { cz.busy = ''; czCatUpdate(true); }, 2300);
+  czVoice((c, out, t) => { const o = c.createOscillator(), g = c.createGain(), f = c.createBiquadFilter(); o.type = 'triangle'; o.frequency.setValueAtTime(520, t); o.frequency.linearRampToValueAtTime(760, t + 0.4); o.frequency.linearRampToValueAtTime(380, t + 1.1); f.type = 'lowpass'; f.frequency.value = 1400; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.05, t + 0.2); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.15); o.connect(f); f.connect(g); g.connect(out); o.start(t); o.stop(t + 1.2); });
+}
+function czLoveBlink() {
+  if (cz.busy) return;
+  czFace('love', 1700);
+  const el = czMainBox(); if (el) { el.classList.remove('lovebl'); void el.offsetWidth; el.classList.add('lovebl'); }
+  if (!cz.blinkTold) { cz.blinkTold = 1; czSay('*blinzelt dich ganz langsam an* (Das heißt bei Katzen: Ich hab dich lieb!)', 3600); }
+  else czSay(pick(['*blinzelt langsam*', '💕']), 1800);
+}
+/* ---------- Bauch-Falle beim Schlafen auf dem Rücken ---------- */
+function czBellyTap() {
+  const p = S.pet, el = document.querySelector('#cz-catwrap .cz-catbox.sleep');
+  if (!p || !el || cz.sleepPose !== 'belly') return false;
+  if (Math.random() < 0.55) {
+    el.classList.add('kick');
+    czSay(pick(['Bauch-Falle! 😼', '*packt deine Hand und tritt*', 'HA! Reingefallen!']), 2200);
+    czHiss();
+    setTimeout(() => el.classList.remove('kick'), 1600);
+    H().traps = (H().traps || 0) + 1;
+  } else { czPurr(); petFx('heart'); czSay(pick(['Prrr … *dreht sich genüsslich*', '*schnurrt im Schlaf*'])); petGain('f', 2); }
+  return true;
+}
+/* ---------- Zwei Katzen zusammen ---------- */
+function czTogether() {
+  const others = (S.pets2 || []).filter(o => !o.sleep);
+  if (!others.length || cz.busy) return;
+  const o = pick(others);
+  const boxes = document.querySelectorAll('#cz-otherwrap .cz-catbox.other');
+  const ob = [...boxes].find(b => b.getAttribute('data-i') === String(S.pets2.indexOf(o)));
+  const r = Math.random();
+  if (r < 0.5) {
+    // Fangen spielen
+    const me = czMainBox();
+    [me, ob].forEach(b => { if (b) { b.classList.remove('pounce'); void b.offsetWidth; b.classList.add('pounce'); } });
+    czToyFx('t-zoom', '<span>💨</span>', 900);
+    czSay(pick(['Fang mich doch, ' + o.name + '!', '*jagt ' + o.name + ' durchs Zimmer*', o.name + ' hat angefangen!']), 2400);
+    petGain('f', 5); o.f = Math.min(100, o.f + 5);
+  } else {
+    czFace('love', 2200);
+    czHearts(6);
+    czSay(pick(['*putzt ' + o.name + ' liebevoll das Ohr*', '*kuschelt sich an ' + o.name + '*', '*stupst ' + o.name + ' mit der Nase an*']), 2600);
+    petGain('c', 3); o.c = Math.min(100, o.c + 4);
+  }
+}
+/* ---------- Ein Schritt im Tagesablauf (1× pro Sekunde) ---------- */
+function czLife() {
+  const p = S.pet;
+  if (!p || p.sleep || cz.busy || cz.brush || cz.moving || cz.play) return false;
+  if (cz.face && petNow() < cz.face.until) return false;
+  czLookReset();
+  const r = Math.random(), garden = cz.place === 'garden';
+  if (r < 0.012) { const sp = pick(czSpotsAvail().filter(x => x !== cz.spot)); if (sp) czMoveTo(sp, () => { if (sp === 'sill' && Math.random() < 0.7) setTimeout(() => czBug('bird'), 400); else if (sp === 'tower') czSay(pick(['Von hier oben sehe ich alles!', '*thront majestätisch*'])); else if (sp === 'bedsit') czSay(pick(['*tritt das Kissen weich*', 'Mein Körbchen!'])); }); return true; }
+  if (r < 0.02) { czGroom(); return true; }
+  if (r < 0.025) { czYawn(); return true; }
+  if (r < 0.03) { czLoveBlink(); return true; }
+  if (r < (garden ? 0.045 : 0.034)) { czBug('fly'); return true; }
+  if (r < 0.042 && cz.spot !== 'sill' && cz.spot !== 'tower') { czPose('sphinx', rnd(20, 45)); return true; }
+  if (r < 0.048 && (S.pets2 || []).length) { czTogether(); return true; }
+  if (cz.spot === 'sill' && r < 0.06) { czBug('bird'); return true; }
+  return false;
+}
+const CSS_PET_LIFE = `
+.cz-catwrap .cz-catbox:not(.other){transition:left .9s cubic-bezier(.45,.05,.35,1),bottom .9s cubic-bezier(.45,.05,.35,1),width .9s ease}
+.cz-catbox.hopping svg.cz-cat{animation:czhopmove .9s ease-in-out}
+@keyframes czhopmove{0%{transform:none}15%{transform:scale(1.06,.9)}50%{transform:translateY(-22%) scale(.97,1.05)}85%{transform:scale(1.05,.92)}100%{transform:none}}
+.cz-bug{position:absolute;width:clamp(38px,9vw,60px);z-index:5;pointer-events:none;filter:drop-shadow(0 3px 3px rgba(60,30,10,.25))}
+.cz-bug.bird{width:clamp(30px,6vw,46px)}
+.cz-bug svg{width:100%;height:auto;display:block}
+.cz-bug .cz-wing{transform-box:fill-box;transform-origin:100% 50%;animation:czflap .14s ease-in-out infinite alternate}
+.cz-bug .cz-wing.r{transform-origin:0 50%}
+.cz-bug.bird .cz-wing{transform-origin:50% 100%;animation-duration:.18s}
+@keyframes czflap{from{transform:scaleX(1)}to{transform:scaleX(.25)}}
+.cz-toy.t-zoom{left:46%;top:58%;animation:czfloat .9s ease-out forwards}
+`;
+[
+  ['apet32', '🐦', 'Vogelbeobachterin', 'Deine Katze hat 5 Vögel vom Fenster aus beobachtet.', () => !!S.home && (S.home.birds || 0) >= 5],
+  ['apet33', '😼', 'Bauch-Falle!', 'Tappe in die Bauch-Falle einer schlafenden Katze.', () => !!S.home && (S.home.traps || 0) >= 1, true]
+].forEach(x => { A(x[0], 'Kätzchen', x[1], x[2], x[3], x[4], x[5]); ACH_BY_ID[x[0]] = ACH[ACH.length - 1]; });
+
+/* ================================================================
+   KATZENZIMMER: Mehr zu tun – Tagesaufgaben, Garten, Kochen,
+   Katzenschau mit Pokalen
+   ================================================================ */
+const GARDEN_CROPS = [
+  { id: 'grass', n: 'Katzengras', ic: '🌱', cost: 3, min: 10, y: 3, txt: 'Wächst superschnell. Gut für die Verdauung.' },
+  { id: 'catnip', n: 'Katzenminze', ic: '🌿', cost: 5, min: 20, y: 2, txt: 'Macht Katzen ganz albern.' },
+  { id: 'carrot', n: 'Möhren', ic: '🥕', cost: 6, min: 30, y: 3, txt: 'Knackig und süß.' },
+  { id: 'berry', n: 'Erdbeeren', ic: '🍓', cost: 8, min: 45, y: 3, txt: 'Für Nachtisch und Salat.' },
+  { id: 'sunflower', n: 'Sonnenblume', ic: '🌻', cost: 10, min: 120, y: 1, txt: 'Bringt beim Ernten 30 Katzentaler.', coins: 30 },
+  { id: 'pumpkin', n: 'Kürbis', ic: '🎃', cost: 15, min: 180, y: 1, txt: 'Groß, rund, perfekt für Suppe.' }
+];
+const CROP = {}; GARDEN_CROPS.forEach(c => { CROP[c.id] = c; });
+const RECIPES = [
+  { id: 'smoothie', n: 'Katzengras-Smoothie', ic: '🥤', need: { grass: 2 }, h: 12, f: 14, c: 6, xp: 6, txt: 'Grün, gesund, überraschend lecker.' },
+  { id: 'cookies', n: 'Katzenminz-Kekse', ic: '🍪', need: { catnip: 2, carrot: 1 }, h: 14, f: 30, xp: 10, goofy: 1, txt: 'Achtung: macht albern!' },
+  { id: 'salad', n: 'Erdbeer-Fischsalat', ic: '🥗', need: { berry: 2, anyfish: 1 }, h: 35, f: 25, xp: 14, txt: 'Fruchtig mit frischem Fisch.' },
+  { id: 'pan', n: 'Lachs-Möhren-Pfanne', ic: '🍳', need: { salmon: 1, carrot: 2 }, h: 50, f: 30, xp: 20, txt: 'Brutzelt herrlich.' },
+  { id: 'sushi', n: 'Sushi-Platte', ic: '🍣', need: { carp: 1, salmon: 1, grass: 1 }, h: 60, f: 45, xp: 28, txt: 'Wie im feinsten Restaurant.' },
+  { id: 'soup', n: 'Kürbis-Thunfisch-Suppe', ic: '🍲', need: { pumpkin: 1, tuna: 1 }, h: 75, f: 45, xp: 36, txt: 'Wärmt Bauch und Herz.' },
+  { id: 'feast', n: 'Mondfisch-Festmahl', ic: '🌙', need: { moon: 1, pumpkin: 1, berry: 2 }, h: 100, f: 70, c: 20, xp: 80, txt: 'Das Beste vom Besten.' }
+];
+const RECIPE = {}; RECIPES.forEach(r => { RECIPE[r.id] = r; });
+const TASK_POOL = [
+  { k: 'pet', n: 10, t: 'Streichle deine Katzen 10-mal', ic: '🤲' },
+  { k: 'feed', n: 3, t: 'Füttere 3-mal', ic: '🍽️' },
+  { k: 'play', n: 5, t: 'Fange 5-mal das Wollknäuel', ic: '🧶' },
+  { k: 'trick', n: 3, t: 'Zeige 3 Tricks', ic: '🎓' },
+  { k: 'brush', n: 1, t: 'Bürste eine Katze ganz flauschig', ic: '🪮' },
+  { k: 'fish', n: 3, t: 'Angle 3 Fische', ic: '🎣' },
+  { k: 'water', n: 2, t: 'Gieße 2 Beete im Garten', ic: '💧' },
+  { k: 'harvest', n: 1, t: 'Ernte etwas im Garten', ic: '🧺' },
+  { k: 'cook', n: 1, t: 'Koche ein Gericht', ic: '👩‍🍳' },
+  { k: 'show', n: 1, t: 'Nimm an der Katzenschau teil', ic: '🏆' },
+  { k: 'photo', n: 1, t: 'Mach ein Katzenfoto', ic: '📸' },
+  { k: 'bath', n: 1, t: 'Bade eine Katze (viel Glück!)', ic: '🛁' },
+  { k: 'plant', n: 2, t: 'Pflanze 2 Samen ein', ic: '🌱' }
+];
+const SHOW_CATS = [
+  { id: 'fluff', n: 'Flauschigstes Fell', ic: '☁️' },
+  { id: 'trick', n: 'Bester Trick', ic: '🎓' },
+  { id: 'style', n: 'Schönstes Outfit', ic: '🎀' },
+  { id: 'happy', n: 'Glücklichste Katze', ic: '😻' }
+];
+const SHOW_JUDGES = [
+  { n: 'Lady Schnurrington', breed: 'white', hat: 'crown' },
+  { n: 'Herr Pfotenbach', breed: 'grey', hat: 'bow' },
+  { n: 'Madame Miau', breed: 'siam', hat: 'flower' }
+];
+const SHOW_RIVALS = ['Baron von Flausch', 'Prinzessin Pfötchen', 'Tiger aus der Nachbarschaft', 'Sir Schnurrbart', 'Lilli Samtpfote', 'Gustav Grummel'];
+
+function G() {
+  const h = H();
+  if (!h.garden) h.garden = { plots: [null, null, null, null], pantry: {}, meals: {}, harvests: 0, cooked: 0 };
+  return h.garden;
+}
+function petMoreLoad(h, o) {
+  const obj = v => (v && typeof v === 'object' && !Array.isArray(v)) ? v : {};
+  const num = (v, d) => (typeof v === 'number' && isFinite(v) && v >= 0) ? v : d;
+  h.birds = Math.floor(num(o.birds, 0));
+  h.traps = Math.floor(num(o.traps, 0));
+  const g = obj(o.garden);
+  h.garden = { plots: [0, 1, 2, 3].map(i => { const p = obj((g.plots || [])[i]); return CROP[p.id] && num(p.t0, 0) ? { id: p.id, t0: p.t0, w: num(p.w, 0) } : null; }), pantry: {}, meals: {}, harvests: Math.floor(num(g.harvests, 0)), cooked: Math.floor(num(g.cooked, 0)), feastEver: g.feastEver ? 1 : 0 };
+  Object.keys(obj(g.pantry)).forEach(k => { if (CROP[k]) h.garden.pantry[k] = Math.floor(num(g.pantry[k], 0)); });
+  Object.keys(obj(g.meals)).forEach(k => { if (RECIPE[k]) h.garden.meals[k] = Math.floor(num(g.meals[k], 0)); });
+  const t = obj(o.tasks);
+  h.tasks = typeof t.day === 'string' ? { day: t.day, list: (Array.isArray(t.list) ? t.list : []).filter(x => x && TASK_POOL.some(p => p.k === x.k)).slice(0, 3).map(x => ({ k: x.k, n: Math.floor(num(x.n, 1)), have: Math.floor(num(x.have, 0)), done: !!x.done })), bonus: !!t.bonus } : null;
+  h.taskDays = Math.floor(num(o.taskDays, 0));
+  h.showDay = typeof o.showDay === 'string' ? o.showDay : '';
+  const tr = obj(o.trophies);
+  h.trophies = { gold: Math.floor(num(tr.gold, 0)), silver: Math.floor(num(tr.silver, 0)), bronze: Math.floor(num(tr.bronze, 0)) };
+  h.shows = Math.floor(num(o.shows, 0));
+}
+
+/* ---------- Tagesaufgaben ---------- */
+function petTasks() {
+  const h = H(), d = dayKey();
+  if (!h.tasks || h.tasks.day !== d) {
+    let seed = 0; for (const ch of d) seed = (seed * 31 + ch.charCodeAt(0)) % 100003;
+    const pool = TASK_POOL.slice(), list = [];
+    while (list.length < 3) { seed = (seed * 9301 + 49297) % 233280; const k = Math.floor(seed / 233280 * pool.length); const t = pool.splice(k, 1)[0]; list.push({ k: t.k, n: t.n, have: 0, done: false }); }
+    h.tasks = { day: d, list: list, bonus: false };
+  }
+  return h.tasks;
+}
+function petTask(k, n) {
+  if (!S.home || !S.pet) return;
+  const ts = petTasks();
+  let changed = false;
+  ts.list.forEach(t => { if (t.k === k && t.have < t.n) { t.have = Math.min(t.n, t.have + (n || 1)); changed = true; if (t.have >= t.n) setTimeout(() => czToast('📋 Aufgabe geschafft: ' + TASK_POOL.find(p => p.k === k).t + '! Hol dir die Belohnung ab.'), 400); } });
+  if (changed) czTasksRefresh();
+}
+function czTasksHtml() {
+  const ts = petTasks();
+  const all = ts.list.every(t => t.done);
+  return '<div class="cz-tasks" id="cz-tasks"><div class="cz-taskhead"><b>📋 Tagesaufgaben</b><small>' + (all ? (ts.bonus ? '✨ Alles erledigt – bis morgen!' : '') : ts.list.filter(t => t.done).length + ' / 3 · alle drei: +50 🪙 Bonus') + '</small></div>' +
+    ts.list.map((t, i) => {
+      const P = TASK_POOL.find(p => p.k === t.k), ready = t.have >= t.n && !t.done;
+      return '<div class="cz-task' + (t.done ? ' done' : '') + (ready ? ' ready' : '') + '"><span class="ic">' + P.ic + '</span><div><b>' + P.t + '</b><div class="cz-bar mini"><i style="width:' + (t.have / t.n * 100) + '%"></i></div></div>' +
+        (t.done ? '<em class="ok">✓</em>' : ready ? '<button class="cz-claim" data-cz="taskclaim" data-i="' + i + '">+20 🪙</button>' : '<em>' + t.have + '/' + t.n + '</em>') + '</div>';
+    }).join('') + '</div>';
+}
+function czTasksRefresh() {
+  const el = document.getElementById('cz-tasks');
+  if (el) el.outerHTML = czTasksHtml();
+}
+function petTaskClaim(i) {
+  const ts = petTasks(), t = ts.list[i];
+  if (!t || t.done || t.have < t.n) return;
+  t.done = true;
+  const c = addCoins(20);
+  petXp(10);
+  sfx('up');
+  czToast('📋 +' + c + ' Katzentaler, +10 Freundschaft!');
+  if (ts.list.every(x => x.done) && !ts.bonus) {
+    ts.bonus = true;
+    H().taskDays = (H().taskDays || 0) + 1;
+    const b = addCoins(50);
+    setTimeout(() => { czToast('🌟 Alle Tagesaufgaben geschafft! +' + b + ' Bonus-Taler'); petFx('lvl'); sfx('rare'); }, 900);
+    petLog('📋 Alle Tagesaufgaben erledigt!');
+  }
+  czTasksRefresh();
+  const co = document.getElementById('cz-coins'); if (co) co.textContent = '🪙 ' + fmt(S.coins);
+  save();
+}
+
+/* ---------- Garten ---------- */
+function plotProg(pl, now) {
+  if (!pl) return 0;
+  const dur = CROP[pl.id].min * 60000;
+  const p = pl.w ? (Math.min(pl.w, now) - pl.t0) / dur + 2 * Math.max(0, now - pl.w) / dur : (now - pl.t0) / dur;
+  return clamp(p, 0, 1);
+}
+function plotStage(pl, now) { if (!pl) return -1; const p = plotProg(pl, now); return p >= 1 ? 3 : p >= 0.55 ? 2 : p >= 0.15 ? 1 : 0; }
+function czGardenSig() {
+  if (cz.place !== 'garden' || !S.home) return '';
+  const now = petNow();
+  return G().plots.map(p => p ? p.id + plotStage(p, now) + (p.w ? 'w' : '') : '-').join(',');
+}
+function czGoPlace(pl) {
+  if (cz.busy || cz.brush) return;
+  if (pl === 'garden' && S.pet.sleep) { czSay('Zzz … (erst wecken)'); return; }
+  cz.place = pl;
+  cz.spot = pl === 'garden' ? 'lawn' : 'rug';
+  cz.pose = 'sit';
+  if (cz.play) petPlayEnd();
+  cz.sig = '';
+  czRender(true);
+  sfx('swish');
+  setTimeout(() => czSay(pl === 'garden' ? pick(['Frische Luft! 🌻', 'Ooh, Schmetterlinge!', 'Der Garten! Mein Revier!', '*schnuppert an allem*']) : pick(['Wieder drinnen. Gemütlich!', '*rollt sich auf den Teppich*'])), 350);
+}
+function gardenPlantSVG(id, st, x, y, s) {
+  const g = (inner) => '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')">' + inner + '</g>';
+  if (st === 0) return g('<ellipse cx="0" cy="0" rx="16" ry="6" fill="#5a3a22"/><circle cx="-5" cy="-2" r="2" fill="#c9a46a"/><circle cx="4" cy="-3" r="2" fill="#c9a46a"/>');
+  const leaf = (a, l, c) => '<path d="M0 0q' + (l * 0.5) + ' -' + (l * 0.45) + ' ' + l + ' 0q-' + (l * 0.5) + ' ' + (l * 0.35) + ' -' + l + ' 0Z" fill="' + c + '" transform="rotate(' + a + ')"/>';
+  const sprout = '<path d="M0 0v-16" stroke="#5f9a3e" stroke-width="3"/><g transform="translate(0 -16)">' + leaf(-150, 16, '#7cc05a') + leaf(-30, 16, '#8fd06a') + '</g>';
+  if (st === 1) return g(sprout);
+  if (id === 'grass') {
+    const n = st === 2 ? 7 : 11, hgt = st === 2 ? 30 : 48;
+    let b = ''; for (let k = 0; k < n; k++) { const dx = (k - n / 2) * 3.4, hh = hgt * (0.7 + ((k * 37) % 10) / 30); b += '<path d="M' + dx + ' 0q' + (dx * 0.4) + ' -' + (hh * 0.6) + ' ' + (dx * 0.9 + (k % 2 ? 4 : -4)) + ' -' + hh + '" stroke="' + (k % 3 ? '#6fbf4a' : '#8fd468') + '" stroke-width="3.2" fill="none" stroke-linecap="round"/>'; }
+    return g(b);
+  }
+  if (id === 'catnip') {
+    const hgt = st === 2 ? 32 : 46;
+    let b = '<path d="M0 0v-' + hgt + 'M0 -10l-8 -14M0 -14l9 -12" stroke="#5e8f45" stroke-width="3" fill="none"/>';
+    for (let k = 0; k < 4; k++) b += '<g transform="translate(0 -' + (8 + k * hgt / 4.6) + ')">' + leaf(-160 + k * 4, 13 - k, '#7fb86a') + leaf(-20 - k * 4, 13 - k, '#92c87a') + '</g>';
+    if (st === 3) b += '<g fill="#b9a2e6">' + [[0, -hgt], [-8, -26], [9, -28]].map(p => '<ellipse cx="' + p[0] + '" cy="' + (p[1] - 4) + '" rx="4" ry="8"/>').join('') + '</g>';
+    return g(b);
+  }
+  if (id === 'carrot') {
+    let b = '';
+    for (let k = 0; k < 5; k++) b += '<path d="M0 0q' + ((k - 2) * 6) + ' -18 ' + ((k - 2) * 10) + ' -' + (st === 2 ? 26 : 38) + '" stroke="#6fbf4a" stroke-width="3" fill="none"/><circle cx="' + ((k - 2) * 10) + '" cy="-' + (st === 2 ? 26 : 38) + '" r="5" fill="#86cc60"/>';
+    if (st === 3) b = '<path d="M-9 -2q9 6 18 0l-3 10h-12Z" fill="#f08a2c"/><path d="M-6 2h12" stroke="#c96a1a" stroke-width="1.5"/>' + b;
+    return g(b);
+  }
+  if (id === 'berry') {
+    let b = '';
+    [[-14, -14], [0, -22], [14, -14], [-6, -8], [8, -6]].forEach((p, k) => { b += '<path d="M0 0L' + p[0] + ' ' + p[1] + '" stroke="#5e9a3e" stroke-width="2.4"/><g transform="translate(' + p[0] + ' ' + p[1] + ')">' + leaf(-90 + (k - 2) * 30, 12, k % 2 ? '#78b858' : '#5fa042') + '</g>'; });
+    if (st === 3) [[-12, -4], [10, -2], [2, 2]].forEach(p => { b += '<g transform="translate(' + p[0] + ' ' + p[1] + ')"><path d="M-6 -4q6 -4 12 0q0 10 -6 14q-6 -4 -6 -14Z" fill="#e8384a"/><path d="M-4 -6l4 3 4 -3" stroke="#5fa042" stroke-width="2.4" fill="none"/><g fill="#ffd36a"><circle cx="-2" cy="0" r=".9"/><circle cx="2" cy="3" r=".9"/><circle cx="0" cy="6" r=".9"/></g></g>'; });
+    else b += '<circle cx="-8" cy="-4" r="3" fill="#fff"/><circle cx="-8" cy="-4" r="1.2" fill="#ffd36a"/>';
+    return g(b);
+  }
+  if (id === 'sunflower') {
+    const hgt = st === 2 ? 60 : 120;
+    let b = '<path d="M0 0v-' + hgt + '" stroke="#5a8f3a" stroke-width="5"/><g transform="translate(0 -' + (hgt * 0.35) + ')">' + leaf(-170, 24, '#6fae4a') + '</g><g transform="translate(0 -' + (hgt * 0.55) + ')">' + leaf(-12, 24, '#7cc05a') + '</g>';
+    if (st === 3) { b += '<g transform="translate(0 -' + hgt + ')" class="cz-sunfl">'; for (let k = 0; k < 14; k++) b += '<ellipse cx="0" cy="-22" rx="7" ry="15" fill="' + (k % 2 ? '#ffc93a' : '#ffd95a') + '" transform="rotate(' + (k * 360 / 14) + ')"/>'; b += '<circle r="15" fill="#7a4a22"/><circle r="10" fill="#5a3416"/><g fill="#9a6a3a">' + [0, 60, 120, 180, 240, 300].map(a => '<circle cx="' + (Math.cos(a / 57.3) * 6).toFixed(1) + '" cy="' + (Math.sin(a / 57.3) * 6).toFixed(1) + '" r="1.4"/>').join('') + '</g></g>'; }
+    else b += '<circle cy="-' + hgt + '" r="9" fill="#8fc65a"/>';
+    return g(b);
+  }
+  if (id === 'pumpkin') {
+    let b = '<path d="M-30 0q10 -16 30 -10q18 -10 34 4" stroke="#5e9a3e" stroke-width="3.5" fill="none"/>';
+    [[-28, -10], [30, -12], [0, -20]].forEach((p, k) => { b += '<g transform="translate(' + p[0] + ' ' + p[1] + ')"><circle r="' + (st === 2 ? 9 : 11) + '" fill="' + (k % 2 ? '#6fae4a' : '#5f9a3e') + '"/><path d="M-6 0h12M0 -6v12" stroke="#4e8a32" stroke-width="1.5"/></g>'; });
+    if (st === 3) b += '<g transform="translate(0 -12)"><ellipse cx="-12" cy="0" rx="14" ry="17" fill="#e8822a"/><ellipse cx="12" cy="0" rx="14" ry="17" fill="#e8822a"/><ellipse cx="0" cy="0" rx="14" ry="18" fill="#f49a3a"/><path d="M0 -17q2 -8 7 -10" stroke="#6a8f3a" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="-4" cy="-6" rx="4" ry="7" fill="#fff" opacity=".25"/></g>';
+    else b += '<circle cx="0" cy="-8" r="5" fill="#ffd34a"/>';
+    return g(b);
+  }
+  return g(sprout);
+}
+const GARDEN_BEDS = [
+  { x: 150, y: 470, w: 220, s: 0.85 },
+  { x: 630, y: 470, w: 220, s: 0.85 },
+  { x: 20, y: 610, w: 280, s: 1.08 },
+  { x: 700, y: 610, w: 280, s: 1.08 }
+];
+function gardenBedSVG(i, now) {
+  const b = GARDEN_BEDS[i], pl = G().plots[i], st = plotStage(pl, now), d = b.s;
+  const hgt = 34 * d, cx = b.x + b.w / 2;
+  let s = '<g data-cz="plot" data-i="' + i + '" class="cz-hit cz-plot">' +
+    '<ellipse cx="' + cx + '" cy="' + (b.y + hgt + 6) + '" rx="' + (b.w * 0.56) + '" ry="' + (12 * d) + '" fill="#2a4a1a" opacity=".25"/>' +
+    '<path d="M' + b.x + ' ' + b.y + 'h' + b.w + 'l-6 ' + hgt + 'H' + (b.x + 6) + 'Z" fill="#a8764a"/>' +
+    '<path d="M' + b.x + ' ' + (b.y + hgt * 0.5) + 'h' + b.w + '" stroke="#8a5a34" stroke-width="2.5"/>' +
+    [0.02, 0.98].map(f => '<rect x="' + (b.x + b.w * f - 6) + '" y="' + (b.y - 4) + '" width="12" height="' + (hgt + 6) + '" rx="3" fill="#8a5a34"/>').join('') +
+    '<ellipse cx="' + cx + '" cy="' + b.y + '" rx="' + (b.w / 2) + '" ry="' + (14 * d) + '" fill="' + (pl && pl.w ? '#3e2616' : '#6a4428') + '"/>' +
+    (pl && pl.w ? '<ellipse cx="' + (cx - b.w * 0.15) + '" cy="' + (b.y - 3) + '" rx="' + (b.w * 0.18) + '" ry="' + (3 * d) + '" fill="#fff" opacity=".12"/>' : '');
+  if (pl) {
+    const xs = pl.id === 'pumpkin' || pl.id === 'sunflower' ? [0] : [-0.28, 0, 0.28];
+    xs.forEach((f, k) => { s += gardenPlantSVG(pl.id, st, cx + f * b.w, b.y + 2 + (k % 2) * 3, d * (pl.id === 'sunflower' ? 1.1 : pl.id === 'pumpkin' ? 1.6 : 1.5)); });
+    if (st === 3) s += '<g class="cz-ripe">' + [[-0.3, -60], [0.25, -48], [0.05, -80]].map(p => '<path d="M0 -7L2 -2 7 0 2 2 0 7 -2 2 -7 0 -2 -2Z" fill="#fff6b0" transform="translate(' + (cx + p[0] * b.w) + ' ' + (b.y + p[1] * d) + ')"/>').join('') + '</g>';
+    else if (!pl.w) s += '<g class="cz-thirst" transform="translate(' + (cx + b.w * 0.42) + ' ' + (b.y - 54 * d) + ') scale(' + d + ')"><circle r="17" fill="#fff" opacity=".92"/><path d="M0 -10q9 11 0 19q-9 -8 0 -19Z" fill="#5ab0e8"/></g>';
+  } else {
+    s += '<g class="cz-plus" transform="translate(' + cx + ' ' + (b.y - 26 * d) + ') scale(' + d + ')"><circle r="16" fill="#fff" opacity=".85"/><path d="M-7 0h14M0 -7v14" stroke="#6a9a3e" stroke-width="4" stroke-linecap="round"/></g>';
+  }
+  return s + '</g>';
+}
+function czGardenLayers() {
+  const hr = czSkyHour(), season = czSeason(), now = petNow();
+  const night = hr < 6.5 || hr >= 21, dusk = (hr >= 18 && hr < 21) || (hr >= 6.5 && hr < 8);
+  const winter = season === 'xmas' || season === 'winter';
+  const sky = night ? ['#1d2350', '#3b3f7a'] : dusk ? ['#f6a77a', '#fbd8a6'] : winter ? ['#a9c6e6', '#e6eef8'] : ['#7cc4f0', '#d6efff'];
+  const grass = winter ? ['#a8c890', '#cfe0c0'] : ['#8fcf6a', '#5fae48'];
+  const open = '<svg class="cz-room" viewBox="0 0 1000 760" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">';
+  const defs = '<defs><linearGradient id="czgs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + sky[0] + '"/><stop offset="1" stop-color="' + sky[1] + '"/></linearGradient>' +
+    '<linearGradient id="czgg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + grass[1] + '"/><stop offset="1" stop-color="' + grass[0] + '"/></linearGradient>' +
+    '<radialGradient id="czgsun" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff6c8"/><stop offset=".4" stop-color="#ffe27a" stop-opacity=".8"/><stop offset="1" stop-color="#ffe27a" stop-opacity="0"/></radialGradient>' +
+    '<filter id="czbl"><feGaussianBlur stdDeviation="8"/></filter></defs>';
+  let back = open + defs + '<rect width="1000" height="440" fill="url(#czgs)"/>';
+  back += night ? '<circle cx="760" cy="110" r="36" fill="#fff6d8"/><circle cx="776" cy="100" r="34" fill="' + sky[0] + '"/>' + [[120, 60], [300, 120], [460, 50], [620, 150], [900, 70], [220, 200]].map(p => '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="2.2" fill="#fff" class="cz-twinkle"/>').join('')
+    : '<circle cx="770" cy="120" r="110" fill="url(#czgsun)"/><circle cx="770" cy="120" r="40" fill="#fff2a8"/>';
+  back += '<g class="cz-cloud" fill="#fff" opacity=".9"><ellipse cx="180" cy="110" rx="70" ry="24"/><ellipse cx="220" cy="94" rx="44" ry="26"/><ellipse cx="520" cy="70" rx="56" ry="18"/><ellipse cx="548" cy="58" rx="30" ry="18"/></g>';
+  back += '<path d="M0 340q160 -90 330 -30t340 -40t330 30V440H0Z" fill="' + (winter ? '#d6e4ee' : '#9fcf88') + '"/><path d="M0 380q220 -60 460 -10t540 -20V440H0Z" fill="' + (winter ? '#e6eef4' : '#86c070') + '"/>';
+  // Baum hinten rechts
+  back += '<path d="M880 430V250" stroke="#7a5236" stroke-width="22"/><path d="M880 300l-40 -40M880 280l36 -36" stroke="#7a5236" stroke-width="10"/>' +
+    (winter ? '<g fill="#eef4f8"><circle cx="880" cy="200" r="70"/><circle cx="830" cy="230" r="50"/><circle cx="935" cy="225" r="52"/></g><g fill="#fff"><circle cx="860" cy="170" r="30"/><circle cx="910" cy="190" r="22"/></g>'
+      : '<g fill="#5fa04a"><circle cx="880" cy="200" r="76"/><circle cx="824" cy="236" r="54"/><circle cx="940" cy="232" r="56"/></g><g fill="#78b85a"><circle cx="858" cy="172" r="34"/><circle cx="912" cy="196" r="26"/></g>' + (season === 'spring' || season === 'easter' ? '<g fill="#ffc2d6">' + [[850, 190], [900, 160], [930, 230], [830, 240], [880, 250]].map(p => '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="6"/>').join('') + '</g>' : '<g fill="#e8384a">' + [[850, 200], [905, 170], [930, 236], [836, 246]].map(p => '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="7"/>').join('') + '</g>'));
+  // Zaun
+  let fence = '<path d="M0 352h1000M0 396h1000" stroke="#d9b98a" stroke-width="10"/>';
+  for (let x = 6; x < 1000; x += 46) fence += '<path d="M' + x + ' 430V330l14 -16 14 16V430Z" fill="#f3e2c4" stroke="#c9a676" stroke-width="2"/>' + (winter ? '<path d="M' + (x - 1) + ' 332l15 -18 15 18q-15 -4 -30 0Z" fill="#fff"/>' : '');
+  back += fence;
+  // Hauswand mit Tür links
+  back += '<path d="M0 120h140v320H0Z" fill="#f2d9b8"/><path d="M0 120h150l-10 -14H0Z" fill="#b5654a"/>' +
+    '<g data-cz="place" class="cz-hit cz-door"><rect x="22" y="230" width="96" height="200" rx="10" fill="#9a5f3e"/><rect x="32" y="242" width="76" height="80" rx="6" fill="#ffe7b0" opacity=".85"/><path d="M70 242v80M32 282h76" stroke="#9a5f3e" stroke-width="5"/><circle cx="100" cy="350" r="6" fill="#f2c14e"/><text x="70" y="412" text-anchor="middle" font-size="22" font-family="sans-serif" font-weight="800" fill="#fff" opacity=".9">⌂</text></g>' +
+    '<rect x="2" y="140" width="40" height="40" rx="4" fill="#bfe0f2" stroke="#fff" stroke-width="5"/>';
+  // Steinmauer rechts
+  back += '<g><path d="M760 345h200v85H760Z" fill="#b8b0a4"/>' + [[760, 345, 60], [820, 345, 70], [890, 345, 70], [775, 373, 70], [845, 373, 60], [905, 373, 55], [760, 401, 55], [815, 401, 75], [890, 401, 70]].map(r => '<rect x="' + r[0] + '" y="' + r[1] + '" width="' + (r[2] - 4) + '" height="25" rx="7" fill="#cfc7ba" stroke="#9c9488" stroke-width="2"/>').join('') + (winter ? '<path d="M758 346q100 -16 204 0v-6q-100 -14 -204 0Z" fill="#fff"/>' : '<path d="M770 345q10 -20 22 0M930 345q6 -16 14 0" fill="#6fae4a"/>') + '</g>';
+  back += '</svg>';
+  let mid = open + defs + '<path d="M0 420H1000V760H0Z" fill="url(#czgg)"/>';
+  for (let k = 0; k < 7; k++) mid += '<path d="M' + (500 - 60 - k * 140) + ' 760L' + (500 - 12 - k * 22) + ' 420H' + (500 + 12 - k * 22 + 22) + '" fill="none"/><path d="M' + (-300 + k * 260) + ' 760L' + (380 + k * 44) + ' 420L' + (400 + k * 44) + ' 420L' + (-170 + k * 260) + ' 760Z" fill="#fff" opacity="' + (winter ? 0.05 : 0.06) + '"/>';
+  // Trittsteine
+  [[500, 720, 46], [486, 640, 38], [510, 572, 32], [494, 516, 26], [506, 470, 20], [498, 436, 15]].forEach(s => { mid += '<ellipse cx="' + s[0] + '" cy="' + (s[1] + 4) + '" rx="' + s[2] + '" ry="' + (s[2] * 0.36) + '" fill="#6a7a5a" opacity=".35"/><ellipse cx="' + s[0] + '" cy="' + s[1] + '" rx="' + s[2] + '" ry="' + (s[2] * 0.34) + '" fill="#d8d2c6"/>'; });
+  if (winter) mid += '<g fill="#fff" opacity=".75"><ellipse cx="220" cy="560" rx="160" ry="22"/><ellipse cx="800" cy="545" rx="140" ry="18"/><ellipse cx="500" cy="740" rx="420" ry="30"/></g>';
+  else mid += '<g>' + [[60, 470, '#ff8fb0'], [420, 445, '#ffd34a'], [580, 450, '#fff'], [940, 470, '#b9a2e6'], [400, 700, '#ffd34a'], [610, 690, '#ff8fb0']].map(f => '<g transform="translate(' + f[0] + ' ' + f[1] + ')"><path d="M0 0v12" stroke="#4e8a32" stroke-width="2"/>' + [0, 72, 144, 216, 288].map(a => '<circle cx="' + (Math.cos(a / 57.3) * 4).toFixed(1) + '" cy="' + (Math.sin(a / 57.3) * 4).toFixed(1) + '" r="3.4" fill="' + f[2] + '"/>').join('') + '<circle r="2.4" fill="#f2b14e"/></g>').join('') + '</g>';
+  [0, 1, 2, 3].forEach(i => { mid += gardenBedSVG(i, now); });
+  // Gießkanne
+  mid += '<g transform="translate(340 690) scale(.9)"><ellipse cx="0" cy="30" rx="42" ry="8" fill="#2a4a1a" opacity=".2"/><path d="M-30 -10h50l-4 40h-42Z" fill="#7fb8d8"/><path d="M20 -2l34 -22" stroke="#7fb8d8" stroke-width="8" stroke-linecap="round"/><path d="M-26 -12q20 -26 40 0" stroke="#5a98b8" stroke-width="6" fill="none"/></g>';
+  mid += '</svg>';
+  let shade = open + defs;
+  if (night) shade += '<rect width="1000" height="760" fill="#1a1846" opacity=".36"/>' + (winter ? '' : '<g class="cz-flies">' + [[200, 500], [420, 380], [700, 460], [860, 560], [300, 640]].map((p, k) => '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="4" fill="#fff59a" style="animation-delay:-' + k * 0.7 + 's"/>').join('') + '</g>');
+  else if (dusk) shade += '<rect width="1000" height="760" fill="#ff9a5c" opacity=".1"/>';
+  else shade += '<path d="M620 0L1000 0 1000 380Z" fill="#fff6c8" opacity=".12"/>';
+  if (winter && !night) shade += '<g class="cz-snow">' + [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(k => '<circle cx="' + ((k * 83) % 1000) + '" cy="' + ((k * 57) % 300) + '" r="' + (2 + k % 3) + '" fill="#fff" style="animation-delay:-' + (k * 0.9).toFixed(1) + 's"/>').join('') + '</g>';
+  shade += '</svg>';
+  const front = open + '<g fill="' + (winter ? '#b9d0a8' : '#5fa042') + '">' + [[0, 760], [40, 760], [80, 760], [880, 760], [930, 760], [970, 760]].map((p, k) => '<path d="M' + p[0] + ' ' + p[1] + 'q' + (6 + k % 3 * 4) + ' -40 ' + (-6 + k * 3 % 10) + ' -' + (60 + (k * 13) % 30) + 'q10 30 14 ' + (60 + (k * 13) % 30) + 'Z"/>').join('') + '</g></svg>';
+  return { back: back, mid: mid, shade: shade, front: front, night: night };
+}
+function czPlotTap(i) {
+  const g = G(), pl = g.plots[i], now = petNow();
+  if (!pl) { czSeedSheet(i); return; }
+  const st = plotStage(pl, now);
+  if (st === 3) { gardenHarvest(i); return; }
+  if (!pl.w) {
+    pl.w = now;
+    petTask('water');
+    sfx('swish');
+    czDrops(i);
+    if (Math.random() < 0.5 && S.pet && !S.pet.sleep) setTimeout(() => czSay(pick(['Iiih, Wasser! *springt zur Seite*', '*beobachtet die Tropfen skeptisch*', 'Wächst das jetzt schneller?'])), 500);
+    cz.sig = ''; czRender(true); save();
+    return;
+  }
+  const left = Math.max(0, (1 - plotProg(pl, now)) * CROP[pl.id].min * 60000 / 2);
+  czToast(CROP[pl.id].ic + ' ' + CROP[pl.id].n + ' – noch etwa ' + czDur(left) + '. Gegossen ✓');
+}
+function czDur(ms) { const m = Math.ceil(ms / 60000); return m >= 60 ? Math.floor(m / 60) + ' Std. ' + (m % 60 ? (m % 60) + ' Min.' : '') : m + ' Min.'; }
+function czDrops(i) {
+  const fx = document.getElementById('cz-fx'), b = GARDEN_BEDS[i];
+  if (!fx || reducedMotion()) return;
+  for (let k = 0; k < 9; k++) {
+    const e = document.createElement('i');
+    e.className = 'cz-drop';
+    e.style.left = ((b.x + b.w * (0.15 + 0.7 * Math.random())) / 10) + '%';
+    e.style.top = ((b.y - 110) / 7.6) + '%';
+    e.style.animationDelay = (k * 0.07) + 's';
+    fx.appendChild(e);
+    setTimeout(() => e.remove(), 1300);
+  }
+}
+function gardenHarvest(i) {
+  const g = G(), pl = g.plots[i], c = CROP[pl.id];
+  const n = c.y + (pl.w ? 1 : 0) - (c.id === 'pumpkin' || c.id === 'sunflower' ? (pl.w ? 1 : 0) : 0);
+  g.plots[i] = null;
+  g.harvests++;
+  if (c.coins) { const got = addCoins(c.coins); czToast('🌻 Sonnenblume geerntet – verkauft für ' + got + ' Katzentaler!'); }
+  else { g.pantry[c.id] = (g.pantry[c.id] || 0) + n; czToast('🧺 ' + n + '× ' + c.n + ' geerntet! Ab in die Vorratskammer.'); }
+  petTask('harvest');
+  petXp(4);
+  petLog('🧺 ' + c.n + ' geerntet.');
+  sfx('up');
+  const fx = document.getElementById('cz-fx'), b = GARDEN_BEDS[i];
+  if (fx && !reducedMotion()) for (let k = 0; k < 5; k++) { const e = document.createElement('i'); e.className = 'cz-p harvest'; e.textContent = c.ic; e.style.left = ((b.x + b.w * (0.2 + 0.6 * Math.random())) / 10) + '%'; e.style.top = ((b.y - 40) / 7.6) + '%'; e.style.animationDelay = (k * 0.08) + 's'; fx.appendChild(e); setTimeout(() => e.remove(), 1600); }
+  if (S.pet && !S.pet.sleep) setTimeout(() => { czFace(c.id === 'catnip' ? 'goofy' : 'happy', 1800); czSay(c.id === 'catnip' ? '*schnüffel* … OH. OH JA. 🌿' : pick(['Ich hab mitgeholfen! (Hab ich nicht.)', 'Lecker aussehend!', '*inspiziert die Ernte*'])); }, 400);
+  cz.sig = ''; czRender(true); save();
+}
+function czSeedSheet(i) {
+  cz.seedPlot = i;
+  const g = G();
+  czSheet('<div class="cz-sheetbox shop">' + czSheetHead('🌱 Was pflanzen wir?') + czPantryHtml() + '<div class="cz-foods">' + GARDEN_CROPS.map(c => '<button class="cz-food" data-cz="plant" data-id="' + c.id + '"><span>' + c.ic + '</span><div><b>' + c.n + '</b><small>' + czDur(c.min * 60000) + ' · ' + (c.coins ? '+' + c.coins + ' 🪙' : c.y + '× Ernte') + ' — ' + c.txt + '</small></div><em class="buy' + (S.coins < c.cost ? ' no' : '') + '">🪙 ' + c.cost + '</em></button>').join('') +
+    '</div><div class="cz-tip">💧 Tipp: Gießen lässt die Pflanze doppelt so schnell wachsen und bringt eine Extra-Ernte. Pflanzen wachsen auch, wenn du nicht da bist.' + (g.harvests ? '' : ' Aus der Ernte kannst du unter „Kochen“ leckere Gerichte zaubern!') + '</div></div>');
+}
+function gardenPlant(id) {
+  const c = CROP[id], g = G(), i = cz.seedPlot;
+  if (!c || i == null || g.plots[i]) return;
+  if (S.coins < c.cost) { czToast('🪙 Dir fehlen ' + (c.cost - S.coins) + ' Katzentaler.'); return; }
+  S.coins -= c.cost;
+  g.plots[i] = { id: id, t0: petNow(), w: 0 };
+  petTask('plant');
+  czSheet('');
+  sfx('buy');
+  cz.sig = ''; czRender(true); save();
+  if (S.pet && !S.pet.sleep) setTimeout(() => czSay(pick(['*buddelt hilfsbereit mit* … oh, falsches Loch.', 'Wann ist es fertig? Jetzt? Und jetzt?', '*setzt sich neben das Beet und wartet*'])), 400);
+}
+function czPantryHtml() {
+  const g = G(), bag = H().bag || {};
+  const items = GARDEN_CROPS.filter(c => g.pantry[c.id] > 0).map(c => '<span class="cz-chip">' + c.ic + ' ' + g.pantry[c.id] + '</span>')
+    .concat(POND_FISH.filter(f => bag[f.id] > 0).map(f => '<span class="cz-chip fish">🐟 ' + f.n + ' ' + bag[f.id] + '</span>'));
+  return '<div class="cz-pantry"><small>Vorratskammer</small>' + (items.length ? items.join('') : '<i>noch leer – ernte im Garten oder geh angeln</i>') + '</div>';
+}
+
+/* ---------- Kochen ---------- */
+function recipeHave(k) {
+  const g = G(), bag = H().bag || {};
+  if (k === 'anyfish') return POND_FISH.filter(f => !f.junk).reduce((a, f) => a + (bag[f.id] || 0), 0);
+  if (CROP[k]) return g.pantry[k] || 0;
+  return bag[k] || 0;
+}
+function recipeName(k) { return k === 'anyfish' ? '🐟 Fisch' : CROP[k] ? CROP[k].ic + ' ' + CROP[k].n : '🐟 ' + POND_BY[k].n; }
+function recipeCan(r) { return Object.keys(r.need).every(k => recipeHave(k) >= r.need[k]); }
+function czCookSheet() {
+  const g = G();
+  czSheet('<div class="cz-sheetbox shop">' + czSheetHead('👩‍🍳 Katzenküche') + czPantryHtml() +
+    '<div class="cz-recipes">' + RECIPES.map(r => {
+      const can = recipeCan(r);
+      return '<div class="cz-recipe' + (can ? ' can' : '') + '"><span class="ic">' + r.ic + '</span><div><b>' + r.n + (g.meals[r.id] ? ' <i class="tag love">' + g.meals[r.id] + '× fertig</i>' : '') + '</b><small>' + r.txt + ' +' + r.h + ' Sattheit, +' + r.f + ' Laune</small><div class="cz-need">' + Object.keys(r.need).map(k => '<span class="' + (recipeHave(k) >= r.need[k] ? 'ok' : 'no') + '">' + r.need[k] + '× ' + recipeName(k) + '</span>').join('') + '</div></div>' +
+        '<button class="cz-claim' + (can ? '' : ' off') + '" data-cz="cook" data-id="' + r.id + '"' + (can ? '' : ' disabled') + '>Kochen</button></div>';
+    }).join('') + '</div><div class="cz-tip">Selbst Gekochtes findest du beim Füttern unter „Aus der Katzenküche“. Es macht viel satter und glücklicher als normales Futter.</div></div>');
+}
+function petCook(id) {
+  const r = RECIPE[id], g = G(), bag = H().bag || {};
+  if (!r || !recipeCan(r)) return;
+  Object.keys(r.need).forEach(k => {
+    let n = r.need[k];
+    if (k === 'anyfish') { POND_FISH.filter(f => !f.junk).sort((a, b) => a.coins - b.coins).forEach(f => { const t = Math.min(n, bag[f.id] || 0); bag[f.id] = (bag[f.id] || 0) - t; n -= t; }); }
+    else if (CROP[k]) g.pantry[k] -= n;
+    else bag[k] -= n;
+  });
+  g.meals[id] = (g.meals[id] || 0) + 1;
+  g.cooked++;
+  if (id === 'feast') g.feastEver = 1;
+  petTask('cook');
+  petLog('👩‍🍳 ' + r.n + ' gekocht.');
+  sfx('up');
+  const sh = document.querySelector('#cz-sheet .cz-sheetbox');
+  if (sh) {
+    const pot = document.createElement('div');
+    pot.className = 'cz-pot';
+    pot.innerHTML = '<div class="cz-potin"><svg viewBox="0 0 160 120"><g class="cz-steam" stroke="#d8c2ae" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"><path d="M54 30q-8 -10 0 -20t0 -20"/><path d="M80 26q-8 -10 0 -20t0 -20"/><path d="M106 30q-8 -10 0 -20t0 -20"/></g><path d="M20 50h120l-10 58q-2 8 -12 8H42q-10 0 -12 -8Z" fill="#d84a3a"/><rect x="12" y="42" width="136" height="14" rx="7" fill="#e86a5a"/><path d="M6 60h14M140 60h14" stroke="#a83a2a" stroke-width="8" stroke-linecap="round"/><ellipse cx="56" cy="78" rx="10" ry="16" fill="#fff" opacity=".18"/></svg><b>' + r.ic + ' ' + r.n + '</b><small>blubb … blubb … fertig!</small></div>';
+    sh.appendChild(pot);
+    setTimeout(() => { czCookSheet(); }, 1500);
+  }
+  save();
+}
+function petEatMeal(id) {
+  const r = RECIPE[id], g = G(), p = S.pet;
+  if (!r || !g.meals[id] || cz.busy) return;
+  if (p.sleep) { czSay('Zzz …'); return; }
+  if (p.h >= 96) { czSay('Ich bin pappsatt! Heb es mir auf.'); return; }
+  g.meals[id]--;
+  petGain('h', r.h); petGain('f', r.f); if (r.c) petGain('c', r.c);
+  petXp(r.xp); petCared();
+  petTask('feed');
+  p.fed = (p.fed || 0) + 1;
+  petLog(r.ic + ' ' + r.n + ' gegessen – ein Festmahl!');
+  cz.pose = 'sit'; cz.spot = cz.place === 'garden' ? 'lawn' : 'rug';
+  czAnim('eat', 2600, r.ic, pick(['SELBST GEKOCHT?! Für MICH?! 😻', 'Das ist das Beste, was ich je gegessen hab!', 'Mmmmh … *schnurrt beim Kauen*', 'Kompliment an die Küche!']));
+  if (r.goofy) cz.goofyUntil = petNow() + 12000;
+  if (r.party) setTimeout(() => czParty(S.pet, true), 2700);
+  setTimeout(() => petFx('lvl'), 700);
+  sfx('pop'); save();
+}
+function czMealsHtml() {
+  const g = G(), have = RECIPES.filter(r => g.meals[r.id] > 0);
+  if (!have.length) return '';
+  return '</div><div class="cz-sub">👩‍🍳 Aus der Katzenküche</div><div class="cz-foods">' + have.map(r => '<button class="cz-food meal" data-cz="feedmeal" data-id="' + r.id + '"><span>' + r.ic + '</span><div><b>' + r.n + '</b><small>+' + r.h + ' Sattheit, +' + r.f + ' Laune</small></div><em>' + g.meals[r.id] + '×</em></button>').join('');
+}
+
+/* ---------- Katzenschau ---------- */
+function showCatOfDay() { const d = dayKey(); let s = 0; for (const ch of d) s += ch.charCodeAt(0); return SHOW_CATS[s % SHOW_CATS.length]; }
+function showScore(p, cat) {
+  const m = petMood(p);
+  let base;
+  if (cat.id === 'fluff') base = p.c / 100 * 6 + (p.c >= 95 ? 1.5 : 0);
+  else if (cat.id === 'trick') { const learned = Object.keys(p.tricks || {}).filter(k => p.tricks[k] >= 100).length; base = Math.min(6, learned * 1.1 + (p.tricksDone || 0) / 40); }
+  else if (cat.id === 'style') base = (p.acc.hat ? 2.4 : 0) + (p.acc.neck ? 2.2 : 0) + (p.acc.hat === 'crown' || p.acc.neck === 'pearl' ? 1.2 : 0) + petComfy() / 40;
+  else base = m / 100 * 6;
+  base += Math.min(1.5, p.lvl * 0.08) + (m >= 70 ? 0.6 : m < 35 ? -1 : 0);
+  return SHOW_JUDGES.map(() => clamp(Math.round((base + 1.4 + Math.random() * 2.4) * 2) / 2, 1, 10));
+}
+function czShowSheet() {
+  const h = H(), cat = showCatOfDay(), done = h.showDay === dayKey(), all = petAll();
+  const judges = SHOW_JUDGES.map(j => '<div class="czs-judge"><div class="czs-jface">' + petCatSVG(PET_BREED[j.breed], { mood: 'ok', age: 1, acc: { hat: j.hat } }) + '</div><small>' + j.n + '</small></div>').join('');
+  const tr = h.trophies || {};
+  czSheet('<div class="cz-sheetbox shop show">' + czSheetHead('🏆 Katzenschau') +
+    '<div class="czs-banner"><span>' + cat.ic + '</span><div><small>Heutige Kategorie</small><b>' + cat.n + '</b></div></div>' +
+    '<div class="czs-judges">' + judges + '</div>' +
+    (done ? '<div class="cz-tip">Für heute ist die Schau vorbei. Morgen gibt es eine neue Kategorie! 🗓️</div>'
+      : '<div class="cz-sub">Wer tritt an?</div><div class="czs-pick">' + all.map((p, k) => '<button class="czs-cand' + (p.sleep ? ' off' : '') + '" data-cz="showgo" data-i="' + k + '"' + (p.sleep ? ' disabled' : '') + '>' + czMiniFace(p) + '<b>' + esc(p.name) + '</b><small>' + (p.sleep ? 'schläft' : 'Antreten!') + '</small></button>').join('') + '</div>' +
+        '<div class="cz-tip">Tipp: ' + (cat.id === 'fluff' ? 'Bürste deine Katze vorher, bis die Pflege bei 100 % ist.' : cat.id === 'trick' ? 'Je mehr Tricks sie perfekt kann, desto besser.' : cat.id === 'style' ? 'Halsband und Hut machen Eindruck – und ein gemütliches Zuhause auch.' : 'Eine glückliche, satte Katze strahlt am meisten.') + '</div>') +
+    '<div class="czs-trophies">🥇 ' + (tr.gold || 0) + ' · 🥈 ' + (tr.silver || 0) + ' · 🥉 ' + (tr.bronze || 0) + '</div></div>');
+}
+function petShowGo(k) {
+  const h = H(), all = petAll(), p = all[k], cat = showCatOfDay();
+  if (!p || p.sleep || h.showDay === dayKey()) return;
+  h.showDay = dayKey();
+  h.shows = (h.shows || 0) + 1;
+  petTask('show');
+  const sc = showScore(p, cat), tot = sc.reduce((a, b) => a + b, 0);
+  const rivals = SHOW_RIVALS.slice().sort(() => Math.random() - 0.5).slice(0, 3).map(n => ({ n: n, s: Math.round((16 + Math.random() * 11) * 2) / 2 }));
+  const board = rivals.concat([{ n: p.name, s: tot, me: 1 }]).sort((a, b) => b.s - a.s || (a.me ? -1 : 1));
+  const place = board.findIndex(x => x.me) + 1;
+  const sh = document.querySelector('#cz-sheet .cz-sheetbox');
+  if (!sh) return;
+  sh.innerHTML = czSheetHead('🏆 Katzenschau · ' + cat.n) +
+    '<div class="czs-stage"><div class="czs-spot"></div><div class="czs-cat">' + petCatSVG(petLookOf(p), { mood: 'happy', age: petAgeVal(p), acc: p.acc }) + '</div><div class="czs-podest">' + esc(p.name) + '</div></div>' +
+    '<div class="czs-judges">' + SHOW_JUDGES.map((j, i) => '<div class="czs-judge"><div class="czs-jface">' + petCatSVG(PET_BREED[j.breed], { mood: 'ok', age: 1, acc: { hat: j.hat } }) + '</div><div class="czs-card" id="czs-c' + i + '">?</div></div>').join('') + '</div>' +
+    '<div id="czs-res"></div>';
+  sc.forEach((v, i) => setTimeout(() => {
+    const c = document.getElementById('czs-c' + i);
+    if (c) { c.textContent = v.toLocaleString('de-DE'); c.classList.add('on'); if (v >= 9) c.classList.add('top'); }
+    tone(440 + v * 50, 0, 0.12, 'triangle', 0.05);
+  }, 900 + i * 900));
+  setTimeout(() => {
+    const prize = [60, 35, 20, 10][place - 1], tro = ['gold', 'silver', 'bronze'][place - 1];
+    const got = addCoins(prize);
+    if (tro) h.trophies[tro] = (h.trophies[tro] || 0) + 1;
+    if (place === 1) { const a = S.pet; S.pet = p; petXp(30); S.pet = a; } else { const a = S.pet; S.pet = p; petXp(10); S.pet = a; }
+    petLog('🏆 Katzenschau „' + cat.n + '“: ' + p.name + ' wird ' + place + '.!');
+    const r = document.getElementById('czs-res');
+    if (r) r.innerHTML = '<div class="czs-result p' + place + '"><b>' + ['🥇 1. Platz!', '🥈 2. Platz!', '🥉 3. Platz!', '🎀 4. Platz – Teilnahme-Schleife'][place - 1] + '</b><small>' + ['Die Jury ist hin und weg!', 'Knapp daneben – fast perfekt!', 'Ein Pokal ist ein Pokal!', 'Nächstes Mal klappt es bestimmt.'][place - 1] + ' +' + got + ' Katzentaler' + (tro ? ' · Pokal kommt ins Regal' : '') + '</small></div>' +
+      '<ol class="czs-board">' + board.map(x => '<li class="' + (x.me ? 'me' : '') + '"><span>' + esc(x.n) + '</span><em>' + x.s.toLocaleString('de-DE') + '</em></li>').join('') + '</ol>' +
+      '<button class="cz-big" data-cz="sheetclose">Zurück ins Zimmer</button>';
+    sfx(place === 1 ? 'rare' : 'up');
+    if (place === 1) czHearts(10);
+    cz.sig = '';
+    save();
+  }, 900 + 3 * 900 + 500);
+}
+function czTrophyShelf() {
+  const t = (S.home && S.home.trophies) || {};
+  const list = [].concat(Array(Math.min(3, t.gold || 0)).fill('#f2c14e'), Array(Math.min(2, t.silver || 0)).fill('#cfd6de'), Array(Math.min(2, t.bronze || 0)).fill('#d08a4e')).slice(0, 5);
+  if (!list.length) return '';
+  let s = '<g class="cz-trophy"><rect x="748" y="262" width="154" height="9" rx="3" fill="#8a5a3a"/><path d="M760 271l8 12M890 271l-8 12" stroke="#6a4028" stroke-width="5"/>';
+  list.forEach((c, k) => { const x = 772 + k * 27; s += '<g transform="translate(' + x + ' 262) scale(1.25)"><path d="M-9 -30h18q0 16 -9 18q-9 -2 -9 -18Z" fill="' + c + '"/><path d="M-9 -27q-7 0 -6 6t7 4M9 -27q7 0 6 6t-7 4" stroke="' + c + '" stroke-width="2.4" fill="none"/><rect x="-2" y="-13" width="4" height="7" fill="' + c + '"/><rect x="-7" y="-6" width="14" height="6" rx="1.5" fill="#6a4028"/><path d="M-5 -27q2 6 2 10" stroke="#fff" stroke-width="2" opacity=".5"/></g>'; });
+  return s + '</g>';
+}
+
+/* ---------- Klicks ---------- */
+function czMoreClick(a, t) {
+  if (a === 'taskclaim') petTaskClaim(+t.getAttribute('data-i'));
+  else if (a === 'place') czGoPlace(cz.place === 'garden' ? 'room' : 'garden');
+  else if (a === 'plot') czPlotTap(+t.getAttribute('data-i'));
+  else if (a === 'plant') gardenPlant(t.getAttribute('data-id'));
+  else if (a === 'cookmenu') { cz.pending = ''; czCookSheet(); }
+  else if (a === 'cook') petCook(t.getAttribute('data-id'));
+  else if (a === 'feedmeal') { czSheet(''); petEatMeal(t.getAttribute('data-id')); }
+  else if (a === 'show') { cz.pending = ''; czShowSheet(); }
+  else if (a === 'showgo') petShowGo(+t.getAttribute('data-i'));
+  else return false;
+  return true;
+}
+
+const CSS_PET_MORE = `
+.cz-tasks{background:#fffaf2;border:1px solid #f0dcc4;border-radius:18px;padding:10px 12px;margin:0 0 12px;box-shadow:0 2px 0 #f2e2cc}
+.cz-taskhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}
+.cz-taskhead b{font-size:15px;color:#6a4028}.cz-taskhead small{font-size:11.5px;color:#a07a58}
+.cz-task{display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:8px;padding:6px 0;border-top:1px dashed #f0dcc4}
+.cz-task .ic{font-size:20px;text-align:center}.cz-task b{font-size:13px;font-weight:700;color:#5a3a22;display:block;margin-bottom:4px}
+.cz-task em{font-style:normal;font-size:12px;font-weight:800;color:#b08a66}.cz-task em.ok{color:#4fa05a;font-size:18px}
+.cz-task.done b{text-decoration:line-through;opacity:.55}.cz-task .cz-bar.mini{height:6px}
+.cz-task .cz-bar.mini i{background:linear-gradient(90deg,#9ad37a,#5fb05a)}
+.cz-claim{border:0;border-radius:999px;padding:7px 12px;font:800 12.5px inherit;font-family:inherit;color:#fff;background:linear-gradient(180deg,#ffb35a,#f08a2c);box-shadow:0 3px 0 #c86a1a;cursor:pointer;white-space:nowrap}
+.cz-claim:active{transform:translateY(2px);box-shadow:0 1px 0 #c86a1a}
+.cz-claim.off{background:#e6dccf;box-shadow:0 3px 0 #cbbca8;color:#a08a74;cursor:default}
+.cz-task.ready .cz-claim{animation:czclaim 1.2s ease-in-out infinite}
+@keyframes czclaim{50%{transform:scale(1.08)}}
+.cz-plot{cursor:pointer}
+.cz-plot:hover>path:first-of-type{filter:brightness(1.08)}
+.cz-thirst{animation:czbob 1.6s ease-in-out infinite;transform-box:fill-box}
+.cz-plus{opacity:.9;animation:czbob 2.4s ease-in-out infinite;transform-box:fill-box}
+@keyframes czbob{50%{translate:0 -6px}}
+.cz-ripe path{animation:cztw 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.cz-ripe path:nth-child(2){animation-delay:-.5s}.cz-ripe path:nth-child(3){animation-delay:-.9s}
+@keyframes cztw{0%,100%{opacity:.2;scale:.6}50%{opacity:1;scale:1.15}}
+.cz-twinkle{animation:cztw 3s ease-in-out infinite}
+.cz-cloud{animation:czcloud 40s linear infinite alternate}
+@keyframes czcloud{to{transform:translateX(60px)}}
+.cz-sunfl{animation:czsway 5s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes czsway{50%{rotate:5deg}}
+.cz-flies circle{animation:czfly 4s ease-in-out infinite;transform-box:fill-box}
+@keyframes czfly{0%,100%{opacity:.2;translate:0 0}50%{opacity:1;translate:20px -16px}}
+.cz-snow circle{animation:czsnow 9s linear infinite}
+@keyframes czsnow{from{transform:translateY(-40px)}to{transform:translateY(780px)}}
+.cz-door{cursor:pointer}.cz-door:hover rect:first-child{filter:brightness(1.1)}
+.cz-drop{position:absolute;width:6px;height:10px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#6ab8ec;animation:czdrop .9s ease-in forwards;pointer-events:none}
+@keyframes czdrop{from{transform:translateY(0);opacity:1}to{transform:translateY(90px);opacity:0}}
+.cz-p.harvest{font-size:24px;animation:czharv 1.5s ease-out forwards}
+@keyframes czharv{0%{transform:translateY(0) scale(.6);opacity:0}20%{opacity:1;transform:translateY(-30px) scale(1.2)}100%{transform:translateY(-80px) scale(1);opacity:0}}
+.cz-pantry{display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:#fbf2e4;border-radius:14px;padding:8px 10px;margin:0 0 10px}
+.cz-pantry small{width:100%;font-weight:800;color:#a07a58;font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+.cz-pantry i{font-size:12px;color:#a08a74}
+.cz-chip{background:#fff;border:1px solid #f0dcc4;border-radius:999px;padding:3px 9px;font-size:12.5px;font-weight:700;color:#5a3a22}
+.cz-chip.fish{background:#eef6fb;border-color:#cfe4f0}
+.cz-recipes{display:flex;flex-direction:column;gap:8px}
+.cz-recipe{display:grid;grid-template-columns:42px 1fr auto;gap:10px;align-items:center;background:#fff;border:1px solid #f0e2d0;border-radius:16px;padding:10px;opacity:.78}
+.cz-recipe.can{opacity:1;border-color:#ffd29a;box-shadow:0 2px 0 #ffe2bc}
+.cz-recipe .ic{font-size:30px;text-align:center}.cz-recipe b{font-size:14px;color:#5a3a22}.cz-recipe small{display:block;font-size:11.5px;color:#9a7a5a;margin:2px 0 5px}
+.cz-need{display:flex;flex-wrap:wrap;gap:4px}.cz-need span{font-size:11px;font-weight:700;border-radius:999px;padding:2px 7px}
+.cz-need .ok{background:#e6f5dc;color:#3f8a3a}.cz-need .no{background:#f8e6e2;color:#b25a4a}
+.cz-food.meal{border-color:#ffd29a;background:linear-gradient(180deg,#fffaf0,#fff3dc)}
+.cz-pot{position:absolute;inset:0;background:rgba(255,248,238,.94);display:flex;align-items:center;justify-content:center;border-radius:inherit;z-index:5;animation:czfade .25s ease}
+.cz-potin{text-align:center}.cz-potin svg{width:150px;animation:czpot .5s ease-in-out infinite alternate}
+.cz-potin b{display:block;font-size:17px;color:#5a3a22;margin-top:8px}.cz-potin small{color:#a07a58}
+.cz-steam{animation:czsteam 1.2s ease-in-out infinite}
+@keyframes czsteam{from{transform:translateY(6px);opacity:.3}to{transform:translateY(-4px);opacity:.9}}
+@keyframes czpot{to{transform:rotate(3deg) translateY(-2px)}}
+@keyframes czfade{from{opacity:0}}
+.cz-sheetbox{position:relative}
+.czs-banner{display:flex;gap:12px;align-items:center;background:linear-gradient(135deg,#ffe7b8,#ffd0dc);border-radius:18px;padding:10px 14px;margin-bottom:10px}
+.czs-banner span{font-size:32px}.czs-banner small{display:block;font-size:11px;font-weight:800;color:#a0604a;text-transform:uppercase;letter-spacing:.06em}.czs-banner b{font-size:18px;color:#5a2a1a}
+.czs-judges{display:flex;justify-content:space-around;gap:6px;margin:6px 0 10px}
+.czs-judge{display:flex;flex-direction:column;align-items:center;gap:4px;width:30%}
+.czs-jface{width:74px;height:58px;overflow:hidden;border-radius:16px 16px 12px 12px;background:radial-gradient(circle at 50% 110%,#fff4e0,#ffe2c0)}
+.czs-jface svg{width:100%;height:auto;display:block;margin-top:2px}
+.czs-judge small{font-size:10.5px;font-weight:700;color:#8a6a4a;text-align:center;line-height:1.15}
+.czs-card{width:52px;height:40px;border-radius:10px;background:#fff;border:2px solid #f0dcc4;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;color:#c8b8a4;transform:rotateY(90deg) scale(.8);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.czs-card{transform:none}
+.czs-card.on{color:#5a3a22;border-color:#ffb35a;transform:scale(1.12);animation:czcard .45s ease}
+.czs-card.top{background:#fff3c8;color:#b8761a}
+@keyframes czcard{from{transform:rotateY(90deg)}to{transform:scale(1.12)}}
+.czs-pick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.czs-cand{flex:1 1 40%;display:flex;flex-direction:column;align-items:center;gap:3px;border:2px solid #f0dcc4;background:#fff;border-radius:16px;padding:10px 6px;cursor:pointer;font-family:inherit}
+.czs-cand b{font-size:14px;color:#5a3a22}.czs-cand small{font-size:11px;font-weight:800;color:#f08a2c}
+.czs-cand.off{opacity:.5}.czs-cand .cz-mini{width:30px;height:30px}
+.czs-cand:not(.off):hover{border-color:#ffb35a;transform:translateY(-2px)}
+.czs-trophies{text-align:center;font-weight:800;color:#8a6a4a;font-size:13px;margin-top:6px}
+.czs-stage{position:relative;height:190px;border-radius:18px;background:linear-gradient(180deg,#5a2a4a,#8a3a5a 70%,#6a2a3a);overflow:hidden;margin-bottom:8px}
+.czs-spot{position:absolute;left:50%;top:-20px;width:240px;height:260px;margin-left:-120px;background:radial-gradient(ellipse at 50% 100%,rgba(255,240,200,.55),transparent 65%);clip-path:polygon(40% 0,60% 0,100% 100%,0 100%)}
+.czs-cat{position:absolute;left:50%;bottom:30px;width:130px;margin-left:-65px;animation:czshowcat 2.4s ease-in-out infinite}
+.czs-cat svg{width:100%;display:block}
+@keyframes czshowcat{50%{transform:translateY(-3px) rotate(-1.5deg)}}
+.czs-podest{position:absolute;left:50%;bottom:6px;width:150px;margin-left:-75px;height:30px;border-radius:8px 8px 4px 4px;background:linear-gradient(180deg,#ffd36a,#d89a2a);color:#6a3a0a;font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center}
+.czs-result{text-align:center;padding:10px;border-radius:16px;background:#fff3dc;margin:6px 0 8px;animation:czcard .5s ease}
+.czs-result b{display:block;font-size:20px;color:#5a3a22}.czs-result small{color:#8a6a4a;font-size:12.5px}
+.czs-result.p1{background:linear-gradient(135deg,#fff1b8,#ffd86a)}
+.czs-board{margin:0 0 10px;padding:0 0 0 22px;font-size:13px;color:#6a4a2a}
+.czs-board li{padding:3px 0}.czs-board li span{display:inline-block;min-width:70%}.czs-board li em{font-style:normal;font-weight:800}
+.czs-board li.me{font-weight:900;color:#c8601a}
+`;
+[
+  ['apet34', '🧺', 'Grüner Daumen', 'Ernte 10-mal etwas im Garten.', () => !!S.home && !!S.home.garden && S.home.garden.harvests >= 10],
+  ['apet35', '👩‍🍳', 'Sterne-Köchin', 'Koche 10 Gerichte in der Katzenküche.', () => !!S.home && !!S.home.garden && S.home.garden.cooked >= 10],
+  ['apet36', '🏆', 'Champion', 'Gewinne einen goldenen Pokal bei der Katzenschau.', () => !!S.home && !!S.home.trophies && S.home.trophies.gold >= 1],
+  ['apet37', '📋', 'Fleißige Katzenmama', 'Erledige an 7 Tagen alle Tagesaufgaben.', () => !!S.home && (S.home.taskDays || 0) >= 7],
+  ['apet38', '🌙', 'Festmahl', 'Koche das Mondfisch-Festmahl.', () => !!S.home && !!S.home.garden && ((S.home.garden.meals.feast || 0) > 0 || S.home.garden.feastEver), true]
+].forEach(x => { A(x[0], 'Kätzchen', x[1], x[2], x[3], x[4], x[5]); ACH_BY_ID[x[0]] = ACH[ACH.length - 1]; });
+
+/* ================================================================
+   KATZENZIMMER: Mehr Sachen – Möbel, Outfits, Rassen, Spielzeug,
+   Pflanzen und Rezepte
+   ================================================================ */
+[
+  ['wall', { id: 'sakura', name: 'Kirschblüten', icon: '🌸', cost: 130, comfy: 6 }],
+  ['wall', { id: 'check', name: 'Himmelblaues Karo', icon: '🟦', cost: 70, comfy: 4 }],
+  ['wall', { id: 'fishy', name: 'Fischchen-Tapete', icon: '🐟', cost: 95, comfy: 5, txt: 'Überall Fische! Das ist das Paradies.' }],
+  ['floor', { id: 'check', name: 'Schachbrett-Fliesen', icon: '♟️', cost: 60, comfy: 3 }],
+  ['floor', { id: 'marble', name: 'Marmorboden', icon: '🤍', cost: 150, comfy: 6 }],
+  ['rug', { id: 'paw', name: 'Pfötchen-Teppich', icon: '🐾', cost: 60, comfy: 4 }],
+  ['rug', { id: 'fish', name: 'Fisch-Teppich', icon: '🐠', cost: 75, comfy: 4 }],
+  ['bed', { id: 'donut', name: 'Donut-Bett', icon: '🍩', cost: 110, comfy: 7, sleep: 1.3, txt: 'Ein Donut, in dem man schlafen kann. Genial.' }],
+  ['bed', { id: 'teepee', name: 'Katzen-Tipi', icon: '⛺', cost: 190, comfy: 9, sleep: 1.45 }],
+  ['deco', { id: 'neon', name: 'Neon-Schild „MIAU“', icon: '💡', cost: 100, comfy: 5 }],
+  ['deco', { id: 'climb', name: 'Kletterwand', icon: '🧗', cost: 130, comfy: 7, txt: 'Eine Wand nur zum Klettern? Für mich?' }],
+  ['deco', { id: 'hang', name: 'Hängepflanzen', icon: '🪴', cost: 70, comfy: 4 }],
+  ['lamp', { id: 'lantern', name: 'Papierlaternen', icon: '🏮', cost: 50, comfy: 3 }],
+  ['lamp', { id: 'catlamp', name: 'Katzenlampe', icon: '🐱', cost: 110, comfy: 6 }],
+  ['tree', { id: 'rope', name: 'Sisal-Säule mit Hängematte', icon: '🪢', cost: 110, comfy: 7 }],
+  ['tree', { id: 'house', name: 'Katzenhäuschen', icon: '🏠', cost: 200, comfy: 10, txt: 'Ein eigenes Haus! Mit Dach!' }],
+  ['plant', { id: 'tulips', name: 'Tulpen', icon: '🌷', cost: 45, comfy: 4 }],
+  ['plant', { id: 'cacti', name: 'Kakteen-Trio', icon: '🌵', cost: 40, comfy: 3 }],
+  ['plant', { id: 'bonsai', name: 'Bonsai', icon: '🌳', cost: 95, comfy: 5 }],
+  ['bowl', { id: 'paw', name: 'Pfoten-Napf', icon: '🐾', cost: 45, comfy: 3 }],
+  ['bowl', { id: 'fountain', name: 'Trinkbrunnen', icon: '⛲', cost: 130, comfy: 6, txt: 'Fließendes Wasser! Wie ein Bergbach!' }],
+  ['lights', { id: 'hearts', name: 'Herzchen', icon: '💗', cost: 45, comfy: 3 }],
+  ['lights', { id: 'snow', name: 'Schneeflocken', icon: '❄️', cost: 50, comfy: 3 }],
+  ['win', { id: 'stars', name: 'Sternenvorhang', icon: '🌙', cost: 50, comfy: 3 }],
+  ['win', { id: 'plaid', name: 'Karo-Vorhang', icon: '🟥', cost: 40, comfy: 3 }]
+].forEach(x => {
+  const sl = ROOM_SLOT[x[0]], it = x[1];
+  const noneAt = sl.items.findIndex(i => i.id === 'none' && i !== sl.items[0]);
+  if (noneAt > 0) sl.items.splice(noneAt, 0, it); else sl.items.push(it);
+  ROOM_ITEM[x[0] + ':' + it.id] = it;
+});
+
+/* ---------- Tapeten ---------- */
+Object.assign(RW, {
+  sakura: { a: '#fdeef2', b: '#f8dbe4', base: '#e8a8b8', base2: '#c88090' },
+  check: { a: '#eef4fb', b: '#dde8f5', base: '#9fb8d8', base2: '#7a96bc' },
+  fishy: { a: '#eaf7f6', b: '#d5ecea', base: '#8ccac6', base2: '#5fa8a4' }
+});
+const _roomWall = roomWall;
+roomWall = function (id) {
+  const r = _roomWall(id);
+  let pat = '';
+  if (id === 'sakura') {
+    const bl = (x, y, s, c) => '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')">' + [0, 72, 144, 216, 288].map(a => '<ellipse cx="0" cy="-6" rx="4.4" ry="6.5" fill="' + c + '" transform="rotate(' + a + ')"/>').join('') + '<circle r="2.2" fill="#f6c94e"/></g>';
+    pat = '<pattern id="czp" width="140" height="120" patternUnits="userSpaceOnUse"><path d="M-10 100Q40 70 70 74T150 40" stroke="#b98a7a" stroke-width="3" fill="none" opacity=".5"/>' + bl(40, 80, 1.2, '#f7b8c8') + bl(92, 64, 0.9, '#fbd0dc') + bl(128, 44, 1.1, '#f7b8c8') + bl(20, 26, 0.7, '#fbd0dc') + '<ellipse cx="70" cy="20" rx="3" ry="2" fill="#f7b8c8" opacity=".7" transform="rotate(30 70 20)"/></pattern>';
+  }
+  if (id === 'check') pat = '<pattern id="czp" width="48" height="48" patternUnits="userSpaceOnUse"><rect width="24" height="48" fill="#b8cde8" opacity=".35"/><rect width="48" height="24" fill="#b8cde8" opacity=".35"/><path d="M0 47.5h48M47.5 0v48" stroke="#fff" stroke-width="1" opacity=".5"/></pattern>';
+  if (id === 'fishy') {
+    const f = (x, y, c, fl) => '<g transform="translate(' + x + ' ' + y + ')' + (fl ? ' scale(-1 1)' : '') + '"><ellipse rx="12" ry="6.5" fill="' + c + '"/><path d="M10 0l9-6v12Z" fill="' + c + '"/><circle cx="-6" cy="-1.5" r="1.6" fill="#2a4a4a"/></g>';
+    pat = '<pattern id="czp" width="120" height="100" patternUnits="userSpaceOnUse">' + f(30, 26, '#f6a77a', 0) + f(90, 70, '#7fc0e0', 1) + f(96, 18, '#f6d36a', 1) + '<g fill="#fff" opacity=".6"><circle cx="54" cy="58" r="3"/><circle cx="60" cy="48" r="2"/><circle cx="20" cy="80" r="2.4"/></g></pattern>';
+  }
+  if (pat) r.defs = r.defs.replace(/<pattern id="czp"[\s\S]*<\/pattern>/, '') + pat;
+  return r;
+};
+/* ---------- Böden ---------- */
+const _roomFloor = roomFloor;
+roomFloor = function (id) {
+  if (id !== 'check' && id !== 'marble') return _roomFloor(id);
+  const vs = [0, 0.07, 0.16, 0.28, 0.43, 0.62, 0.84, 1.08];
+  const ao = '<linearGradient id="czao" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2216" stop-opacity=".3"/><stop offset="1" stop-color="#3a2216" stop-opacity="0"/></linearGradient>' +
+    '<linearGradient id="czfs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#5a4050" stop-opacity=".14"/></linearGradient>';
+  const aoDraw = '<rect y="520" width="1000" height="240" fill="url(#czfs)"/><rect y="518" width="1000" height="46" fill="url(#czao)"/>';
+  const quad = (u0, u1, v0, v1, fill, extra) => { const a = floorPt(u0, v0), b = floorPt(u1, v0), c = floorPt(u1, v1), e = floorPt(u0, v1); return '<path d="M' + a[0].toFixed(1) + ' ' + a[1].toFixed(1) + 'L' + b[0].toFixed(1) + ' ' + b[1].toFixed(1) + 'L' + c[0].toFixed(1) + ' ' + c[1].toFixed(1) + 'L' + e[0].toFixed(1) + ' ' + e[1].toFixed(1) + 'Z" fill="' + fill + '"' + (extra || '') + '/>'; };
+  let d;
+  if (id === 'check') {
+    d = '<rect y="520" width="1000" height="240" fill="#f4ead8"/>';
+    for (let r = 0; r < vs.length - 1; r++) for (let k = -12; k < 12; k++) if ((k + r) % 2) d += quad(k / 6, (k + 1) / 6, vs[r], vs[r + 1], '#6a4a3a');
+  } else {
+    d = '<rect y="520" width="1000" height="240" fill="#f2eeea"/>';
+    for (let r = 0; r < vs.length - 1; r++) for (let k = -8; k < 8; k++) d += quad(k / 4, (k + 1) / 4, vs[r], vs[r + 1], (k + r) % 2 ? '#ebe5df' : '#f6f2ee', ' stroke="#d8d0c8" stroke-width="1.2"');
+    for (let k = 0; k < 9; k++) { const p = floorPt(((k * 0.71) % 2.4) - 1.2, (k * 0.13) % 1), q = floorPt(((k * 0.71) % 2.4) - 1.05, ((k * 0.13) % 1) + 0.1); d += '<path d="M' + p[0].toFixed(0) + ' ' + p[1].toFixed(0) + 'q20 6 ' + ((q[0] - p[0]) / 2).toFixed(0) + ' ' + ((q[1] - p[1]) / 2).toFixed(0) + 't' + ((q[0] - p[0]) / 2).toFixed(0) + ' ' + ((q[1] - p[1]) / 2).toFixed(0) + '" stroke="#c8bcb4" stroke-width="1.6" fill="none" opacity=".7"/>'; }
+  }
+  return { defs: ao, draw: d + aoDraw };
+};
+/* ---------- Teppiche ---------- */
+const _roomRug = roomRug;
+roomRug = function (id) {
+  if (id === 'paw') {
+    let s = '<ellipse cx="500" cy="664" rx="320" ry="68" fill="#e9d6c0"/><ellipse cx="500" cy="664" rx="300" ry="60" fill="none" stroke="#d8bf9e" stroke-width="5" stroke-dasharray="3 9" stroke-linecap="round"/>';
+    [[360, 650, -10], [470, 676, 6], [600, 648, -4], [700, 674, 10], [300, 684, 4]].forEach(p => { s += '<g transform="translate(' + p[0] + ' ' + p[1] + ') rotate(' + p[2] + ') scale(1 .42)" fill="#c99a7a"><ellipse cx="0" cy="8" rx="18" ry="15"/><circle cx="-17" cy="-12" r="7"/><circle cx="-6" cy="-20" r="7"/><circle cx="7" cy="-20" r="7"/><circle cx="18" cy="-12" r="7"/></g>'; });
+    return s;
+  }
+  if (id === 'fish') return '<path d="M220 664C300 600 600 590 700 640L790 600 770 664 790 728 700 688C600 738 300 728 220 664Z" fill="#8ec8e0"/><path d="M270 664C340 624 580 616 680 652" stroke="#bfe3f2" stroke-width="8" fill="none" stroke-linecap="round"/>' +
+    '<g fill="#6fb0cc">' + [360, 440, 520, 600].map((x, k) => '<path d="M' + x + ' ' + (640 + (k % 2) * 6) + 'q20 24 0 48q-14-24 0-48Z" opacity=".5"/>').join('') + '</g><circle cx="282" cy="654" r="12" fill="#fff"/><circle cx="279" cy="654" r="6" fill="#2a4a5a"/><path d="M240 676q14 8 26 2" stroke="#2a4a5a" stroke-width="3" fill="none" stroke-linecap="round"/>';
+  return _roomRug(id);
+};
+/* ---------- Betten ---------- */
+const _roomBed = roomBed;
+roomBed = function (id) {
+  if (id !== 'donut' && id !== 'teepee') return _roomBed(id);
+  let s = '<g data-cz="bed" class="cz-hit"><ellipse cx="190" cy="640" rx="150" ry="34" fill="#5a3a24" opacity=".18" filter="url(#czbl)"/>';
+  if (id === 'donut') {
+    s += '<ellipse cx="190" cy="610" rx="146" ry="48" fill="#d9a066"/><ellipse cx="190" cy="600" rx="140" ry="42" fill="#f7a6c4"/>' +
+      '<path d="M54 604q20 26 40 4q16 22 34 2q18 24 40 2q20 24 40 0q20 22 40 0q18 24 38 2q14 18 22 -6" fill="#f7a6c4"/>' +
+      '<ellipse cx="190" cy="598" rx="70" ry="18" fill="#c48a52"/><ellipse cx="190" cy="600" rx="62" ry="14" fill="#a86f3e"/>';
+    const sp = ['#fff', '#7ac6f0', '#f6e27a', '#9ad07a', '#c8a2f0'];
+    for (let k = 0; k < 22; k++) { const a = k / 22 * Math.PI * 2, rr = k % 2 ? 108 : 96, x = 190 + Math.cos(a) * rr, y = 598 + Math.sin(a) * rr * 0.3; s += '<rect x="' + x.toFixed(0) + '" y="' + y.toFixed(0) + '" width="10" height="3.4" rx="1.7" fill="' + sp[k % 5] + '" transform="rotate(' + ((k * 47) % 180) + ' ' + x.toFixed(0) + ' ' + y.toFixed(0) + ')"/>'; }
+  } else {
+    s += '<path d="M40 640L190 380L340 640Z" fill="#f2e2c8"/><path d="M190 380L120 640H80Z" fill="#e6cfae"/><path d="M190 380L300 640H260Z" fill="#e6cfae"/>' +
+      '<path d="M98 540h184M74 584h232" stroke="#e07a6a" stroke-width="10"/><path d="M110 520l10 -12 10 12 10 -12 10 12" stroke="#5aa0c8" stroke-width="4" fill="none"/><path d="M230 520l10 -12 10 12 10 -12 10 12" stroke="#5aa0c8" stroke-width="4" fill="none"/>' +
+      '<path d="M190 380L170 350M190 380L214 348M190 380L190 344" stroke="#9a6a44" stroke-width="6" stroke-linecap="round"/>' +
+      '<path d="M190 470C160 520 146 600 140 640H240C234 600 220 520 190 470Z" fill="#6a4a3a"/><path d="M190 470C170 530 160 600 156 640" stroke="#f2e2c8" stroke-width="8" fill="none"/>' +
+      '<g fill="#f6e27a"><circle cx="96" cy="430" r="4"/><circle cx="114" cy="412" r="3"/><circle cx="280" cy="420" r="4"/></g>' +
+      '<ellipse cx="190" cy="626" rx="112" ry="20" fill="#f6c0c8"/>';
+  }
+  return s + '</g>';
+};
+/* ---------- Wand-Deko ---------- */
+const _roomDeco = roomDeco;
+roomDeco = function (id) {
+  if (id === 'neon') return '<g transform="translate(190 200)"><rect x="-110" y="-46" width="220" height="92" rx="16" fill="#2a2440" opacity=".9"/>' +
+    '<text x="0" y="16" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="54" fill="none" stroke="#ff7ab8" stroke-width="9" opacity=".35" class="cz-neon">miau</text>' +
+    '<text x="0" y="16" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="54" fill="#ffe0f0" stroke="#ff7ab8" stroke-width="2" class="cz-neon">miau</text>' +
+    '<path d="M72-30l7 4-4 7 8 2-3 8" stroke="#7af0ff" stroke-width="4" fill="none" stroke-linecap="round" class="cz-neon"/><path d="M-96 -20q10 -16 20 0q10 -16 20 0" stroke="#7af0ff" stroke-width="4" fill="none" class="cz-neon"/></g>';
+  if (id === 'climb') {
+    let s = '';
+    [[100, 300, 90], [210, 240, 80], [110, 170, 86], [230, 110, 70]].forEach((b, k) => { s += '<rect x="' + b[0] + '" y="' + b[1] + '" width="' + b[2] + '" height="16" rx="5" fill="#c99a68"/><rect x="' + (b[0] + 4) + '" y="' + (b[1] - 4) + '" width="' + (b[2] - 8) + '" height="6" rx="3" fill="#a8d0a0"/><path d="M' + (b[0] + 12) + ' ' + (b[1] + 16) + 'l10 14M' + (b[0] + b[2] - 12) + ' ' + (b[1] + 16) + 'l-10 14" stroke="#8a5a3a" stroke-width="5"/>'; });
+    s += '<path d="M300 90C300 60 340 60 340 90V300H300Z" fill="#d8b98a"/>';
+    for (let k = 0; k < 9; k++) s += '<path d="M300 ' + (100 + k * 22) + 'l40 6" stroke="#b9945e" stroke-width="3"/>';
+    s += '<g class="cz-dangle"><path d="M150 186v36" stroke="#6a4a36" stroke-width="2"/><circle cx="150" cy="228" r="8" fill="#7ac6f0"/></g>';
+    return s;
+  }
+  if (id === 'hang') {
+    let s = '<rect x="80" y="64" width="240" height="10" rx="5" fill="#8a5a3a"/>';
+    [[120, 210, '#e6a07a'], [200, 170, '#f2e2c8'], [280, 230, '#a6c6d8']].forEach((p, k) => {
+      s += '<path d="M' + p[0] + ' 74L' + (p[0] - 22) + ' ' + (p[1] - 10) + 'M' + p[0] + ' 74L' + (p[0] + 22) + ' ' + (p[1] - 10) + 'M' + p[0] + ' 74V' + (p[1] - 10) + '" stroke="#e8d6b8" stroke-width="2.5"/>' +
+        '<g class="cz-sway" style="animation-delay:-' + k + 's;transform-origin:' + p[0] + 'px 74px"><path d="M' + (p[0] - 26) + ' ' + (p[1] - 10) + 'h52l-8 34h-36Z" fill="' + p[2] + '"/>' +
+        [-16, -6, 4, 14].map((dx, j) => '<path d="M' + (p[0] + dx) + ' ' + (p[1] - 6) + 'q' + (dx * 0.6) + ' ' + (30 + j * 12) + ' ' + (dx * 1.2 + (j % 2 ? 6 : -6)) + ' ' + (60 + j * 16) + '" stroke="#6fae6a" stroke-width="4" fill="none" stroke-linecap="round"/>').join('') +
+        '<g fill="#7cb86a">' + [0, 1, 2, 3, 4].map(j => '<ellipse cx="' + (p[0] - 18 + j * 9) + '" cy="' + (p[1] + 24 + (j % 3) * 14) + '" rx="6" ry="4"/>').join('') + '</g></g>';
+    });
+    return s;
+  }
+  return _roomDeco(id);
+};
+/* ---------- Lampen ---------- */
+const _roomLamp = roomLamp;
+roomLamp = function (id, dark) {
+  if (id === 'lantern') return '<g>' + [[850, 300, 30, '#ffb07a'], [910, 250, 24, '#ffd27a'], [960, 330, 28, '#ff8fa8']].map((l, k) => '<path d="M' + l[0] + ' 0V' + (l[1] - l[2]) + '" stroke="#6a4a36" stroke-width="2"/><g class="cz-sway" style="animation-delay:-' + k * 1.3 + 's;transform-origin:' + l[0] + 'px 0px"><ellipse cx="' + l[0] + '" cy="' + l[1] + '" rx="' + l[2] + '" ry="' + (l[2] * 1.1) + '" fill="' + l[3] + '"/><path d="M' + (l[0] - l[2]) + ' ' + l[1] + 'h' + (l[2] * 2) + 'M' + (l[0] - l[2] * 0.9) + ' ' + (l[1] - l[2] * 0.5) + 'h' + (l[2] * 1.8) + 'M' + (l[0] - l[2] * 0.9) + ' ' + (l[1] + l[2] * 0.5) + 'h' + (l[2] * 1.8) + '" stroke="#fff" stroke-width="1.5" opacity=".4"/><rect x="' + (l[0] - 8) + '" y="' + (l[1] - l[2] * 1.1 - 6) + '" width="16" height="7" rx="2" fill="#6a4a36"/></g>').join('') +
+    '<ellipse class="cz-lampglow" cx="900" cy="300" rx="150" ry="120" fill="url(#czl)"/></g>';
+  if (id === 'catlamp') return '<g><path d="M856 520h58l-6-14h-46z" fill="#6a4a36"/><path d="M885 506C850 506 846 470 852 440C856 418 866 404 885 404C904 404 914 418 918 440C924 470 920 506 885 506Z" fill="#fff4d8"/>' +
+    '<path d="M858 420L854 384L876 404Z" fill="#fff4d8"/><path d="M912 420L916 384L894 404Z" fill="#fff4d8"/><path d="M872 440q4 -4 8 0M890 440q4 -4 8 0" stroke="#c9a06a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M882 452h6l-3 3Z" fill="#f2a0a8"/>' +
+    '<path d="M918 490q30 -4 26 -40" stroke="#fff4d8" stroke-width="9" fill="none" stroke-linecap="round"/><ellipse class="cz-lampglow" cx="885" cy="450" rx="140" ry="120" fill="url(#czl)"/></g>';
+  return _roomLamp(id, dark);
+};
+/* ---------- Kratzbäume ---------- */
+const _roomTree = roomTree;
+roomTree = function (id) {
+  if (id === 'rope') {
+    let s = '<g><rect x="940" y="330" width="34" height="310" fill="#d8b98a"/>';
+    for (let k = 0; k < 14; k++) s += '<path d="M940 ' + (340 + k * 21) + 'l34 8" stroke="#b9945e" stroke-width="3"/>';
+    s += '<rect x="900" y="636" width="100" height="22" rx="8" fill="#7a9ab8"/><rect x="918" y="316" width="80" height="18" rx="7" fill="#7a9ab8"/>' +
+      '<path d="M940 430C900 430 880 470 870 500" stroke="#8a6a4a" stroke-width="3" fill="none"/><path d="M974 430C990 450 996 480 990 500" stroke="#8a6a4a" stroke-width="3" fill="none"/>' +
+      '<path d="M866 496Q930 540 994 496L990 506Q930 556 870 506Z" fill="#f2c4cc"/><path d="M876 502Q930 534 986 502" stroke="#e8a0b0" stroke-width="2" fill="none" stroke-dasharray="6 6"/></g>';
+    return s;
+  }
+  if (id === 'house') {
+    let s = '<g><rect x="940" y="420" width="30" height="220" fill="#d8b98a"/>';
+    for (let k = 0; k < 10; k++) s += '<path d="M940 ' + (430 + k * 21) + 'l30 8" stroke="#b9945e" stroke-width="3"/>';
+    s += '<rect x="900" y="636" width="100" height="22" rx="8" fill="#c97a6a"/><rect x="888" y="330" width="124" height="96" rx="8" fill="#f2d6a8"/><path d="M878 336L950 270L1022 336Z" fill="#c96a5a"/><path d="M878 336L950 270L1022 336" stroke="#a8503f" stroke-width="5" fill="none"/>' +
+      '<path d="M932 426V388C932 372 968 372 968 388V426Z" fill="#5a3a2a"/><rect x="898" y="350" width="26" height="24" rx="4" fill="#bfe3ff" stroke="#fff" stroke-width="3"/><path d="M944 300h12" stroke="#a8503f" stroke-width="4"/><circle cx="950" cy="310" r="6" fill="#f6e27a"/></g>';
+    return s;
+  }
+  return _roomTree(id);
+};
+/* ---------- Pflanzen ---------- */
+const _roomPlant = roomPlant;
+roomPlant = function (id) {
+  if (id === 'tulips') return '<g transform="translate(724 0)"><path d="M-28 520h56l-6 38h-44z" fill="#a6c6e8"/><path d="M-28 520h56v8h-56z" fill="#8aaed6"/>' +
+    [[-14, 440, '#f27a8a'], [0, 420, '#f6c94e'], [14, 444, '#c88ae0'], [-4, 454, '#ff9a6a']].map((t, k) => '<g class="cz-sway" style="animation-delay:-' + k * 0.7 + 's;transform-origin:' + t[0] + 'px 520px"><path d="M' + t[0] + ' 520V' + (t[1] + 10) + '" stroke="#5e9a4e" stroke-width="4"/><path d="M' + (t[0] - 10) + ' ' + t[1] + 'q0 22 10 22q10 0 10 -22l-5 6 -5 -8 -5 8Z" fill="' + t[2] + '"/></g>').join('') +
+    '<path d="M-10 520q-18 -30 -8 -50q10 20 8 50ZM12 520q18 -26 8 -46q-12 18 -8 46Z" fill="#7cb86a"/></g>';
+  if (id === 'cacti') return '<g transform="translate(724 0)">' + [[-30, 0.8, '#e8a07a'], [0, 1.1, '#a6c6e8'], [30, 0.9, '#f2d38a']].map(c => '<g transform="translate(' + c[0] + ' 0)"><path d="M-14 520h28l-4 30h-20z" fill="' + c[2] + '"/><path d="M-8 520V' + (520 - 50 * c[1]) + 'q8 -12 16 0V520Z" fill="#7cb86a"/><path d="M0 ' + (520 - 44 * c[1]) + 'v40" stroke="#5e9a4e" stroke-width="1.5"/>' + (c[1] > 1 ? '<circle cx="0" cy="' + (520 - 56 * c[1]) + '" r="6" fill="#f28bab"/>' : '') + '</g>').join('') + '</g>';
+  if (id === 'bonsai') return '<g transform="translate(724 0)"><path d="M-40 528h80l-8 24h-64z" fill="#4a6a8a"/><rect x="-44" y="520" width="88" height="10" rx="3" fill="#5a7a9a"/><path d="M0 524C-4 500 10 490 4 470C0 456 -16 452 -18 440M4 470C14 464 24 458 30 446" stroke="#7a5236" stroke-width="7" fill="none" stroke-linecap="round"/>' +
+    '<g fill="#5f9a4a"><ellipse cx="-22" cy="432" rx="26" ry="14"/><ellipse cx="30" cy="438" rx="24" ry="13"/><ellipse cx="6" cy="420" rx="22" ry="12"/></g><g fill="#78b85a"><ellipse cx="-26" cy="428" rx="14" ry="7"/><ellipse cx="26" cy="434" rx="13" ry="6"/></g></g>';
+  return _roomPlant(id);
+};
+/* ---------- Näpfe ---------- */
+const _roomBowl = roomBowl;
+roomBowl = function (id, name) {
+  if (id !== 'paw' && id !== 'fountain') return _roomBowl(id, name);
+  const full = S.pet && S.pet.h > 60;
+  let s = '<g data-cz="bowl" class="cz-hit"><ellipse cx="660" cy="676" rx="54" ry="12" fill="#5a3a24" opacity=".2" filter="url(#czbl)"/>';
+  if (id === 'paw') s += '<path d="M612 650h96l-10 24h-76z" fill="#a6d0e8"/><ellipse cx="660" cy="650" rx="48" ry="10" fill="#7ab0d0"/><g fill="#fff" transform="translate(660 662) scale(.5)"><ellipse cx="0" cy="6" rx="12" ry="9"/><circle cx="-12" cy="-8" r="5"/><circle cx="-4" cy="-13" r="5"/><circle cx="5" cy="-13" r="5"/><circle cx="13" cy="-8" r="5"/></g>';
+  else s += '<path d="M612 650h96l-10 24h-76z" fill="#f6f2ec"/><ellipse cx="660" cy="650" rx="48" ry="10" fill="#e2dcd2"/>';
+  if (full) s += '<g fill="#b8743e"><circle cx="646" cy="648" r="5"/><circle cx="660" cy="646" r="5"/><circle cx="672" cy="649" r="5"/><circle cx="654" cy="652" r="4"/></g>';
+  s += '</g>';
+  if (id === 'fountain') s += '<g><path d="M716 674h84l-6 -40h-72z" fill="#f6f2ec"/><ellipse cx="758" cy="634" rx="42" ry="9" fill="#bfe3ff"/><path d="M752 634v-26h12v26" fill="#e2dcd2"/><ellipse cx="758" cy="606" rx="14" ry="4" fill="#bfe3ff"/>' +
+    '<path class="cz-fount" d="M758 604q-14 -18 -22 26M758 604q14 -18 22 26" stroke="#8fd0f0" stroke-width="3" fill="none" stroke-linecap="round"/><path class="cz-fount" style="animation-delay:-.4s" d="M758 604q-6 -22 -12 26M758 604q6 -22 12 26" stroke="#bfe8ff" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>';
+  else s += '<g><path d="M720 652h74l-8 22h-58z" fill="#a6d0e8"/><ellipse cx="757" cy="652" rx="37" ry="8" fill="#bfe3ff"/></g>';
+  return s;
+};
+/* ---------- Lichterketten ---------- */
+const _roomLights = roomLights;
+roomLights = function (id) {
+  if (id !== 'hearts' && id !== 'snow') return _roomLights(id);
+  let s = '<path d="M60 40Q260 110 470 40T980 46" fill="none" stroke="#6a4a36" stroke-width="2.5"/>';
+  for (let k = 0; k < 14; k++) {
+    const t = k / 13, x = 60 + t * 920, y = 48 + Math.sin(t * Math.PI * 2) * 24 + 26 * (1 - Math.abs(Math.cos(t * Math.PI * 2)));
+    const st = 'animation-delay:-' + (k * 0.41).toFixed(2) + 's', tr = 'translate(' + x.toFixed(0) + ' ' + (y + 6).toFixed(0) + ')';
+    if (id === 'hearts') s += '<path class="cz-bulb" style="' + st + '" transform="' + tr + '" d="M0 9C-9 3-12-2-9-6C-6-9-2-8 0-5C2-8 6-9 9-6C12-2 9 3 0 9Z" fill="' + (k % 2 ? '#ff8fb0' : '#ffb8cc') + '"/>';
+    else s += '<g class="cz-bulb" style="' + st + '" transform="' + tr + '" stroke="#e8f6ff" stroke-width="2.6" stroke-linecap="round"><path d="M0-10V10M-9-5L9 5M-9 5L9-5"/><circle r="2.4" fill="#fff"/></g>';
+    s += '<circle cx="' + x.toFixed(0) + '" cy="' + (y + 6).toFixed(0) + '" r="16" fill="' + (id === 'hearts' ? '#ff8fb0' : '#bfe8ff') + '" opacity=".18"/>';
+  }
+  return s;
+};
+/* ---------- Vorhänge ---------- */
+const _roomWindow = roomWindow;
+roomWindow = function (id, sky, night, dusk, season) {
+  if (id !== 'stars' && id !== 'plaid') return _roomWindow(id, sky, night, dusk, season);
+  const c = id === 'stars' ? ['#3e4680', '#2c3264'] : ['#c94a4a', '#9a3434'];
+  let s = _roomWindow('rose', sky, night, dusk, season).split('#c9898c').join(c[0]).split('#b07478').join(c[1]);
+  const pat = id === 'stars'
+    ? '<pattern id="czcur" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M12 8l2 5 5 .6-4 3.4 1 5-4-2.6-4 2.6 1-5-4-3.4 5-.6Z" fill="#f6e3a0"/><circle cx="34" cy="30" r="2" fill="#fff" opacity=".8"/><circle cx="30" cy="8" r="1.2" fill="#fff" opacity=".6"/></pattern>'
+    : '<pattern id="czcur" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="12" y="14" fill="#2a2a4a" opacity=".22"/><rect height="40" width="12" x="14" fill="#2a2a4a" opacity=".22"/><path d="M0 4h40M4 0v40" stroke="#f6e27a" stroke-width="1.6" opacity=".5"/></pattern>';
+  const over = '<defs>' + pat + '</defs><path d="M352 52h70c-6 90 10 180 -20 290h-50z" fill="url(#czcur)"/><path d="M598 52h70v290h-50c-30-110 -14-200 -20-290z" fill="url(#czcur)"/>';
+  const rod = '<rect x="340" y="44" width="340" height="12" rx="6" fill="#8a5a3a"/>';
+  const i = s.lastIndexOf(rod);
+  return i >= 0 ? s.slice(0, i) + over + s.slice(i) : s + over;
+};
+
+/* ---------- Outfits ---------- */
+PET_HAT.push('beret', 'sunhat', 'halo', 'phones', 'tophat', 'elf');
+PET_ACC.push(
+  { slot: 'hat', id: 'beret', name: 'Baskenmütze', icon: '🎨', cost: 55 },
+  { slot: 'hat', id: 'phones', name: 'Kopfhörer', icon: '🎧', cost: 90 },
+  { slot: 'hat', id: 'halo', name: 'Heiligenschein', icon: '😇', cost: 150 },
+  { slot: 'hat', id: 'sunhat', name: 'Sonnenhut', icon: '👒', cost: 0, secret: 'Sammle 5 verschiedene Muscheln am Strand.' },
+  { slot: 'hat', id: 'tophat', name: 'Zylinder', icon: '🎩', cost: 0, secret: 'Finde 6 Schätze auf dem Dachboden.' },
+  { slot: 'hat', id: 'elf', name: 'Wichtelmütze', icon: '🧝', cost: 0, secret: 'Ein Weihnachtsgeschenk.' },
+  { slot: 'neck', id: 'star', name: 'Sternen-Halsband', icon: '⭐', cost: 45 },
+  { slot: 'neck', id: 'tie', name: 'Krawatte', icon: '👔', cost: 60 },
+  { slot: 'neck', id: 'bandana', name: 'Bandana', icon: '🟥', cost: 40 },
+  { slot: 'neck', id: 'pinkbell', name: 'Rosa Glöckchen', icon: '🩷', cost: 30 }
+);
+Object.assign(PET_NECK, {
+  star: { c: '#3e3a6a', c2: '#2a2650', tag: 'star' },
+  tie: { c: '#2f5fa8', c2: '#1f4078', tag: 'tie' },
+  bandana: { c: '#d9474f', c2: '#a8323a', tag: 'scarf' },
+  pinkbell: { c: '#f28bab', c2: '#d46a8c', tag: 'bell' }
+});
+const _petNeckFront = petNeckFront;
+petNeckFront = function (a, u) {
+  const n = PET_NECK[a];
+  if (n && n.tag === 'star') return '<path d="M200 240l4.6 9.4 10.4 1.5-7.5 7.3 1.8 10.3-9.3-4.9-9.3 4.9 1.8-10.3-7.5-7.3 10.4-1.5Z" fill="url(#' + u + 'gd)" stroke="#9a6d1e" stroke-width="1.4" stroke-linejoin="round"/>';
+  if (n && n.tag === 'tie') return '<g><path d="M190 240h20l-4 12h-12Z" fill="' + n.c2 + '"/><path d="M194 252h12l10 56-16 18-16-18Z" fill="' + n.c + '"/><path d="M196 268l14 14M194 286l16 16" stroke="#f6e27a" stroke-width="3" opacity=".7"/></g>';
+  return _petNeckFront(a, u);
+};
+const _petHatTop = petHatTop;
+petHatTop = function (a, u) {
+  if (a === 'beret') return '<g transform="rotate(-10 200 80)"><ellipse cx="204" cy="76" rx="66" ry="24" fill="#d9474f"/><ellipse cx="196" cy="68" rx="44" ry="12" fill="#f0636a" opacity=".5"/><path d="M140 86Q204 100 268 86" stroke="#a8323a" stroke-width="5" fill="none"/><path d="M204 52v-10" stroke="#a8323a" stroke-width="6" stroke-linecap="round"/></g>';
+  if (a === 'sunhat') return '<g><ellipse cx="200" cy="92" rx="110" ry="24" fill="#f2d38a" stroke="#c9a45a" stroke-width="2.5"/><path d="M146 92C146 46 254 46 254 92Z" fill="#f6dc9a" stroke="#c9a45a" stroke-width="2.5"/><path d="M148 82Q200 96 252 82L254 92Q200 106 146 92Z" fill="#f28bab"/>' +
+    '<g transform="translate(244 84)">' + [0, 72, 144, 216, 288].map(d => '<ellipse cx="0" cy="-7" rx="5" ry="7" fill="#fff" transform="rotate(' + d + ')"/>').join('') + '<circle r="4" fill="#f6c94e"/></g><path d="M110 96q30 10 60 6" stroke="#c9a45a" stroke-width="1.5" fill="none" opacity=".6"/></g>';
+  if (a === 'halo') return '<g class="cz-halo"><ellipse cx="200" cy="26" rx="54" ry="13" fill="none" stroke="#fff3b0" stroke-width="14" opacity=".35"/><ellipse cx="200" cy="26" rx="50" ry="11" fill="none" stroke="url(#' + u + 'gd)" stroke-width="7"/></g>';
+  if (a === 'phones') return '<g><path d="M116 130C110 40 290 40 284 130" stroke="#3a3a4a" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M122 120C120 56 280 56 278 120" stroke="#5a5a6e" stroke-width="3" fill="none" opacity=".6"/>' +
+    '<rect x="98" y="112" width="34" height="50" rx="14" fill="#ff7aa8"/><rect x="268" y="112" width="34" height="50" rx="14" fill="#ff7aa8"/><rect x="104" y="120" width="10" height="34" rx="5" fill="#fff" opacity=".35"/><rect x="286" y="120" width="10" height="34" rx="5" fill="#fff" opacity=".35"/></g>';
+  if (a === 'tophat') return '<g transform="rotate(-6 200 80)"><ellipse cx="204" cy="86" rx="62" ry="13" fill="#2a2428"/><rect x="166" y="22" width="76" height="64" rx="6" fill="#2f292d"/><rect x="166" y="64" width="76" height="12" fill="#c94a62"/><ellipse cx="204" cy="22" rx="38" ry="8" fill="#3e383c"/><path d="M176 30v40" stroke="#fff" stroke-width="4" opacity=".12"/></g>';
+  if (a === 'elf') return '<g><path d="M140 98C146 50 196 14 262 24C286 28 300 44 298 60C286 46 270 44 258 50C262 66 262 84 262 98Z" fill="#3e9a5a"/><path d="M180 40C214 24 252 26 278 38" stroke="#5ab878" stroke-width="5" fill="none" opacity=".6"/>' +
+    '<path d="M134 100Q200 80 266 100" stroke="#d9363e" stroke-width="18" stroke-linecap="round" fill="none"/><path d="M140 96Q200 78 262 96" stroke="#f0636a" stroke-width="5" fill="none" opacity=".6"/><circle cx="298" cy="62" r="11" fill="url(#' + u + 'gd)" stroke="#9a6d1e" stroke-width="1.5"/></g>';
+  return _petHatTop(a, u);
+};
+
+/* ---------- Neue Rassen ---------- */
+[
+  { id: 'blue', name: 'Russisch Blau', base: '#8d99ad', light: '#c9d1de', mid: '#7a869a', dark: '#566074', nose: '#8a8aa0', eye: '#7cd08a', eye2: '#3e9a5a', pat: 'none' },
+  { id: 'cream', name: 'Cremekätzchen', base: '#f2d6a8', light: '#fbeedb', mid: '#e6c08a', dark: '#c9985a', nose: '#f0a0a0', eye: '#e8a83e', eye2: '#b0701a', pat: 'tabby' },
+  { id: 'lilac', name: 'Lilac-Point', base: '#f4eef1', light: '#fdf9fb', mid: '#e4d8de', dark: '#a8949e', nose: '#c8a0b0', eye: '#8ac0f0', eye2: '#3f7ac0', pat: 'points' },
+  { id: 'brown', name: 'Brauner Tiger', base: '#8a6646', light: '#dcc4a4', mid: '#6e4c30', dark: '#3e2a18', nose: '#c07a6a', eye: '#d0a63e', eye2: '#8a6a1a', pat: 'tabby' }
+].forEach(b => { PET_BREEDS.push(b); PET_BREED[b.id] = b; });
+
+/* ---------- Neues Spielzeug ---------- */
+PET_TOYS.push(
+  { id: 'bubbles', icon: '🫧', name: 'Seifenblasen', cost: 30, desc: 'Schillernde Blasen zum Zerplatzen.' },
+  { id: 'wand', icon: '🎀', name: 'Bänderstab', cost: 35, desc: 'Flatternde Bänder – unwiderstehlich.' },
+  { id: 'banana', icon: '🍌', name: 'Kick-Banane', cost: 25, desc: 'Mit Katzenminze gefüllt. Zum Umklammern und Treten.' },
+  { id: 'tunnel', icon: '🌀', name: 'Raschel-Tunnel', cost: 45, desc: 'Rein, raus, rein, raus …' }
+);
+PET_TOYS.slice(-4).forEach(t => { PET_TOY[t.id] = t; });
+function czToyExtra(id, dur) {
+  if (id === 'bubbles') {
+    const box = document.getElementById('cz-fx');
+    if (box && !reducedMotion()) for (let k = 0; k < 9; k++) { const e = document.createElement('i'); e.className = 'cz-bubble2'; e.style.left = rnd(20, 80) + '%'; e.style.top = rnd(30, 70) + '%'; e.style.width = e.style.height = rnd(14, 30) + 'px'; e.style.animationDelay = (k * 0.25) + 's'; box.appendChild(e); setTimeout(() => e.remove(), dur + 600); }
+  }
+  if (id === 'wand') czToyFx('t-feather', '<i class="stick"></i><span>🎀</span>', dur);
+  if (id === 'banana') czToyFx('t-plush', '<span>🍌</span>', dur);
+  if (id === 'tunnel') czToyFx('t-tunnel', '<svg viewBox="0 0 160 70"><ellipse cx="80" cy="60" rx="78" ry="8" fill="#3a2216" opacity=".2"/><path d="M10 58C10 10 150 10 150 58Z" fill="#8a6ac8"/><path d="M30 58C30 24 130 24 130 58" stroke="#a98ae0" stroke-width="6" fill="none"/><path d="M50 58C50 34 110 34 110 58" stroke="#a98ae0" stroke-width="5" fill="none"/><ellipse cx="150" cy="40" rx="8" ry="18" fill="#4a3478"/></svg>', dur);
+}
+
+/* ---------- Garten: neue Pflanzen & Rezepte ---------- */
+GARDEN_CROPS.push(
+  { id: 'blueberry', n: 'Blaubeeren', ic: '🫐', cost: 9, min: 60, y: 3, txt: 'Klein, blau, lecker.' },
+  { id: 'melon', n: 'Wassermelone', ic: '🍉', cost: 18, min: 240, y: 1, txt: 'Riesig und erfrischend.' }
+);
+GARDEN_CROPS.slice(-2).forEach(c => { CROP[c.id] = c; });
+const _gardenPlantSVG = gardenPlantSVG;
+gardenPlantSVG = function (id, st, x, y, s) {
+  if ((id !== 'blueberry' && id !== 'melon') || st < 2) return _gardenPlantSVG(id, st, x, y, s);
+  const g = (inner) => '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')">' + inner + '</g>';
+  const leaf = (a, l, c) => '<path d="M0 0q' + (l * 0.5) + ' -' + (l * 0.45) + ' ' + l + ' 0q-' + (l * 0.5) + ' ' + (l * 0.35) + ' -' + l + ' 0Z" fill="' + c + '" transform="rotate(' + a + ')"/>';
+  if (id === 'blueberry') {
+    let b = '<path d="M0 0v-30M0 -12l-12 -10M0 -20l12 -8" stroke="#6a5a3a" stroke-width="2.6" fill="none"/>';
+    [[-12, -22, -150], [12, -28, -30], [0, -30, -90], [-6, -12, -170], [8, -14, -10]].forEach(p => { b += '<g transform="translate(' + p[0] + ' ' + p[1] + ')">' + leaf(p[2], 12, '#6fa85a') + '</g>'; });
+    if (st === 3) [[-10, -14], [-4, -8], [10, -18], [4, -24], [14, -10]].forEach(p => { b += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="4.2" fill="#4a5ab8"/><circle cx="' + (p[0] - 1.2) + '" cy="' + (p[1] - 1.4) + '" r="1.2" fill="#9aa6e8"/>'; });
+    return g(b);
+  }
+  let b = '<path d="M-30 -2q14 -12 30 -4q18 -10 32 4" stroke="#5e9a3e" stroke-width="3" fill="none"/>';
+  [[-26, -8], [26, -8], [-8, -14]].forEach(p => { b += '<g transform="translate(' + p[0] + ' ' + p[1] + ')"><circle r="9" fill="#6fae4a"/><path d="M-5 -3l5 3 5 -3" stroke="#4e8a32" stroke-width="1.5" fill="none"/></g>'; });
+  if (st === 3) b += '<g transform="translate(4 -10)"><ellipse rx="26" ry="17" fill="#3e8a3a"/><path d="M-22 -6q22 8 44 0M-24 4q24 8 48 0" stroke="#7cc05a" stroke-width="4" fill="none"/><ellipse cx="-8" cy="-7" rx="8" ry="4" fill="#fff" opacity=".2"/></g>';
+  else b += '<circle cx="0" cy="-6" r="6" fill="#ffd34a"/>';
+  return g(b);
+};
+RECIPES.push(
+  { id: 'muffin', n: 'Blaubeer-Muffins', ic: '🧁', need: { blueberry: 2, grass: 1 }, h: 30, f: 28, xp: 14, txt: 'Fluffig und voller Beeren.' },
+  { id: 'icecream', n: 'Melonen-Eis', ic: '🍧', need: { melon: 1, berry: 1 }, h: 24, f: 40, c: 6, xp: 18, txt: 'Eiskalt und fruchtig – Hirnfrost inklusive.' },
+  { id: 'bdaycake', n: 'Geburtstagstorte', ic: '🎂', need: { berry: 2, blueberry: 2, anyfish: 1 }, h: 60, f: 60, xp: 40, party: 1, txt: 'Für ganz besondere Tage. Macht eine kleine Party!' }
+);
+RECIPES.slice(-3).forEach(r => { RECIPE[r.id] = r; });
+TASK_POOL.push(
+  { k: 'search', n: 3, t: 'Durchstöbere 3 Kisten auf dem Dachboden', ic: '🕯️' },
+  { k: 'shell', n: 3, t: 'Sammle 3 Muscheln am Strand', ic: '🐚' },
+  { k: 'toy', n: 3, t: 'Spiele 3-mal mit Spielzeug', ic: '🧸' }
+);
+
+const CSS_PET_CONTENT = `
+.cz-neon{animation:czneon 4s ease-in-out infinite}
+@keyframes czneon{0%,100%{opacity:1}46%{opacity:1}48%{opacity:.35}50%{opacity:1}52%{opacity:.5}54%{opacity:1}}
+.cz-fount{animation:czfount .8s ease-in-out infinite alternate}
+@keyframes czfount{from{opacity:.5;transform:translateY(1px)}to{opacity:1;transform:translateY(-1px)}}
+.cz-halo{animation:czhalo 2.6s ease-in-out infinite}
+@keyframes czhalo{50%{transform:translateY(-5px)}}
+.cz-bubble2{position:absolute;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.95) 0 12%,rgba(190,230,255,.35) 13% 60%,rgba(255,180,230,.5) 61% 100%);box-shadow:inset 0 0 6px rgba(255,255,255,.7);animation:czbub2 2.4s ease-in-out forwards;pointer-events:none}
+@keyframes czbub2{0%{transform:translateY(20px) scale(.3);opacity:0}20%{opacity:1}80%{transform:translateY(-50px) scale(1);opacity:1}100%{transform:translateY(-60px) scale(1.4);opacity:0}}
+.cz-toy.t-tunnel{left:56%;bottom:6%;width:34%;animation:czfade .3s ease}
+.cz-toy.t-tunnel svg{width:100%;display:block}
+`;
+
+/* ================================================================
+   KATZENZIMMER: Neue Orte (Dachboden, Strand) & Ereignisse
+   (Geburtstage, Feiertage, Besucher-Katze)
+   ================================================================ */
+const PLACES = [
+  { id: 'room', n: 'Zimmer', ic: '🏠', d: 'Euer gemütliches Zuhause.' },
+  { id: 'garden', n: 'Garten', ic: '🌻', d: 'Beete pflanzen, gießen, ernten.' },
+  { id: 'attic', n: 'Dachboden', ic: '🕯️', d: 'Alte Kisten voller Schätze – und eine Maus.' },
+  { id: 'beach', n: 'Strand', ic: '🏖️', d: 'Muscheln sammeln, Krabben jagen, Wellen.' }
+];
+const PLACE_SPOTS = { room: ['rug', 'sill', 'tower', 'bedsit'], garden: ['lawn', 'path', 'wall'], attic: ['attfloor', 'attwin', 'trunk'], beach: ['sand', 'towel', 'rock'] };
+Object.assign(CZ_SPOTS, {
+  attfloor: { left: 36, bottom: 3, w: 28, name: 'Dielen' },
+  attwin: { left: 44, bottom: 64.5, w: 12, name: 'Rundfenster' },
+  trunk: { left: 7, bottom: 22, w: 18, name: 'Truhe' },
+  sand: { left: 36, bottom: 3, w: 28, name: 'Sand' },
+  towel: { left: 12, bottom: 16, w: 21, name: 'Handtuch' },
+  rock: { left: 79, bottom: 11.5, w: 15, name: 'Felsen' }
+});
+const PLACE_SLOTS = {
+  attic: [{ left: 7, bottom: 22, w: 17 }, { left: 77, bottom: 36.5, w: 15 }, { left: 44, bottom: 64.5, w: 12, sill: true }],
+  beach: [{ left: 12, bottom: 16, w: 20 }, { left: 64, bottom: 5, w: 16 }, { left: 79, bottom: 11.5, w: 15, sill: true }]
+};
+function czPlace() { return cz.place || 'room'; }
+function czSlotsFor() { const p = czPlace(); return p === 'garden' ? GARDEN_SLOTS : PLACE_SLOTS[p] || OTHER_SLOTS; }
+czSpotsAvail = function () {
+  const pl = czPlace(), n = (S.pets2 || []).length;
+  if (pl === 'room') {
+    const r = petRoom(), sleepOther = (S.pets2 || []).some(o => o.sleep);
+    const out = ['rug', 'rug'];
+    if (n < 3) out.push('sill');
+    if (r.tree === 'tower') out.push('tower');
+    if (!sleepOther) out.push('bedsit');
+    return out;
+  }
+  if (pl === 'garden') return ['lawn', 'lawn', 'path'].concat(n < 3 ? ['wall'] : []);
+  if (pl === 'attic') return ['attfloor', 'attfloor'].concat(n < 3 ? ['attwin'] : [], n < 1 ? ['trunk'] : []);
+  return ['sand', 'sand'].concat(n < 1 ? ['towel'] : [], n < 3 ? ['rock'] : []);
+};
+czSpotStyle = function (base) {
+  const list = PLACE_SPOTS[czPlace()];
+  let s = cz.spot || list[0];
+  if (base || list.indexOf(s) < 0) s = list[0];
+  const sp = CZ_SPOTS[s];
+  if (!sp || s === 'rug') return '';
+  return 'left:' + sp.left + '%;bottom:' + sp.bottom + '%;width:' + sp.w + '%';
+};
+czGoPlace = function (pl) {
+  if (cz.busy || cz.brush) return;
+  if (pl !== 'room' && S.pet.sleep) { czSay('Zzz … (erst wecken)'); return; }
+  cz.place = pl;
+  cz.spot = PLACE_SPOTS[pl][0];
+  cz.pose = 'sit';
+  if (cz.play) petPlayEnd();
+  czSheet('');
+  cz.sig = '';
+  czRender(true);
+  sfx('swish');
+  const winter = czSeason() === 'xmas' || czSeason() === 'winter';
+  const say = {
+    room: ['Wieder drinnen. Gemütlich!', '*rollt sich auf den Teppich*'],
+    garden: ['Frische Luft! 🌻', 'Ooh, Schmetterlinge!', 'Der Garten! Mein Revier!', '*schnuppert an allem*'],
+    attic: ['Hier oben riecht es nach Abenteuer … und Staub.', '*schnüffel* Ich rieche eine Maus!', 'Ooh, so viele Kisten!'],
+    beach: winter ? ['Brrr! Der Sand ist ja eiskalt!', 'Das Meer! … Warum ist es so laut?'] : ['DAS MEER! So viel Wasser … ich bleibe hier im Sand.', 'Warmer Sand unter den Pfoten! 🏖️', '*starrt misstrauisch die Wellen an*']
+  }[pl];
+  setTimeout(() => czSay(pick(say)), 350);
+};
+function czPlacesSheet() {
+  const at = atticDay(), be = beachDay();
+  const info = { attic: '🕯️ heute noch ' + at.left + ' Kisten', beach: '🐚 heute noch ' + beachShellsLeft() + ' Muscheln', garden: '🌱 ' + G().plots.filter(p => p && plotStage(p, petNow()) === 3).length + ' Beete erntereif', room: '' };
+  czSheet('<div class="cz-sheetbox shop">' + czSheetHead('🗺️ Wohin gehen wir?') + '<div class="cz-places">' + PLACES.map(p => '<button class="cz-placebtn' + (czPlace() === p.id ? ' on' : '') + '" data-cz="goplace" data-id="' + p.id + '"><span class="ic">' + p.ic + '</span><div><b>' + p.n + (czPlace() === p.id ? ' <i class="tag love">Hier seid ihr</i>' : '') + '</b><small>' + p.d + '</small>' + (info[p.id] ? '<em>' + info[p.id] + '</em>' : '') + '</div></button>').join('') + '</div></div>');
+}
+function czPlaceLayers() {
+  const p = czPlace();
+  return p === 'garden' ? czGardenLayers() : p === 'attic' ? czAtticLayers() : p === 'beach' ? czBeachLayers() : czRoomLayers();
+}
+const _czGardenSig = czGardenSig;
+czGardenSig = function () {
+  const p = czPlace();
+  if (p === 'garden') return _czGardenSig() + '|' + (visHere() ? 'v' + H().vis.fed : '');
+  if (p === 'attic') return 'a' + atticDay().left;
+  if (p === 'beach') { const b = beachDay(); return 'b' + b.got.join('.') + (b.castle === dayKey() ? 'x' : ''); }
+  return '';
+};
+function czSky() {
+  const hr = czSkyHour(), season = czSeason();
+  const night = hr < 6.5 || hr >= 21, dusk = (hr >= 18 && hr < 21) || (hr >= 6.5 && hr < 8);
+  const winter = season === 'xmas' || season === 'winter';
+  const sky = night ? ['#1d2350', '#3b3f7a'] : dusk ? ['#f6a77a', '#fbd8a6'] : winter ? ['#a9c6e6', '#e6eef8'] : ['#7cc4f0', '#d6efff'];
+  return { night: night, dusk: dusk, winter: winter, sky: sky };
+}
+
+/* ======================= DACHBODEN ======================= */
+const ATTIC_FINDS = [
+  { id: 'musicbox', ic: '🎶', n: 'Spieluhr', d: 'Spielt eine leise Melodie, wenn man sie aufzieht.', w: 10 },
+  { id: 'glasses', ic: '👓', n: 'Opas Lesebrille', d: 'Ein Bügel ist mit Klebeband geflickt.', w: 10 },
+  { id: 'sock', ic: '🧦', n: 'Einzelne Wollsocke', d: 'Wo ist bloß die andere?', w: 12 },
+  { id: 'postcard', ic: '💌', n: 'Postkarte aus Paris', d: '„Liebe Grüße! Die Katzen hier tragen Baskenmützen.“', w: 9 },
+  { id: 'button', ic: '🟡', n: 'Goldener Knopf', d: 'Glänzt verdächtig schön. Perfekt zum Herumschubsen.', w: 10 },
+  { id: 'teddy', ic: '🧸', n: 'Alter Teddybär', d: 'Ein Auge fehlt, aber er ist sehr kuschelig.', w: 8 },
+  { id: 'record', ic: '💿', n: 'Schallplatte', d: '„Die schönsten Schnurr-Lieder, Vol. 2“.', w: 8 },
+  { id: 'compass', ic: '🧭', n: 'Kompass', d: 'Zeigt immer Richtung Futternapf.', w: 7 },
+  { id: 'watch', ic: '⏱️', n: 'Taschenuhr', d: 'Tickt noch! Es ist … Fütterungszeit.', w: 6 },
+  { id: 'album', ic: '📔', n: 'Fotoalbum', d: 'Voller Bilder von Katzen, die hier früher gewohnt haben.', w: 6 },
+  { id: 'porcelain', ic: '🐈', n: 'Porzellankatze', d: 'Sehr wertvoll. Bitte NICHT vom Regal schubsen.', w: 3 },
+  { id: 'map', ic: '🗺️', n: 'Schatzkarte', d: 'X markiert die Stelle … unter dem Sofa?', w: 2 }
+];
+const ATTIC_BOXES = ['Alter Schrank', 'Truhe', 'Kartonstapel'];
+function atticDay() {
+  const h = H();
+  if (!h.attic) h.attic = { day: '', left: 5, found: {}, mice: 0, total: 0 };
+  if (h.attic.day !== dayKey()) { h.attic.day = dayKey(); h.attic.left = 5; }
+  return h.attic;
+}
+function czAtticLayers() {
+  const k = czSky(), a = atticDay(), night = k.night;
+  const open = '<svg class="cz-room" viewBox="0 0 1000 760" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">';
+  const fl = roomFloor('walnut');
+  const defs = '<defs><linearGradient id="czs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + k.sky[0] + '"/><stop offset="1" stop-color="' + k.sky[1] + '"/></linearGradient>' +
+    '<linearGradient id="czaw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a6648"/><stop offset="1" stop-color="#a47c58"/></linearGradient>' +
+    '<radialGradient id="czl" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffe3a0" stop-opacity=".75"/><stop offset="1" stop-color="#ffe3a0" stop-opacity="0"/></radialGradient>' +
+    '<linearGradient id="czbeam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d8" stop-opacity=".5"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></linearGradient>' +
+    '<filter id="czbl"><feGaussianBlur stdDeviation="8"/></filter>' + fl.defs + '</defs>';
+  const sparkle = (x, y) => a.left > 0 ? '<g class="cz-ripe"><path d="M0 -8L2 -2 8 0 2 2 0 8 -2 2 -8 0 -2 -2Z" fill="#fff6b0" transform="translate(' + x + ' ' + y + ')"/><path d="M0 -6L1.5 -1.5 6 0 1.5 1.5 0 6 -1.5 1.5 -6 0 -1.5 -1.5Z" fill="#fff6b0" transform="translate(' + (x + 26) + ' ' + (y + 18) + ')"/></g>' : '';
+  let back = open + defs + '<rect width="1000" height="520" fill="url(#czaw)"/>';
+  for (let x = 0; x < 1000; x += 58) back += '<path d="M' + x + ' 0V520" stroke="#6e5038" stroke-width="3" opacity=".55"/><rect x="' + (x + 6) + '" y="0" width="46" height="520" fill="' + ((x / 58) % 3 ? '#9a7454' : '#a07a5a') + '" opacity=".35"/>';
+  // Rundfenster
+  back += '<circle cx="500" cy="200" r="86" fill="#5a3a24"/><circle cx="500" cy="200" r="72" fill="url(#czs)"/>';
+  back += night ? '<circle cx="530" cy="170" r="16" fill="#fff3c4"/><circle cx="538" cy="165" r="14" fill="url(#czs)"/>' + [[470, 160], [490, 230], [520, 240], [455, 200]].map(p => '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="1.8" fill="#fff" class="cz-twinkle"/>').join('') : '<circle cx="530" cy="172" r="18" fill="#fff6c8"/><ellipse cx="470" cy="214" rx="26" ry="9" fill="#fff" opacity=".85"/>';
+  if (k.winter) back += '<path d="M428 236q72 30 144 0v10q-72 34 -144 0Z" fill="#fff" opacity=".9"/>';
+  back += '<path d="M500 128V272M428 200H572" stroke="#5a3a24" stroke-width="8"/><circle cx="500" cy="200" r="72" fill="none" stroke="#7a5236" stroke-width="5"/><path d="M410 286h180" stroke="#6a4a30" stroke-width="12" stroke-linecap="round"/>';
+  // Dachschrägen & Balken
+  back += '<path d="M0 0H330L0 300Z" fill="#5e4230"/><path d="M1000 0H670L1000 300Z" fill="#5e4230"/>';
+  for (let k2 = 0; k2 < 6; k2++) back += '<path d="M' + (k2 * 55) + ' 0L0 ' + (k2 * 50) + '" stroke="#4a3222" stroke-width="3" opacity=".6"/><path d="M' + (1000 - k2 * 55) + ' 0L1000 ' + (k2 * 50) + '" stroke="#4a3222" stroke-width="3" opacity=".6"/>';
+  back += '<path d="M0 300L330 0" stroke="#4a3020" stroke-width="22"/><path d="M1000 300L670 0" stroke="#4a3020" stroke-width="22"/><rect x="0" y="56" width="1000" height="22" fill="#5a3a26"/><rect x="0" y="56" width="1000" height="5" fill="#7a5638"/>';
+  // Spinnweben
+  back += '<g stroke="#fff" stroke-width="1.4" fill="none" opacity=".45"><path d="M330 78L300 140M330 78L350 150M330 78L380 120M330 78L392 84"/><path d="M314 112q24 -4 34 14q14 -14 34 -16M306 128q28 0 44 18q18 -20 42 -16"/></g>';
+  // Glühbirne
+  back += '<path d="M700 78V180" stroke="#2a2020" stroke-width="2.5"/><rect x="692" y="178" width="16" height="14" rx="3" fill="#6a6060"/><circle cx="700" cy="204" r="15" fill="' + (night ? '#fff2b0' : '#f6efe0') + '"/>' + (night ? '<circle cx="700" cy="204" r="70" fill="url(#czl)"/>' : '');
+  // Schrank
+  back += '<g data-cz="abox" data-i="0" class="cz-hit cz-abox"><rect x="96" y="250" width="180" height="272" rx="8" fill="#6e4628"/><rect x="88" y="240" width="196" height="20" rx="5" fill="#5a3820"/><rect x="108" y="270" width="74" height="236" rx="5" fill="#82562e"/><rect x="190" y="270" width="74" height="236" rx="5" fill="#82562e" transform="rotate(-3 190 270)"/>' +
+    '<path d="M120 300h50v60h-50ZM202 300h50v60h-50Z" fill="none" stroke="#6a4224" stroke-width="3"/><circle cx="176" cy="390" r="5" fill="#f2c14e"/><circle cx="198" cy="390" r="5" fill="#f2c14e"/><path d="M190 272v232" stroke="#2a1a10" stroke-width="3" opacity=".5"/>' +
+    '<path d="M196 330q20 10 14 40" stroke="#e86a8a" stroke-width="5" fill="none" stroke-linecap="round"/>' + sparkle(240, 300) + '</g>';
+  // Mauseloch
+  back += '<rect x="0" y="502" width="1000" height="18" fill="#5a3a24"/><path d="M296 520v-18a18 18 0 0 1 36 0v18Z" fill="#1c120c"/>';
+  back += '</svg>';
+  let mid = open + defs + fl.draw;
+  if (!night) mid += '<path d="M430 520L570 520L700 760L300 760Z" fill="url(#czbeam)" opacity=".7"/>';
+  mid += '<g data-cz="mouse" class="cz-hit cz-mouse"><g transform="translate(-330 0)"><g class="cz-mousein"><ellipse cx="644" cy="514" rx="13" ry="9" fill="#9a9aa6"/><circle cx="634" cy="506" r="6" fill="#b0b0bc"/><circle cx="634" cy="506" r="3" fill="#f2a0b0"/><circle cx="638" cy="512" r="1.8" fill="#1c1410"/><circle cx="630" cy="514" r="1.4" fill="#f2a0b0"/><path d="M622 514l-10 -2M622 516l-10 2" stroke="#6a6a76" stroke-width="1"/></g></g></g>';
+  // Bücherstapel & Bilderrahmen hinten
+  mid += '<g><rect x="600" y="496" width="70" height="12" rx="2" fill="#7aa6c8"/><rect x="606" y="484" width="60" height="12" rx="2" fill="#c97a86"/><rect x="598" y="472" width="66" height="12" rx="2" fill="#e0a35e"/></g>';
+  mid += '<g transform="rotate(-8 370 470)"><rect x="330" y="420" width="90" height="110" rx="4" fill="#b8862a"/><rect x="340" y="430" width="70" height="90" fill="#d8c8a8"/><path d="M340 500l20 -24 16 14 12 -10 22 20v20h-70Z" fill="#9cc5a1"/></g>';
+  // Kartonstapel
+  mid += '<g data-cz="abox" data-i="2" class="cz-hit cz-abox"><ellipse cx="840" cy="690" rx="140" ry="16" fill="#2a1a10" opacity=".3" filter="url(#czbl)"/><rect x="720" y="576" width="244" height="110" fill="#c99668"/><path d="M720 576h244" stroke="#a8784e" stroke-width="5"/><path d="M842 576v110" stroke="#a8784e" stroke-width="3" opacity=".5"/>' +
+    '<rect x="760" y="478" width="170" height="100" fill="#d6a476" transform="rotate(2 845 528)"/><path d="M760 480l-20 -22 64 10ZM930 484l26 -20 -60 8Z" fill="#e2b488"/><rect x="790" y="512" width="110" height="34" rx="3" fill="#f6ead2" transform="rotate(2 845 528)"/><text x="845" y="535" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="800" fill="#8a5e3a" transform="rotate(2 845 528)">OMAS SACHEN</text>' +
+    '<path d="M752 620h60" stroke="#8a5e3a" stroke-width="4" opacity=".4"/>' + sparkle(900, 470) + '</g>';
+  // Truhe
+  mid += '<g data-cz="abox" data-i="1" class="cz-hit cz-abox"><ellipse cx="170" cy="700" rx="150" ry="16" fill="#2a1a10" opacity=".35" filter="url(#czbl)"/><rect x="40" y="600" width="260" height="96" rx="8" fill="#8a4a2a"/><path d="M40 604C40 560 300 560 300 604Z" fill="#9a5632"/>' +
+    '<path d="M80 566v130M260 566v130" stroke="#c9a45a" stroke-width="12"/><path d="M40 604h260" stroke="#5a2e1a" stroke-width="5"/><rect x="152" y="596" width="36" height="34" rx="5" fill="#e2b84a"/><circle cx="170" cy="610" r="5" fill="#5a3a10"/><path d="M170 612v10" stroke="#5a3a10" stroke-width="4"/>' +
+    '<path d="M60 640h220M60 668h220" stroke="#6e3a20" stroke-width="2" opacity=".6"/>' + sparkle(270, 560) + '</g>';
+  mid += '</svg>';
+  let shade = open + defs + '<rect width="1000" height="760" fill="#2a1408" opacity="' + (night ? 0.42 : 0.14) + '"/>';
+  if (!night) shade += '<path d="M440 270L560 270L720 760L280 760Z" fill="#fff6d8" opacity=".1"/><g class="cz-dust">' + [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(i => '<circle style="animation-delay:-' + (i * 1.6).toFixed(1) + 's;animation-duration:' + (9 + i % 4) + 's" cx="' + (430 + (i * 47) % 160) + '" cy="' + (330 + (i * 61) % 320) + '" r="' + (1.5 + i % 3) + '" fill="#fff8e0"/>').join('') + '</g>';
+  else shade += '<ellipse cx="700" cy="230" rx="300" ry="260" fill="url(#czl)" opacity=".7"/>';
+  shade += '</svg>';
+  return { back: back, mid: mid, shade: shade, front: '', night: night };
+}
+function atticSearch(i, el) {
+  const a = atticDay();
+  if (cz.searching) return;
+  if (a.left <= 0) { czToast('🕯️ Für heute ist genug gestöbert. Morgen gibt es neue Kisten!'); return; }
+  a.left--; a.total++;
+  cz.searching = true;
+  if (el) { el.classList.remove('cz-shake'); void el.getBBox; el.classList.add('cz-shake'); }
+  sfx('swish');
+  petTask('search');
+  if (S.pet && !S.pet.sleep) czSay(pick(['*steckt den Kopf in die Kiste*', 'Lass mich helfen! *wühl wühl*', 'Was ist da drin? WAS IST DA DRIN?']), 1200);
+  setTimeout(() => {
+    cz.searching = false;
+    const r = Math.random(), notFound = ATTIC_FINDS.filter(f => !a.found[f.id]);
+    let html;
+    if (r < 0.14) {
+      const c = addCoins(2);
+      html = atticResult('💨', 'Nur Staub!', 'Hatschi! … Wenigstens lag eine Münze drin (+' + c + ' 🪙).');
+      czFace('shock', 1200); setTimeout(() => czSay('HATSCHI! 🤧'), 200);
+    } else if (r < 0.55 || !notFound.length) {
+      const c = addCoins(Math.round(rnd(6, 18)) + (notFound.length ? 0 : 10));
+      html = atticResult('🪙', c + ' Katzentaler', 'In einer alten Manteltasche gefunden!');
+    } else {
+      let tot = notFound.reduce((s, f) => s + f.w, 0), x = Math.random() * tot, f = notFound[0];
+      for (const g of notFound) { x -= g.w; if (x <= 0) { f = g; break; } }
+      a.found[f.id] = 1;
+      const n = Object.keys(a.found).length;
+      let extra = '';
+      if (n === 6 && !H().accOwned['hat:tophat']) { H().accOwned['hat:tophat'] = 1; extra = '<div class="cz-unlock">🎩 Freigeschaltet: <b>Zylinder</b> – findest du unter Einrichten → Accessoires!</div>'; }
+      if (n === ATTIC_FINDS.length) { const c = addCoins(250); extra += '<div class="cz-unlock">🏆 Alle Schätze gefunden! +' + c + ' Katzentaler</div>'; }
+      html = atticResult(f.ic, f.n, f.d + '<br><small class="cz-found">Schatz ' + n + ' von ' + ATTIC_FINDS.length + '</small>' + extra, true);
+      petLog('🕯️ Auf dem Dachboden gefunden: ' + f.n + '.');
+      sfx('rare');
+      if (S.pet && !S.pet.sleep) setTimeout(() => czFace('happy', 1600), 100);
+    }
+    czSheet('<div class="cz-sheetbox shop">' + czSheetHead('🕯️ Dachboden') + html + '<div class="cz-row2"><button class="cz-big" data-cz="sheetclose">Weiterstöbern (' + a.left + ' übrig)</button><button class="cz-link" data-cz="atticbook">📖 Schatzkiste ansehen</button></div></div>');
+    cz.sig = ''; czRender(true); save();
+  }, 900);
+}
+function atticResult(ic, title, txt, rare) {
+  return '<div class="cz-find' + (rare ? ' rare' : '') + '"><div class="cz-findic">' + ic + '</div><b>' + title + '</b><p>' + txt + '</p></div>';
+}
+function czAtticBook() {
+  const a = atticDay();
+  czSheet('<div class="cz-sheetbox shop">' + czSheetHead('📖 Schatzkiste') + '<div class="cz-coll">' + ATTIC_FINDS.map(f => '<div class="cz-collit' + (a.found[f.id] ? '' : ' unk') + '"><span>' + (a.found[f.id] ? f.ic : '❔') + '</span><b>' + (a.found[f.id] ? f.n : '???') + '</b></div>').join('') + '</div><div class="cz-tip">' + Object.keys(a.found).length + ' von ' + ATTIC_FINDS.length + ' gefunden. Bei 6 Schätzen gibt es einen Zylinder, bei allen 12 eine große Belohnung. Jeden Tag kannst du 5 Kisten durchstöbern. 🐭 Mäuse erwischt: ' + (a.mice || 0) + '</div></div>');
+}
+function atticMouse() {
+  const a = atticDay(), el = document.querySelector('.cz-mouse');
+  const out = el && el.classList.contains('peek');
+  const me = czMainBox();
+  if (me) { me.classList.remove('pounce'); void me.offsetWidth; me.classList.add('pounce'); }
+  sfx('squeak');
+  if (out && Math.random() < 0.55) {
+    a.mice = (a.mice || 0) + 1;
+    petGain('f', 8); petXp(3);
+    czSay(pick(['Erwischt! … und gleich wieder freigelassen. 🐭', 'HAB DICH! *lässt sie stolz wieder laufen*', 'Die Maus und ich sind jetzt Freunde.']));
+    if (el) el.classList.remove('peek');
+    save();
+  } else czSay(pick(['Zu langsam! Sie ist im Loch verschwunden.', '*starrt das Mauseloch an* Ich warte.', 'Ich weiß, dass du da drin bist!']));
+}
+function atticMousePeek() {
+  const el = document.querySelector('.cz-mouse');
+  if (!el || el.classList.contains('peek')) return;
+  el.classList.add('peek');
+  setTimeout(() => { el.classList.remove('peek'); }, 3600);
+  if (S.pet && !S.pet.sleep && Math.random() < 0.5) czSay(pick(['!!! Da war was!', '*Ohren nach vorn* Eine MAUS!', '*wackelt mit dem Po*']), 1800);
+}
+
+/* ======================= STRAND ======================= */
+const SHELLS = [
+  { id: 'scallop', n: 'Jakobsmuschel', w: 20, r: 'Häufig' },
+  { id: 'spiral', n: 'Schneckenhaus', w: 20, r: 'Häufig' },
+  { id: 'cowrie', n: 'Kaurimuschel', w: 16, r: 'Häufig' },
+  { id: 'clam', n: 'Herzmuschel', w: 18, r: 'Häufig' },
+  { id: 'star', n: 'Seestern', w: 9, r: 'Selten' },
+  { id: 'dollar', n: 'Sanddollar', w: 8, r: 'Selten' },
+  { id: 'glass', n: 'Meerglas', w: 7, r: 'Selten' },
+  { id: 'conch', n: 'Tritonshorn', w: 3.5, r: 'Episch' },
+  { id: 'pearl', n: 'Muschel mit Perle', w: 2.5, r: 'Episch' },
+  { id: 'bottle', n: 'Flaschenpost', w: 1.2, r: 'Legendär' }
+];
+const SHELL_BY = {}; SHELLS.forEach(s => { SHELL_BY[s.id] = s; });
+const SHELL_POS = [[120, 690], [300, 560], [420, 720], [560, 520], [640, 700], [700, 600], [880, 560], [230, 520], [80, 600], [600, 600], [380, 620], [930, 650]];
+const BOTTLE_NOTES = ['„Wer das findet, ist eine sehr gute Katze.“', '„Hilfe! Ich bin auf einer Insel ohne Thunfisch!“', '„Grüße von Kapitän Schnurrbart. Der Schatz ist im Karton.“'];
+function shellSVG(id, big) {
+  const v = big ? '-30 -30 60 60' : '-22 -22 44 44';
+  let s = '';
+  if (id === 'scallop') { s = '<path d="M-16 8L0 -16L16 8Q0 16 -16 8Z" fill="#f6b08a"/>'; for (let k = -3; k <= 3; k++) s += '<path d="M0 -14L' + (k * 5) + ' 10" stroke="#e08a6a" stroke-width="1.6"/>'; s += '<path d="M-6 10h12l-2 5h-8Z" fill="#e8987a"/>'; }
+  else if (id === 'spiral') s = '<path d="M-14 10C-18 -4 -4 -18 10 -12C18 -8 16 4 8 8C2 11 -6 8 -6 2C-6 -3 0 -5 3 -2" fill="#f2dcc0" stroke="#c49a6a" stroke-width="2"/><path d="M-14 10L14 12L8 8" fill="#e8c8a0"/>';
+  else if (id === 'cowrie') s = '<ellipse rx="15" ry="10" fill="#e8b878"/><ellipse rx="15" ry="10" fill="none" stroke="#c48a4a" stroke-width="1.5"/><g fill="#8a5a2a">' + [[-8, -3], [-2, -5], [5, -3], [-5, 3], [3, 4], [9, 1]].map(p => '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="1.6"/>').join('') + '</g>';
+  else if (id === 'clam') { s = '<path d="M-14 6C-14 -10 14 -10 14 6Q0 14 -14 6Z" fill="#fff6ec" stroke="#d8c4b0" stroke-width="1.5"/>'; for (let k = -2; k <= 2; k++) s += '<path d="M' + (k * 5) + ' -6Q' + (k * 6) + ' 2 ' + (k * 6) + ' 9" stroke="#e8c8c8" stroke-width="1.4" fill="none"/>'; }
+  else if (id === 'star') s = '<path d="M0 -16L4 -5 16 -5 6 2 10 14 0 6 -10 14 -6 2 -16 -5 -4 -5Z" fill="#f08a4a" stroke="#c8622a" stroke-width="1.4" stroke-linejoin="round"/><g fill="#ffd0a8"><circle cy="-6" r="1.4"/><circle cx="-5" cy="0" r="1.2"/><circle cx="5" cy="0" r="1.2"/></g>';
+  else if (id === 'dollar') s = '<circle r="14" fill="#f2e4c8" stroke="#d4c09a" stroke-width="1.5"/><g fill="#c8b088">' + [0, 72, 144, 216, 288].map(a => '<ellipse cx="0" cy="-6" rx="2" ry="4.5" transform="rotate(' + a + ')"/>').join('') + '</g>';
+  else if (id === 'glass') s = '<path d="M-12 -4Q-8 -14 6 -10Q16 -4 10 8Q0 14 -10 8Q-16 2 -12 -4Z" fill="#7fd0b0" opacity=".8"/><path d="M-6 -6Q0 -10 6 -6" stroke="#fff" stroke-width="2" opacity=".7" fill="none"/>';
+  else if (id === 'conch') s = '<path d="M-16 6L10 -14Q18 -8 14 4Q6 14 -16 6Z" fill="#f6c6a8" stroke="#d08a6a" stroke-width="1.5"/><path d="M-10 4Q0 -2 8 -10" stroke="#ff9a8a" stroke-width="3" fill="none"/><path d="M10 -14l4 -4M14 -8l5 -2M15 -1l5 1" stroke="#d08a6a" stroke-width="2.4" stroke-linecap="round"/>';
+  else if (id === 'pearl') s = '<path d="M-16 2C-16 -12 16 -12 16 2Z" fill="#c8b4e8"/><path d="M-16 2Q0 14 16 2Q0 8 -16 2Z" fill="#a890d0"/><circle cy="-1" r="6" fill="#fffaf2"/><circle cx="-2" cy="-3" r="2" fill="#fff"/>';
+  else if (id === 'bottle') s = '<g transform="rotate(-30)"><rect x="-8" y="-10" width="16" height="24" rx="6" fill="#9ad0c0" opacity=".85"/><rect x="-4" y="-17" width="8" height="8" rx="2" fill="#9ad0c0"/><rect x="-4" y="-20" width="8" height="5" rx="1" fill="#b8865a"/><rect x="-5" y="-4" width="10" height="12" rx="2" fill="#f6ead2"/></g>';
+  return '<svg viewBox="' + v + '">' + s + '</svg>';
+}
+function beachDay() {
+  const h = H();
+  if (!h.beach) h.beach = { day: '', got: [], book: {}, castle: '', crabs: 0, pinched: 0, notes: 0 };
+  if (h.beach.day !== dayKey()) { h.beach.day = dayKey(); h.beach.got = []; }
+  return h.beach;
+}
+function beachShells() {
+  let seed = 7; for (const ch of dayKey()) seed = (seed * 31 + ch.charCodeAt(0)) % 100003;
+  const rnd2 = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+  const pos = SHELL_POS.slice(), out = [];
+  for (let k = 0; k < 6; k++) {
+    const p = pos.splice(Math.floor(rnd2() * pos.length), 1)[0];
+    let tot = SHELLS.reduce((s, x) => s + x.w, 0), x = rnd2() * tot, sh = SHELLS[0];
+    for (const g of SHELLS) { x -= g.w; if (x <= 0) { sh = g; break; } }
+    out.push({ i: k, x: p[0], y: p[1], id: sh.id });
+  }
+  return out;
+}
+function beachShellsLeft() { const b = beachDay(); return beachShells().filter(s => b.got.indexOf(s.i) < 0).length; }
+function czBeachLayers() {
+  const k = czSky(), b = beachDay(), night = k.night, w = k.winter;
+  const open = '<svg class="cz-room" viewBox="0 0 1000 760" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">';
+  const sea = night ? ['#1e3a6a', '#2c5288'] : w ? ['#6a98b8', '#9ac0d4'] : ['#3a9ad0', '#7fd0e6'];
+  const sand = night ? ['#a89878', '#8a7a60'] : w ? ['#e8dcc4', '#d8c8a8'] : ['#f8e0aa', '#ecc888'];
+  const defs = '<defs><linearGradient id="czbs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + k.sky[0] + '"/><stop offset="1" stop-color="' + k.sky[1] + '"/></linearGradient>' +
+    '<linearGradient id="czsea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + sea[0] + '"/><stop offset="1" stop-color="' + sea[1] + '"/></linearGradient>' +
+    '<linearGradient id="czsand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + sand[0] + '"/><stop offset="1" stop-color="' + sand[1] + '"/></linearGradient>' +
+    '<radialGradient id="czgsun" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff6c8"/><stop offset=".4" stop-color="#ffe27a" stop-opacity=".8"/><stop offset="1" stop-color="#ffe27a" stop-opacity="0"/></radialGradient>' +
+    '<filter id="czbl"><feGaussianBlur stdDeviation="8"/></filter></defs>';
+  let back = open + defs + '<rect width="1000" height="330" fill="url(#czbs)"/>';
+  back += night ? '<circle cx="760" cy="110" r="34" fill="#fff6d8"/><circle cx="774" cy="102" r="32" fill="' + k.sky[0] + '"/>' + [[120, 60], [300, 120], [460, 50], [620, 150], [900, 70]].map(p => '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="2" fill="#fff" class="cz-twinkle"/>').join('')
+    : '<circle cx="760" cy="120" r="110" fill="url(#czgsun)"/><circle cx="760" cy="120" r="38" fill="#fff2a8"/>';
+  back += '<g class="cz-cloud" fill="#fff" opacity="' + (night ? 0.25 : 0.9) + '"><ellipse cx="200" cy="100" rx="70" ry="22"/><ellipse cx="236" cy="86" rx="40" ry="24"/><ellipse cx="540" cy="70" rx="50" ry="16"/></g>';
+  back += '<path d="M700 330q40 -40 90 -10q30 -24 60 10Z" fill="' + (night ? '#2a3a5a' : '#7aa88a') + '" opacity=".8"/>';
+  back += '<rect y="320" width="1000" height="180" fill="url(#czsea)"/>';
+  back += '<g class="cz-waves" stroke="#fff" stroke-width="3" fill="none" opacity=".45" stroke-linecap="round">' + [[80, 350], [320, 372], [560, 356], [820, 384], [180, 410], [460, 430], [740, 420]].map(p => '<path d="M' + p[0] + ' ' + p[1] + 'q15 -8 30 0t30 0"/>').join('') + '</g>';
+  if (night) back += '<path d="M740 330L780 330 800 500 720 500Z" fill="#fff6d8" opacity=".12"/>';
+  back += '<g class="cz-boat"><path d="M300 326h60l-8 10h-44Z" fill="#8a5a3a"/><path d="M330 324V280L356 320Z" fill="#fff"/><path d="M328 324V288L308 320Z" fill="#f2b8c6"/></g>';
+  if (!night) back += '<g class="cz-gull" stroke="#5a5a6a" stroke-width="3" fill="none" stroke-linecap="round"><path d="M0 0q8 -8 16 0q8 -8 16 0"/><path d="M40 20q6 -6 12 0q6 -6 12 0"/></g>';
+  back += '</svg>';
+  let mid = open + defs + '<path d="M0 470Q250 450 500 466T1000 460V760H0Z" fill="url(#czsand)"/>';
+  mid += '<path d="M0 470Q250 450 500 466T1000 460V492Q750 500 500 494T0 500Z" fill="' + (night ? '#7a6a50' : '#d8b878') + '" opacity=".55"/>';
+  mid += '<path class="cz-foam" d="M0 474Q60 464 120 474T240 472T360 476T480 470T600 474T720 470T840 474T1000 468" stroke="#fff" stroke-width="7" fill="none" opacity=".85" stroke-linecap="round"/>';
+  for (let i = 0; i < 40; i++) mid += '<circle cx="' + ((i * 137) % 1000) + '" cy="' + (500 + (i * 71) % 250) + '" r="' + (1 + i % 3) + '" fill="' + (night ? '#6a5a40' : '#d4b070') + '" opacity=".5"/>';
+  // Sonnenschirm & Handtuch
+  mid += '<path d="M90 640L340 640 360 600 120 600Z" fill="#fff"/><path d="M110 600L90 640M150 600L135 640M190 600L180 640M230 600L225 640M270 600L270 640M310 600L315 640M350 600L360 640" stroke="#5ab0e0" stroke-width="12"/>' +
+    '<path d="M240 600L234 380" stroke="#e8e0d4" stroke-width="7"/><path d="M110 400Q234 300 360 400Z" fill="#f0636a"/>' + [0, 1, 2, 3, 4].map(i => '<path d="M' + (110 + i * 50) + ' 400Q' + (150 + i * 46) + ' 340 234 344L' + (135 + i * 50) + ' 400Z" fill="#fff" opacity="' + (i % 2 ? 0 : 0.95) + '"/>').join('') + '<path d="M110 400q25 12 50 0t50 0 50 0 50 0 50 0" fill="none" stroke="#c84a50" stroke-width="3"/>';
+  // Sandburg
+  const broken = b.castle === dayKey();
+  mid += '<g data-cz="castle" class="cz-hit">' + (broken ? '<path d="M700 560Q780 500 870 560Z" fill="' + sand[1] + '"/><path d="M730 548l14 -8 10 6M800 532l10 -6 12 8" stroke="' + sand[0] + '" stroke-width="5" fill="none"/>'
+    : '<rect x="710" y="500" width="150" height="60" fill="#e8c080"/><rect x="700" y="470" width="40" height="90" fill="#eccb8e"/><rect x="830" y="470" width="40" height="90" fill="#eccb8e"/><rect x="760" y="450" width="50" height="60" fill="#f0d29a"/>' +
+      [700, 830].map(x => '<path d="M' + x + ' 470h8v-8h8v8h8v-8h8v8h8" fill="#eccb8e"/>').join('') + '<path d="M760 450h10v-8h10v8h10v-8h10v8h10" fill="#f0d29a"/><path d="M785 450V412" stroke="#8a5a3a" stroke-width="3"/><path d="M785 412l24 8 -24 8Z" fill="#f0636a" class="cz-flag"/><path d="M770 560v-26a15 15 0 0 1 30 0v26Z" fill="#c89a5a"/>') +
+    '</g><g transform="translate(900 560)"><path d="M-20 0h40l-6 34h-28Z" fill="#5ab0e0"/><path d="M-20 0q20 -20 40 0" stroke="#3a8ab8" stroke-width="3" fill="none"/><path d="M22 -30L30 30" stroke="#f6c94e" stroke-width="5"/></g>';
+  // Muscheln
+  beachShells().forEach(s => { if (b.got.indexOf(s.i) >= 0) return; mid += '<g data-cz="shell" data-i="' + s.i + '" class="cz-hit cz-shell"><g transform="translate(' + s.x + ' ' + s.y + ')"><ellipse cy="12" rx="18" ry="5" fill="#000" opacity=".1"/><g transform="scale(1.4)">' + shellSVG(s.id).replace(/^<svg[^>]*>|<\/svg>$/g, '') + '</g><path class="cz-glint" d="M14 -16l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2Z" fill="#fff"/></g></g>'; });
+  // Krabbe
+  mid += '<g data-cz="crab" class="cz-hit cz-crab"><g class="cz-crabwalk"><ellipse cx="0" cy="0" rx="20" ry="13" fill="#e8584a"/><path d="M-18 4l-10 8M-16 8l-8 10M18 4l10 8M16 8l8 10" stroke="#c8402e" stroke-width="3" stroke-linecap="round"/><path d="M-16 -6l-12 -10M16 -6l12 -10" stroke="#c8402e" stroke-width="3"/><circle cx="-30" cy="-18" r="7" fill="#e8584a"/><circle cx="30" cy="-18" r="7" fill="#e8584a"/><path d="M-6 -12v-8M6 -12v-8" stroke="#c8402e" stroke-width="2"/><circle cx="-6" cy="-21" r="3" fill="#fff"/><circle cx="6" cy="-21" r="3" fill="#fff"/><circle cx="-6" cy="-21" r="1.5" fill="#1c1410"/><circle cx="6" cy="-21" r="1.5" fill="#1c1410"/></g></g>';
+  // Felsen
+  mid += '<g><path d="M760 760C760 690 800 650 870 650C940 650 1000 690 1000 760Z" fill="#8a8a94"/><path d="M790 690C820 664 880 660 930 680" stroke="#a8a8b2" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M770 740q20 -24 40 -6M940 700q20 -20 50 0" stroke="#5e9a6a" stroke-width="6" fill="none" stroke-linecap="round"/></g>';
+  mid += '</svg>';
+  let shade = open + defs;
+  if (night) shade += '<rect width="1000" height="760" fill="#1a1846" opacity=".36"/>';
+  else if (k.dusk) shade += '<rect width="1000" height="760" fill="#ff9a5c" opacity=".12"/>';
+  else shade += '<path d="M620 0L1000 0 1000 380Z" fill="#fff6c8" opacity=".14"/>';
+  shade += '</svg>';
+  return { back: back, mid: mid, shade: shade, front: '', night: night };
+}
+function beachShellTap(i) {
+  const b = beachDay(), s = beachShells().find(x => x.i === i);
+  if (!s || b.got.indexOf(i) >= 0) return;
+  b.got.push(i);
+  const sh = SHELL_BY[s.id], first = !b.book[s.id];
+  b.book[s.id] = (b.book[s.id] || 0) + 1;
+  petTask('shell');
+  sfx(sh.w < 4 ? 'rare' : 'pop');
+  let txt = '🐚 ' + sh.n + (first ? ' – neu in der Sammlung!' : '') + ' (' + sh.r + ')';
+  if (s.id === 'bottle') { const c = addCoins(50); b.notes = (b.notes || 0) + 1; txt = '🍾 Eine Flaschenpost! ' + pick(BOTTLE_NOTES) + ' (+' + c + ' 🪙)'; }
+  else addCoins(sh.w < 4 ? 15 : sh.w < 10 ? 5 : 2);
+  const kinds = Object.keys(b.book).length;
+  if (kinds >= 5 && !H().accOwned['hat:sunhat']) { H().accOwned['hat:sunhat'] = 1; setTimeout(() => czToast('👒 Freigeschaltet: Sonnenhut! (Einrichten → Accessoires)'), 2900); }
+  if (kinds === SHELLS.length && first) { const c = addCoins(200); setTimeout(() => czToast('🏆 Alle Muscheln gesammelt! +' + c + ' Katzentaler'), 5600); }
+  czToast(txt);
+  if (S.pet && !S.pet.sleep) setTimeout(() => czSay(s.id === 'star' ? 'Ein Stern! Ist der vom Himmel gefallen?' : s.id === 'bottle' ? 'Post! Für MICH?' : pick(['*schnuppert an der Muschel* Riecht nach Fisch!', 'Ooh, glänzt die schön!', 'Darf ich die behalten?'])), 300);
+  petLog('🐚 Am Strand gefunden: ' + sh.n + '.');
+  cz.sig = ''; czRender(true); save();
+}
+function czShellBook() {
+  const b = beachDay();
+  czSheet('<div class="cz-sheetbox shop">' + czSheetHead('🐚 Muschelsammlung') + '<div class="cz-coll">' + SHELLS.map(s => '<div class="cz-collit' + (b.book[s.id] ? '' : ' unk') + '"><span class="sv">' + (b.book[s.id] ? shellSVG(s.id, true) : '❔') + '</span><b>' + (b.book[s.id] ? s.n : '???') + '</b><small>' + (b.book[s.id] ? b.book[s.id] + '× · ' + s.r : s.r) + '</small></div>').join('') + '</div><div class="cz-tip">' + Object.keys(b.book).length + ' von ' + SHELLS.length + ' Arten. Jeden Tag spült das Meer 6 neue Muscheln an. Bei 5 Arten gibt es einen Sonnenhut! 🦀 Krabben gejagt: ' + (b.crabs || 0) + '</div></div>');
+}
+function beachCrab() {
+  const b = beachDay(), me = czMainBox();
+  if (!S.pet || S.pet.sleep || cz.busy) return;
+  b.crabs = (b.crabs || 0) + 1;
+  if (me) { me.classList.remove('pounce'); void me.offsetWidth; me.classList.add('pounce'); }
+  const cr = document.querySelector('.cz-crab'); if (cr) { cr.classList.remove('flee'); void cr.getBBox; cr.classList.add('flee'); setTimeout(() => cr.classList.remove('flee'), 1400); }
+  if (Math.random() < 0.4) { b.pinched = (b.pinched || 0) + 1; czFace('shock', 1600); czHiss(); czSay(pick(['AUA! Sie hat mich gezwickt! 😾', 'Die Krabbe hat Scheren! Das ist unfair!'])); }
+  else { petGain('f', 6); czSay(pick(['Sie läuft SEITWÄRTS! Wie macht sie das?!', '*jagt die Krabbe im Kreis*', 'Komm zurück, kleiner roter Freund!'])); }
+  sfx('hop'); save();
+}
+function beachCastle() {
+  const b = beachDay();
+  if (b.castle === dayKey()) { czSay('Die Sandburg ist … äh … abgerissen worden. Von jemandem. Nicht von mir.'); return; }
+  b.castle = dayKey();
+  const me = czMainBox(); if (me) { me.classList.remove('pounce'); void me.offsetWidth; me.classList.add('pounce'); }
+  sfx('boing');
+  setTimeout(() => czSay(pick(['*tritt die Sandburg um* Ups. … Nicht ups.', 'Ich bin Godzilla! RAWR! 🏰💥', 'Das war Kunst. Moderne Kunst.'])), 300);
+  cz.sig = ''; setTimeout(() => czRender(true), 250); save();
+}
+
+/* ======================= EREIGNISSE ======================= */
+const CZ_EVENTS = [
+  { k: 'nikolaus', m: 12, d: [6, 6], ic: '🥾', t: 'Nikolaus war da!', s: 'In den Stiefeln liegen Leckereien.', coins: 40 },
+  { k: 'xmas', m: 12, d: [24, 26], ic: '🎁', t: 'Frohe Weihnachten!', s: 'Unter dem Baum liegt ein Geschenk für euch.', coins: 100, acc: 'hat:elf' },
+  { k: 'silvester', m: 12, d: [31, 31], ic: '🎆', t: 'Silvester!', s: 'Heute Nacht leuchtet Feuerwerk am Himmel.', coins: 50, fw: 1 },
+  { k: 'newyear', m: 1, d: [1, 1], ic: '🍀', t: 'Frohes neues Jahr!', s: 'Ein Glücksklee für das neue Jahr.', coins: 60, fw: 1 },
+  { k: 'valentin', m: 2, d: [14, 14], ic: '💝', t: 'Valentinstag', s: 'Deine Katzen haben dich ganz doll lieb.', coins: 40, love: 1 },
+  { k: 'catday', m: 2, d: [17, 17], ic: '🐱', t: 'Tag der Katze!', s: 'Heute werden alle Katzen gefeiert.', coins: 80, boost: 1 },
+  { k: 'spring', m: 3, d: [20, 21], ic: '🌷', t: 'Frühlingsanfang', s: 'Die Sonne kitzelt die Schnurrhaare.', coins: 30 },
+  { k: 'catday2', m: 8, d: [8, 8], ic: '🐱', t: 'Internationaler Katzentag!', s: 'Heute werden alle Katzen gefeiert.', coins: 80, boost: 1 },
+  { k: 'halloween', m: 10, d: [31, 31], ic: '🎃', t: 'Halloween', s: 'Süßes oder Saures!', coins: 50 }
+];
+function czEventNow() {
+  if (cz.forceEvent) return CZ_EVENTS.find(e => e.k === cz.forceEvent);
+  const d = new Date(), m = d.getMonth() + 1, dd = d.getDate();
+  return CZ_EVENTS.find(e => e.m === m && dd >= e.d[0] && dd <= e.d[1]);
+}
+function petBdayMonths(p) { return Math.floor(petAgeDays(p) / 30); }
+function czBdayCat() { return petAll().find(p => petBdayMonths(p) >= 1 && (p.bdayM || 0) < petBdayMonths(p)); }
+function czEventSig() { const e = czEventNow(), b = czBdayCat(); return (e && !czEvClaimed(e) ? e.k : '') + (b ? b.name : '') + (visHere() && czPlace() !== 'garden' ? 'v' : ''); }
+function czEvClaimed(e) { const ev = H().ev || {}; return ev[e.k] === new Date().getFullYear(); }
+function czEventsHtml() {
+  let s = '';
+  const b = czBdayCat();
+  if (b) { const m = petBdayMonths(b); s += '<div class="cz-event bday"><span class="ic">🎂</span><div><b>' + esc(b.name) + ' hat Geburtstag!</b><small>Heute wird ' + esc(b.name) + ' ' + m + (m === 1 ? ' Monat' : ' Monate') + ' alt.</small></div><button class="cz-claim" data-cz="party" data-i="' + petAll().indexOf(b) + '">Party! 🎉</button></div>'; }
+  const e = czEventNow();
+  if (e && !czEvClaimed(e)) s += '<div class="cz-event"><span class="ic">' + e.ic + '</span><div><b>' + e.t + '</b><small>' + e.s + '</small></div><button class="cz-claim" data-cz="evgift">Öffnen 🎁</button></div>';
+  if (visHere() && czPlace() !== 'garden') s += '<div class="cz-event vis"><span class="ic">👀</span><div><b>Besuch im Garten</b><small>' + (H().vis.fed >= 3 ? esc(H().vis.name) + ' sitzt auf dem Zaun.' : 'Eine fremde Katze sitzt auf dem Gartenzaun …') + '</small></div><button class="cz-claim" data-cz="goplace" data-id="garden">Hinsehen</button></div>';
+  return s ? '<div class="cz-events">' + s + '</div>' : '';
+}
+function czEventClaim() {
+  const e = czEventNow();
+  if (!e || czEvClaimed(e)) return;
+  H().ev = H().ev || {};
+  H().ev[e.k] = new Date().getFullYear();
+  const c = addCoins(e.coins);
+  let txt = e.ic + ' ' + e.t + ' +' + c + ' Katzentaler';
+  if (e.acc && !H().accOwned[e.acc]) { H().accOwned[e.acc] = 1; const a = PET_ACC.find(x => x.slot + ':' + x.id === e.acc); txt += ' und ' + (a ? a.icon + ' ' + a.name : 'ein Accessoire') + '!'; }
+  if (e.love) { petAll().forEach(p => { p.f = Math.min(100, p.f + 15); }); czHearts(12); czLoveBlink(); }
+  if (e.boost) petAll().forEach(p => { ['h', 'f', 'e', 'c'].forEach(k => { p[k] = Math.min(100, p[k] + 20); }); });
+  if (e.fw) czFireworkShow();
+  czConfetti(30);
+  sfx('rare');
+  czToast(txt);
+  petLog(e.ic + ' ' + e.t);
+  cz.sig = ''; czRender(true); save();
+}
+/* ---------- Geburtstag ---------- */
+function czPartyAcc(acc) { return cz.partyUntil && petNow() < cz.partyUntil ? Object.assign({}, acc, { hat: 'party' }) : acc; }
+function czParty(p, cake) {
+  cz.partyUntil = petNow() + 45000;
+  czConfetti(50);
+  czBirthdaySong();
+  cz.sig = ''; czRender(true);
+  setTimeout(() => { cz.catSig = ''; czCatUpdate(true); }, 50);
+  setTimeout(() => { cz.catSig = ''; czCatUpdate(true); }, 45200);
+  if (cake) return;
+  const m = petBdayMonths(p);
+  p.bdayM = m;
+  H().parties = (H().parties || 0) + 1;
+  const a = S.pet; S.pet = p; petXp(30); petGain('f', 25); S.pet = a;
+  const toys = PET_TOYS.filter(t => t.cost && !H().toys[t.id]), accs = PET_ACC.filter(x => x.cost && !x.season && !x.secret && !H().accOwned[x.slot + ':' + x.id]);
+  let gift;
+  if (toys.length && Math.random() < 0.5) { const t = pick(toys); H().toys[t.id] = 1; gift = t.icon + ' ' + t.name; }
+  else if (accs.length) { const x = pick(accs); H().accOwned[x.slot + ':' + x.id] = 1; gift = x.icon + ' ' + x.name; }
+  else gift = '🪙 ' + addCoins(60) + ' Katzentaler';
+  petLog('🎂 ' + p.name + ' ist ' + m + (m === 1 ? ' Monat' : ' Monate') + ' alt geworden! Geschenk: ' + gift);
+  setTimeout(() => { czToast('🎁 Geburtstagsgeschenk für ' + p.name + ': ' + gift + '!'); }, 1800);
+  setTimeout(() => czSay(p === S.pet ? pick(['Alles für MICH?! 🥳', 'Das ist der beste Tag meines Lebens!', '*trägt stolz den Partyhut*']) : 'Hoch soll ' + p.name + ' leben! 🎉'), 600);
+  save();
+}
+function czBirthdaySong() {
+  if (!soundOn()) return;
+  const N = { G: 392, A: 440, B: 494, C: 523, D: 587, E: 659, F: 698, G2: 784 };
+  const seq = [['G', 0.3], ['G', 0.15], ['A', 0.45], ['G', 0.45], ['C', 0.45], ['B', 0.9], ['G', 0.3], ['G', 0.15], ['A', 0.45], ['G', 0.45], ['D', 0.45], ['C', 0.9]];
+  let t = 0.1;
+  seq.forEach(n => { try { tone(N[n[0]], 0, n[1] * 0.9, 'triangle', 0.05, t); } catch (e) {} t += n[1]; });
+}
+function czConfetti(n) {
+  const fx = document.getElementById('cz-fx');
+  if (!fx || reducedMotion()) return;
+  const cols = ['#ff7aa8', '#ffd34a', '#7ac6f0', '#9ad07a', '#c8a2f0', '#ff9a5c'];
+  for (let k = 0; k < n; k++) {
+    const e = document.createElement('i');
+    e.className = 'cz-confetti';
+    e.style.left = rnd(2, 98) + '%';
+    e.style.background = cols[k % cols.length];
+    e.style.animationDelay = (Math.random() * 0.8) + 's';
+    e.style.animationDuration = rnd(1.8, 3.2) + 's';
+    e.style.setProperty('--rx', rnd(-60, 60) + 'px');
+    fx.appendChild(e);
+    setTimeout(() => e.remove(), 4400);
+  }
+}
+/* ---------- Feuerwerk ---------- */
+function czFirework(x, y) {
+  const fx = document.getElementById('cz-fx');
+  if (!fx || reducedMotion()) return;
+  const c = pick(['#ff7aa8', '#ffd34a', '#7af0ff', '#b8ff7a', '#c8a2f0', '#ff9a5c']);
+  const box = document.createElement('div');
+  box.className = 'cz-fw';
+  box.style.left = (x != null ? x : rnd(40, 60)) + '%';
+  box.style.top = (y != null ? y : rnd(10, 30)) + '%';
+  for (let k = 0; k < 18; k++) { const e = document.createElement('i'); e.style.background = c; e.style.color = c; e.style.setProperty('--a', (k * 20) + 'deg'); box.appendChild(e); }
+  fx.appendChild(box);
+  setTimeout(() => box.remove(), 1500);
+  try { tone(120 + Math.random() * 60, 40, 0.25, 'sawtooth', 0.02); } catch (e) {}
+}
+function czFireworkShow() {
+  const room = czPlace() === 'room';
+  for (let k = 0; k < 12; k++) setTimeout(() => czFirework(room ? rnd(41, 60) : rnd(15, 85), room ? rnd(10, 32) : rnd(6, 30)), k * 420);
+  const p = S.pet;
+  if (p && !p.sleep) setTimeout(() => {
+    if (p.pers === 'cuddly' || p.pers === 'lazy') { czFace('shock', 2000); czSay('WAS IST DAS FÜR EIN KRACH?! *versteckt sich*'); if (czPlace() === 'room') czPose('box', 20); }
+    else { czFace('love', 2400); czSay(pick(['Ooooooh! 🎆', 'Aaaaah! So bunt!', '*starrt mit riesigen Augen in den Himmel*'])); }
+  }, 900);
+}
+/* ---------- Besucher-Katze ---------- */
+const VIS_NAMES = ['Socke', 'Pepper', 'Kiwi', 'Mogli', 'Fritzi', 'Bruno', 'Nala', 'Pünktchen', 'Rocky', 'Zimt'];
+function visDay() {
+  const h = H();
+  if (!h.vis) h.vis = { day: '', here: false, fed: 0, fedDay: '', name: '', breed: '', gen: 0 };
+  const v = h.vis;
+  if (!v.name) { v.name = pick(VIS_NAMES); v.breed = pick(['brown', 'grey', 'black', 'orange', 'cream', 'white', 'tux']); }
+  if (v.day !== dayKey()) { v.day = dayKey(); v.here = Math.random() < (v.fed >= 3 ? 0.75 : 0.55); }
+  return v;
+}
+function visHere() { if (!S.home || !S.pet) return false; const v = visDay(), hr = czSkyHour(); return v.here && hr >= 7 && hr < 21; }
+function czVisitorHtml() {
+  if (czPlace() !== 'garden' || !visHere()) return '';
+  const v = H().vis, b = PET_BREED[v.breed] || PET_BREEDS[0];
+  return '<div class="cz-catbox other visitor" data-cz="visitor" style="left:16%;bottom:53%;width:11%"><div class="cz-name">' + (v.fed >= 3 ? esc(v.name) : '???') + '</div>' + petLoafSVG(b, { mood: v.fedDay === dayKey() ? 'happy' : 'ok', age: 1, acc: {} }) + '</div>';
+}
+function czVisitorSheet() {
+  const v = visDay(), fedToday = v.fedDay === dayKey(), full = petAll().length >= PET_FAMILY_MAX;
+  const hearts = Array.from({ length: 7 }, (_, k) => k < v.fed ? '💗' : '🤍').join('');
+  let body = '<div class="cz-find"><div class="cz-findic sv">' + petLoafSVG(PET_BREED[v.breed] || PET_BREEDS[0], { mood: fedToday ? 'happy' : 'ok', age: 1, acc: {} }) + '</div><b>' + (v.fed >= 3 ? esc(v.name) : 'Eine fremde Katze') + '</b><p>' +
+    (v.fed === 0 ? 'Sie sitzt auf dem Zaun und beobachtet euch neugierig. Vielleicht hat sie Hunger?' : v.fed < 3 ? 'Sie kommt immer wieder. Langsam fasst sie Vertrauen.' : v.fed < 7 ? esc(v.name) + ' freut sich jedes Mal, euch zu sehen – und bringt manchmal Geschenke mit!' : esc(v.name) + ' würde so gern bei euch wohnen …') + '</p><div class="cz-hearts">' + hearts + '</div></div>';
+  body += fedToday ? '<div class="cz-tip">Heute hat ' + (v.fed >= 3 ? esc(v.name) : 'sie') + ' schon etwas bekommen. Komm morgen wieder vorbei!</div>' : '<button class="cz-big" data-cz="visfeed">🍪 Leckerli geben · 🪙 3</button>';
+  if (v.fed >= 7) body += full ? '<div class="cz-tip">🏡 ' + esc(v.name) + ' möchte bei euch einziehen – aber euer Zuhause ist schon voll (höchstens ' + PET_FAMILY_MAX + ' Katzen).</div>' : '<button class="cz-big alt" data-cz="visadopt">🏡 ' + esc(v.name) + ' bei euch aufnehmen</button>';
+  czSheet('<div class="cz-sheetbox shop">' + czSheetHead('👀 Besuch am Zaun') + body + '</div>');
+}
+function visFeed() {
+  const v = visDay();
+  if (v.fedDay === dayKey()) return;
+  if (S.coins < 3) { czToast('🪙 Dir fehlen Katzentaler.'); return; }
+  S.coins -= 3;
+  v.fedDay = dayKey(); v.fed++;
+  let msg = '🍪 *mampf* ' + (v.fed >= 3 ? v.name : 'Die fremde Katze') + ' schnurrt.';
+  if (v.fed === 3) msg = '💗 Sie vertraut euch! Ihr Name ist ' + v.name + '.';
+  else if (v.fed > 3) {
+    const r = Math.random();
+    if (r < 0.5) { const c = addCoins(Math.round(rnd(10, 25))); msg = '🎁 ' + v.name + ' hat dir ' + c + ' Katzentaler mitgebracht! (Woher auch immer …)'; }
+    else if (r < 0.75) { const toys = PET_TOYS.filter(t => t.cost && !H().toys[t.id]); if (toys.length) { const t = pick(toys); H().toys[t.id] = 1; msg = '🎁 ' + v.name + ' hat dir etwas mitgebracht: ' + t.icon + ' ' + t.name + '!'; } else { const c = addCoins(15); msg = '🎁 ' + v.name + ' bringt ' + c + ' Katzentaler.'; } }
+    else { const c = addCoins(5); msg = '🎁 ' + v.name + ' legt dir stolz ' + pick(['ein Blatt', 'eine Feder', 'einen Kronkorken', 'eine (zum Glück) Spielzeugmaus']) + ' vor die Füße. (+' + c + ' 🪙)'; }
+  }
+  if (v.fed === 7) msg += ' 🏡 ' + v.name + ' möchte bei euch wohnen!';
+  czToast(msg);
+  sfx('pop');
+  if (S.pet && !S.pet.sleep) setTimeout(() => czSay(pick(['Wer ist DAS? … Na gut, die darf bleiben.', '*beobachtet den Besuch eifersüchtig*', 'Hallo, Nachbarskatze! 👋'])), 600);
+  czVisitorSheet();
+  cz.sig = ''; czRender(true); save();
+}
+function visAdopt() {
+  const v = visDay();
+  if (v.fed < 7 || petAll().length >= PET_FAMILY_MAX) return;
+  const nm = v.name, br = PET_BREED[v.breed] ? v.breed : 'brown';
+  H().visAdopted = (H().visAdopted || 0) + 1;
+  H().vis = { day: dayKey(), here: false, fed: 0, fedDay: '', name: '', breed: '', gen: (v.gen || 0) + 1 };
+  czSheet('');
+  petAdopt(br, nm);
+  S.pet.born = petNow() - 7 * 86400000;
+  petLog('🏡 ' + nm + ' kam immer wieder zu Besuch – jetzt wohnt ' + nm + ' hier!');
+  cz.place = 'room'; cz.spot = 'rug';
+  cz.sig = ''; czRender(true);
+  czConfetti(40); sfx('rare');
+  setTimeout(() => czSay('Ich hab schon immer gewusst, dass ich hierher gehöre. 💗', 3600), 400);
+  save();
+}
+
+/* ---------- Laden & Klicks ---------- */
+const _petMoreLoad = petMoreLoad;
+petMoreLoad = function (h, o) {
+  _petMoreLoad(h, o);
+  const obj = v => (v && typeof v === 'object' && !Array.isArray(v)) ? v : {};
+  const num = (v, d) => (typeof v === 'number' && isFinite(v) && v >= 0) ? v : d;
+  const str = v => typeof v === 'string' ? v.slice(0, 24) : '';
+  const a = obj(o.attic);
+  h.attic = { day: str(a.day), left: clamp(Math.floor(num(a.left, 5)), 0, 5), found: {}, mice: Math.floor(num(a.mice, 0)), total: Math.floor(num(a.total, 0)) };
+  Object.keys(obj(a.found)).forEach(k => { if (ATTIC_FINDS.some(f => f.id === k)) h.attic.found[k] = 1; });
+  const b = obj(o.beach);
+  h.beach = { day: str(b.day), got: (Array.isArray(b.got) ? b.got : []).filter(x => typeof x === 'number' && x >= 0 && x < 6), book: {}, castle: str(b.castle), crabs: Math.floor(num(b.crabs, 0)), pinched: Math.floor(num(b.pinched, 0)), notes: Math.floor(num(b.notes, 0)) };
+  Object.keys(obj(b.book)).forEach(k => { if (SHELL_BY[k]) h.beach.book[k] = Math.floor(num(b.book[k], 0)); });
+  const v = obj(o.vis);
+  h.vis = { day: str(v.day), here: !!v.here, fed: Math.floor(num(v.fed, 0)), fedDay: str(v.fedDay), name: VIS_NAMES.indexOf(v.name) >= 0 ? v.name : '', breed: PET_BREED[v.breed] ? v.breed : '', gen: Math.floor(num(v.gen, 0)) };
+  h.visAdopted = Math.floor(num(o.visAdopted, 0));
+  h.parties = Math.floor(num(o.parties, 0));
+  h.ev = {}; Object.keys(obj(o.ev)).forEach(k => { if (CZ_EVENTS.some(e => e.k === k)) h.ev[k] = Math.floor(num(o.ev[k], 0)); });
+  ['tophat', 'sunhat', 'elf'].forEach(id => { if (obj(o.accOwned)['hat:' + id]) h.accOwned['hat:' + id] = 1; });
+};
+const _petEnsure = petEnsure;
+petEnsure = function (p, o, home) {
+  const r = _petEnsure(p, o, home);
+  const v = o && o.bdayM;
+  p.bdayM = typeof v === 'number' && isFinite(v) && v >= 0 ? Math.floor(v) : (p.bdayM || 0);
+  if (o && o.acc && typeof o.acc.hat === 'string' && !p.acc.hat && home.accOwned['hat:' + o.acc.hat]) p.acc.hat = o.acc.hat;
+  return r === undefined ? p : r;
+};
+const _czMoreClick = czMoreClick;
+czMoreClick = function (a, t) {
+  if (a === 'places') { cz.pending = ''; czPlacesSheet(); }
+  else if (a === 'goplace') { czSheet(''); czGoPlace(t.getAttribute('data-id')); }
+  else if (a === 'place') czGoPlace(czPlace() !== 'room' ? 'room' : 'garden');
+  else if (a === 'abox') atticSearch(+t.getAttribute('data-i'), t);
+  else if (a === 'atticbook') czAtticBook();
+  else if (a === 'mouse') atticMouse();
+  else if (a === 'shell') beachShellTap(+t.getAttribute('data-i'));
+  else if (a === 'shellbook') czShellBook();
+  else if (a === 'crab') beachCrab();
+  else if (a === 'castle') beachCastle();
+  else if (a === 'party') { const p = petAll()[+t.getAttribute('data-i')]; if (p) czParty(p, false); }
+  else if (a === 'evgift') czEventClaim();
+  else if (a === 'visitor') czVisitorSheet();
+  else if (a === 'visfeed') visFeed();
+  else if (a === 'visadopt') visAdopt();
+  else return _czMoreClick(a, t);
+  return true;
+};
+const _czLife = czLife;
+czLife = function () {
+  const p = S.pet, pl = czPlace();
+  if (p && !p.sleep && !cz.busy && !cz.moving) {
+    const r = Math.random();
+    if (pl === 'attic' && r < 0.03) { atticMousePeek(); return true; }
+    if (pl === 'beach' && r < 0.02) { czBug('bird'); return true; }
+    if ((pl === 'attic' && cz.spot === 'attwin') && r < 0.05) { czBug('bird'); return true; }
+    const e = czEventNow();
+    if (e && e.fw && pl === 'room' && czSkyHour() >= 17 && r < 0.12) { czFirework(rnd(42, 60), rnd(12, 30)); return false; }
+  }
+  return _czLife();
+};
+
+const CSS_PET_PLACES = `
+.cz-places{display:flex;flex-direction:column;gap:8px}
+.cz-placebtn{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:center;text-align:left;background:#fff;border:2px solid #f0e2d0;border-radius:18px;padding:12px;cursor:pointer;font-family:inherit}
+.cz-placebtn .ic{font-size:34px;text-align:center}.cz-placebtn b{font-size:16px;color:#5a3a22}.cz-placebtn small{display:block;font-size:12.5px;color:#9a7a5a;margin-top:2px}
+.cz-placebtn em{display:inline-block;margin-top:5px;font-style:normal;font-size:11.5px;font-weight:800;color:#c8601a;background:#fff1de;border-radius:999px;padding:2px 9px}
+.cz-placebtn.on{border-color:#ffb35a;background:#fffaf0}.cz-placebtn:not(.on):hover{transform:translateY(-2px);border-color:#ffd29a}
+.cz-abox{cursor:pointer}.cz-abox:hover{filter:brightness(1.08)}
+.cz-shake{animation:czshake .5s ease-in-out 2;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes czshake{25%{transform:rotate(-2deg)}75%{transform:rotate(2deg)}}
+.cz-mousein{transform:translateX(30px);opacity:0;transition:transform .5s ease,opacity .3s}
+.cz-mouse.peek .cz-mousein{transform:none;opacity:1}
+.cz-mouse{cursor:pointer}
+.cz-shell{cursor:pointer}.cz-shell:hover{filter:brightness(1.1)}
+.cz-glint{animation:cztw 2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.cz-waves{animation:czwave 3s ease-in-out infinite alternate}
+@keyframes czwave{to{transform:translateX(24px)}}
+.cz-foam{animation:czfoam 3.4s ease-in-out infinite}
+@keyframes czfoam{50%{transform:translateY(10px);opacity:.5}}
+.cz-boat{animation:czboat 60s linear infinite alternate}
+@keyframes czboat{from{transform:translateX(-200px)}to{transform:translateX(400px)}}
+.cz-gull{animation:czgull 22s linear infinite}
+@keyframes czgull{from{transform:translate(-80px,140px)}to{transform:translate(1080px,60px)}}
+.cz-flag{animation:czsway 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:0 50%}
+.cz-crab{cursor:pointer}
+.cz-crabwalk{animation:czcrab 14s ease-in-out infinite}
+@keyframes czcrab{0%{transform:translate(680px,640px)}25%{transform:translate(740px,700px)}50%{transform:translate(660px,610px)}75%{transform:translate(720px,620px)}100%{transform:translate(680px,640px)}}
+.cz-crab.flee .cz-crabwalk{animation:czcrabflee 1.3s ease-in forwards}
+@keyframes czcrabflee{from{transform:translate(690px,650px)}to{transform:translate(1080px,600px)}}
+.cz-catbox.pounce svg.cz-cat{animation:czpounce2 .7s ease}
+@keyframes czpounce2{30%{transform:scale(1.06,.86)}60%{transform:translateY(-14%) rotate(-4deg)}100%{transform:none}}
+.cz-find{text-align:center;padding:10px 6px 12px}
+.cz-findic{font-size:64px;line-height:1.1;animation:czcard .5s ease}
+.cz-findic.sv{width:120px;margin:0 auto}.cz-findic.sv svg{width:100%}
+.cz-find b{display:block;font-size:20px;color:#5a3a22;margin:6px 0 4px}.cz-find p{margin:0;color:#8a6a4a;font-size:14px}
+.cz-find.rare .cz-findic{filter:drop-shadow(0 0 14px rgba(255,210,90,.9))}
+.cz-found{color:#c8601a;font-weight:800}
+.cz-unlock{margin-top:10px;background:linear-gradient(135deg,#fff1b8,#ffd86a);border-radius:14px;padding:8px 10px;font-size:13.5px;color:#5a3a12}
+.cz-row2{display:flex;flex-direction:column;gap:6px;align-items:center}
+.cz-coll{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cz-collit{background:#fff;border:1px solid #f0e2d0;border-radius:14px;padding:8px 4px;text-align:center}
+.cz-collit span{display:block;font-size:30px;height:40px;line-height:40px}.cz-collit span.sv svg{width:42px;height:42px}
+.cz-collit b{display:block;font-size:11.5px;color:#5a3a22}.cz-collit small{display:block;font-size:10.5px;color:#a07a58}
+.cz-collit.unk{opacity:.55;background:#faf4ec}
+.cz-hearts{font-size:18px;letter-spacing:2px;margin-top:6px}
+.cz-big.alt{background:linear-gradient(180deg,#9ad37a,#5fb05a);box-shadow:0 4px 0 #3e8a3a;margin-top:8px}
+.cz-events{display:flex;flex-direction:column;gap:8px;margin:0 0 12px}
+.cz-event{display:grid;grid-template-columns:38px 1fr auto;align-items:center;gap:10px;background:linear-gradient(135deg,#fff3dc,#ffe4ec);border:1px solid #ffd0b8;border-radius:18px;padding:10px 12px;animation:czcard .4s ease}
+.cz-event .ic{font-size:28px;text-align:center}.cz-event b{font-size:14.5px;color:#5a2a1a;display:block}.cz-event small{font-size:12px;color:#9a6a5a}
+.cz-event.bday{background:linear-gradient(135deg,#ffe6f2,#e8e0ff)}
+.cz-event.vis{background:linear-gradient(135deg,#eef8e8,#fff6dc)}
+.cz-confetti{position:absolute;top:-4%;width:8px;height:12px;border-radius:2px;animation:czconf 2.6s ease-in forwards;pointer-events:none}
+@keyframes czconf{from{transform:translate(0,0) rotate(0)}to{transform:translate(var(--rx),120%) rotate(720deg);top:100%;opacity:.8}}
+.cz-fw{position:absolute;width:0;height:0;pointer-events:none}
+.cz-fw i{position:absolute;width:7px;height:7px;border-radius:50%;box-shadow:0 0 8px currentColor;animation:czfw 1.4s cubic-bezier(.2,.7,.4,1) forwards;transform:rotate(var(--a)) translateY(0)}
+@keyframes czfw{0%{transform:rotate(var(--a)) translateY(0);opacity:1}70%{opacity:1}100%{transform:rotate(var(--a)) translateY(-78px) scale(.5);opacity:0}}
+.cz-catbox.visitor{cursor:pointer;filter:drop-shadow(0 0 0 transparent)}
+.cz-catbox.visitor .cz-name{background:#fff7d8}
+`;
+[
+  ['apet39', '🕯️', 'Dachboden-Detektiv', 'Finde alle 12 Schätze auf dem Dachboden.', () => !!S.home && !!S.home.attic && Object.keys(S.home.attic.found).length >= 12],
+  ['apet40', '🐚', 'Muschelsammlerin', 'Sammle alle 10 Muschelarten am Strand.', () => !!S.home && !!S.home.beach && Object.keys(S.home.beach.book).length >= 10],
+  ['apet41', '🎂', 'Party-Katze', 'Feiere den Geburtstag einer Katze.', () => !!S.home && (S.home.parties || 0) >= 1],
+  ['apet42', '🏡', 'Ein Herz für Streuner', 'Nimm die Besucher-Katze bei euch auf.', () => !!S.home && (S.home.visAdopted || 0) >= 1],
+  ['apet43', '🐭', 'Mäusejägerin', 'Erwische 5-mal die Dachboden-Maus.', () => !!S.home && !!S.home.attic && (S.home.attic.mice || 0) >= 5],
+  ['apet44', '🍾', 'Flaschenpost', 'Finde eine Flaschenpost am Strand.', () => !!S.home && !!S.home.beach && (S.home.beach.notes || 0) >= 1, true],
+  ['apet45', '🦀', 'Gezwickt!', 'Lass dich von einer Krabbe zwicken.', () => !!S.home && !!S.home.beach && (S.home.beach.pinched || 0) >= 1, true]
+].forEach(x => { A(x[0], 'Kätzchen', x[1], x[2], x[3], x[4], x[5]); ACH_BY_ID[x[0]] = ACH[ACH.length - 1]; });
 
 /* ================================================================
    HAUPTSCHLEIFE
@@ -10834,7 +12775,7 @@ window.CatGame = {
     openGame: openGame, closeGame: closeGame, arcEnd: arcEnd, get arc() { return arc; }, applySkin: applySkin, setEvo: setEvo,
     konami: konami, moonTap: moonTap, milkTap: milkTap, autoBuy: autoBuy, buyAllUpgrades: buyAllUpgrades, afterChange: afterChange,
     get combo() { return combo; }, get laser() { return laser; }, get buffs() { return buffs; }, ACH: ACH, CARDS: CARDS, COS: COS, SKINS: SKINS, GAMES: GAMES,
-    cardBonus: cardBonus, save: save, petOpen: petOpen, petClose: petClose, petTick: petTick, petSim: petSim, petFeed: petFeed, petPet: petPet, petBrush: petBrush, petClean: petClean, petPlayStart: petPlayStart, petPlayCatch: petPlayCatch, petBath: petBath, petSleepToggle: petSleepToggle, petBonusPct: petBonusPct, petMood: petMood, get cz() { return cz; }, petUseToy: petUseToy, petBleh: petBleh, petBuyRoom: petBuyRoom, petBuyAcc: petBuyAcc, petBuyToy: petBuyToy, czIdle: czIdle, czPose: czPose, czFace: czFace, petComfy: petComfy, petLoad: petLoad, czRender: czRender, czShopSheet: czShopSheet, petSwitch: petSwitch, petBreed: petBreed, petBabyConfirm: petBabyConfirm, petTrick: petTrick, petAdventOpen: petAdventOpen, petDecorate: petDecorate, czSeason: czSeason, petAll: petAll, petMixLook: petMixLook, H: H, petHomeLoad: petHomeLoad, applySave: applySave, czAdventOpenable: czAdventOpenable, czTrickSheet: czTrickSheet, czFamilySheet: czFamilySheet, pondOpen: pondOpen, get pond() { return pond; }, pondDown: pondDown, pondUp: pondUp, petFeedFish: petFeedFish, czPhoto: czPhoto, uniqueCards: uniqueCards, skinCount: skinCount, permMult: permMult, catSVG: catSVG, SKIN_BY_ID: SKIN_BY_ID, B: B, PUP: PUP, STAR: STAR
+    cardBonus: cardBonus, save: save, petOpen: petOpen, petClose: petClose, petTick: petTick, petSim: petSim, petFeed: petFeed, petPet: petPet, petBrush: petBrush, petClean: petClean, petPlayStart: petPlayStart, petPlayCatch: petPlayCatch, petBath: petBath, petSleepToggle: petSleepToggle, petBonusPct: petBonusPct, petMood: petMood, get cz() { return cz; }, petUseToy: petUseToy, petBleh: petBleh, petBuyRoom: petBuyRoom, petBuyAcc: petBuyAcc, petBuyToy: petBuyToy, czIdle: czIdle, czPose: czPose, czFace: czFace, petComfy: petComfy, petLoad: petLoad, czRender: czRender, czShopSheet: czShopSheet, petSwitch: petSwitch, petBreed: petBreed, petBabyConfirm: petBabyConfirm, petTrick: petTrick, petAdventOpen: petAdventOpen, petDecorate: petDecorate, czSeason: czSeason, petAll: petAll, petMixLook: petMixLook, H: H, petHomeLoad: petHomeLoad, applySave: applySave, czAdventOpenable: czAdventOpenable, czTrickSheet: czTrickSheet, czFamilySheet: czFamilySheet, pondOpen: pondOpen, get pond() { return pond; }, pondDown: pondDown, pondUp: pondUp, petFeedFish: petFeedFish, czPhoto: czPhoto, czCatUpdate: czCatUpdate, czMoveTo: czMoveTo, petCatSVG: petCatSVG, PET_BREED: PET_BREED, PET_BREEDS: PET_BREEDS, czPlacesSheet: czPlacesSheet, atticDay: atticDay, atticSearch: atticSearch, atticMousePeek: atticMousePeek, beachDay: beachDay, beachShells: beachShells, beachShellTap: beachShellTap, czParty: czParty, czEventClaim: czEventClaim, czFireworkShow: czFireworkShow, visDay: visDay, visFeed: visFeed, visAdopt: visAdopt, czVisitorSheet: czVisitorSheet, czShellBook: czShellBook, czAtticBook: czAtticBook, petUseToy: petUseToy, czShopSheet: czShopSheet, G: G, petTasks: petTasks, petTask: petTask, czPlotTap: czPlotTap, gardenPlant: gardenPlant, czGoPlace: czGoPlace, czCookSheet: czCookSheet, petCook: petCook, czShowSheet: czShowSheet, petShowGo: petShowGo, petEatMeal: petEatMeal, czBug: czBug, czGroom: czGroom, czYawn: czYawn, czLoveBlink: czLoveBlink, czTogether: czTogether, czBellyTap: czBellyTap, uniqueCards: uniqueCards, skinCount: skinCount, permMult: permMult, UPGRADES: UPGRADES, upAvail: upAvail, permMult: permMult, kittenMult: kittenMult, catSVG: catSVG, SKIN_BY_ID: SKIN_BY_ID, B: B, PUP: PUP, STAR: STAR
   }
 };
 })();
