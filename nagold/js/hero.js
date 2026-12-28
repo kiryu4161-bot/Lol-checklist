@@ -1,6 +1,7 @@
 // Sichtbare Spielfigur mit prozeduraler Animation (eigener Anzug in Ortsschild-Farben)
 import * as THREE from 'three';
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), cl = (v, a, b) => Math.max(a, Math.min(b, v));
+export const SKINS = [{ n: 'Ortsschild', k: '#20262e', p: '#39424d', y: '#e2ae0a', c: 0 }, { n: 'Schwarzwald', k: '#1d3527', p: '#2f5540', y: '#d8d3c3', c: 2000 }, { n: 'Nagold bei Nacht', k: '#0c0e16', p: '#151a2c', y: '#35d0ff', c: 4000 }, { n: 'Stockente', k: '#5a4636', p: '#0f6a44', y: '#efc02c', c: 6000 }, { n: 'Pures Gold', k: '#c98f1c', p: '#e3b13a', y: '#fff0b8', m: .85, c: 20000 }];
 export class Hero {
   constructor(scene, guns) {
     const M = (c, r = .62, m = .05) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: m }), K = M('#20262e', .55, .12), P2 = M('#39424d', .6, .1), Y = M('#e2ae0a', .42, .15), W = M('#f4f6f7', .2, .1), D = M('#101214', .5);
@@ -15,8 +16,9 @@ export class Hero {
     }
     this.gun = new THREE.Group(); J.hR.add(this.gun); this.gun.position.set(0, -.07, .02); this.gun.rotation.set(-Math.PI / 2, 0, 0); this.guns = guns; guns.forEach(g => { g.visible = false; g.traverse(o => { o.renderOrder = 0; o.castShadow = true; }); this.gun.add(g); });
     this.webs = [0, 1].map(() => { const m = new THREE.Mesh(new THREE.CylinderGeometry(.013, .013, 1, 5).rotateX(Math.PI / 2), new THREE.MeshStandardMaterial({ color: '#f2f5f7', roughness: .5, transparent: true, emissive: '#aab4bb', emissiveIntensity: .35 })); m.visible = false; m.frustumCulled = false; scene.add(m); return m; });
-    this.t = 0; this.yaw = 0; this.pit = 0; this.rol = 0; this.flip = 0; this.pose = {}; this.q = new THREE.Quaternion();
+    this.mats = { K, P2, Y }; this.t = 0; this.yaw = 0; this.pit = 0; this.rol = 0; this.flip = 0; this.pose = {}; this.q = new THREE.Quaternion();
   }
+  skin(i) { const S = SKINS[i] || SKINS[0]; this.mats.K.color.set(S.k); this.mats.P2.color.set(S.p); this.mats.Y.color.set(S.y); for (const m of [this.mats.K, this.mats.P2]) m.metalness = S.m ?? .1; this.mats.Y.metalness = S.m ?? .15; }
   set(n, x, y, z, k) { const o = this.j[n], p = this.pose[n] ||= [0, 0, 0]; p[0] += (x - p[0]) * k; p[1] += (y - p[1]) * k; p[2] += (z - p[2]) * k; o.rotation.set(p[0], p[1], p[2]); }
   hand(s, out) { return this.j['h' + s].getWorldPosition(out); }
   update(dt, P, w, vis) {
