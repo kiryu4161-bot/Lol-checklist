@@ -109,7 +109,7 @@ function regions(b, w) {                            // Wandfläche in Texturbere
 }
 const tri = P => { const t = THREE.ShapeUtils.triangulateShape(P.map(q => new THREE.Vector2(q[0], q[1])), []); return t.length ? t : null; };
 function cross3(b) { const r = b.R.length && b.tower ? b.P.reduce((m, p) => p[1] > m[1] ? p : m) : null; if (!r) return []; const [x, y, z] = r, g = (hx, y0, y1) => [[x - b.ux * hx - b.uz * .06, y0, z - b.uz * hx + b.ux * .06], [x + b.ux * hx - b.uz * .06, y0, z + b.uz * hx + b.ux * .06], [x + b.ux * hx - b.uz * .06, y1, z + b.uz * hx + b.ux * .06], [x - b.ux * hx - b.uz * .06, y1, z - b.uz * hx + b.ux * .06]]; const E = [b.uz * .12, 0, -b.ux * .12]; return [[g(.07, y - .3, y + 2.4), E], [g(.55, y + 1.45, y + 1.6), E]]; }
-const FLOORC = lin('#cfcfca'), UV1 = [[0, 0], [1, 0], [1, 1], [0, 1]], GOLD = lin('#8f7a45');
+const GLASSY = new Set([L.HOUSE, L.FACH, L.ALT, L.GEW, L.IND, L.CHURCH, L.BLOCK, L.SHOP, L.SHOP2, L.GLASS, L.HOUSE2, L.HOUSE3, L.ALT2, L.ALT3, L.MODERN]), FLOORC = lin('#cfcfca'), UV1 = [[0, 0], [1, 0], [1, 1], [0, 1]], GOLD = lin('#8f7a45');
 const posts = b => { const o = [], n = b.pts.length, st = Math.max(2, Math.ceil(n / 12) * 2); for (let i = 0; i < n; i += st) { const x = b.pts[i] * .96 + b.cx * .04, z = b.pts[i + 1] * .96 + b.cz * .04, r = b.R.find(r => inPoly(new Float32Array(r.q.flatMap(p => [p[0], p[2]])), x, z)), t = (r ? r.y(x, z) : b.y0 + b.eave) - .05, y = Math.min(hBase(x, z), b.y0) - .3; if (t > y + 1) o.push([[[x - .08, y, z - .08], [x + .08, y, z - .08], [x + .08, t, z - .08], [x - .08, t, z - .08]], [0, 0, .16]]); } return o; };
 export function emit(b, o) {
   if (b.kind) return emitLinear(b, o); place(b);
@@ -122,7 +122,7 @@ export function emit(b, o) {
 function frame(b) { const P = [], n = b.pts.length; for (let i = 0; i < n; i += 2) { const x = b.pts[i] - b.cx, z = b.pts[i + 1] - b.cz; P.push([x * b.ux + z * b.uz, -x * b.uz + z * b.ux]); } const { hu, hv } = b; return { P, w: (u, v, y) => [b.cx + u * b.ux - v * b.uz, y, b.cz + u * b.uz + v * b.ux], scale: (P, s) => P.map(([u, v]) => [u * Math.max(.5, hu + s) / hu, v * Math.max(.5, hv + s) / hv]) }; }
 // ---------- Bauteile ----------
 export function prism(o, A, E, uv, lA, lB, lS, col, off = [0, 0, 0]) { const cS = lS === lA || lS === L.METAL && lA !== L.TILES && lA !== L.SLATE ? col : WHITE;
-  const a = A.map(p => sub(p, off)), c = a.map(p => [p[0] + E[0], p[1] + E[1], p[2] + E[2]]); let n = norm(cross(sub(a[1], a[0]), sub(a[2], a[0]))); if (dot(n, E) > 0) n = n.map(q => -q);
+  const a = A.map(p => sub(p, off)), c = a.map(p => [p[0] + E[0], p[1] + E[1], p[2] + E[2]]); let n = newell(a); if (dot(n, E) > 0) n = n.map(q => -q);
   o.poly(a, n, uv, lA, col); o.poly(c, n.map(q => -q), uv, lB, lB === lA ? col : WHITE); const m = a.reduce((s, p) => [s[0] + p[0] / a.length, s[1] + p[1] / a.length, s[2] + p[2] / a.length], [0, 0, 0]), el = Math.hypot(...E);
   for (let i = 0; i < a.length; i++) { const p = a[i], q = a[(i + 1) % a.length], d = sub(q, p), l = Math.hypot(...d); if (l < .02) continue; let s = norm(cross(d, E)); if (dot(s, sub(p, m)) < 0) s = s.map(v => -v); o.poly([p, q, c[(i + 1) % a.length], c[i]], s, [[0, 0], [l / 2, 0], [l / 2, el / 2], [0, el / 2]], lS, cS); }
 }
@@ -182,7 +182,7 @@ export class City {
     this.arr = arr; this.mat = cityMaterial(arr, THREE.DoubleSide); this.dmat = cityMaterial(arr, THREE.FrontSide); this.coll = new Set();
     this.debris = []; const N = this.N = Q.debris; this.VC = 132;
     const bm = this.bm = new THREE.BatchedMesh(N, N * this.VC, 0, this.dmat); bm.perObjectFrustumCulled = false; bm.frustumCulled = false; bm.sortObjects = false; bm.castShadow = true; bm.receiveShadow = true; scene.add(bm);
-    const o = new Out(); prism(o, [[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0]], [0, 0, 1], [[0, 0], [1, 0], [1, 1], [0, 1]], 0, 0, 0, WHITE); const g = o.geo(true); this.slots = [];
+    const o = new Out(); prism(o, [[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0]], [0, 0, 1], [[0, 0], [1, 0], [1, 1], [0, 1]], 0, 0, 0, WHITE); const g = o.geo(true); this.slots = []; this.tops = [];
     for (let i = 0; i < N; i++) { const gi = bm.addGeometry(g, this.VC), ii = bm.addInstance(gi); bm.setVisibleAt(ii, false); this.slots.push({ gi, ii }); }
     this.M = new THREE.Matrix4(); this.one = new THREE.Vector3(1, 1, 1);
   }
@@ -233,20 +233,35 @@ export class City {
     if (!b.kind && !fall.length) for (let f = 0; f < b.fl; f++) { // Geschoss zu schwach oder Schwerpunkt nicht mehr gestützt
       let n = 0, al = 0, mx = 0, mz = 0, M = 0; const S = []; for (const p of b.pieces) { if (p.kind === 'w' && p.f === f) { n++; if (p.alive) { al++; S.push(p); } } if (p.alive && p.f > f) { M += p.mass; mx += p.mass * p.c[0]; mz += p.mass * p.c[2]; } } if (!M || !n) continue; mx /= M; mz /= M;
       let bad = al / n < .42; if (!bad) for (let k = 0; k < 8 && !bad; k++) { const c = Math.cos(k * .785), s = Math.sin(k * .785); let m = -1e9; for (const p of S) m = Math.max(m, (p.c[0] - mx) * c + (p.c[2] - mz) * s); if (m < b.hv * .12) bad = true; }
+      if (bad && (b.tower || b.h > b.hv * 3.1 && b.h > 11) && this.tops.length < 3) { const list = b.pieces.filter(p => p.alive && p.f > f); if (list.length > 6 && list.length < 260) { this.topple(b, list, f); this.fx.collapse(b); break; } }
       if (bad) { for (const p of b.pieces) if (p.alive && (p.f > f || p.f === f && p.kind !== 'w' || p.f === f && Math.random() < .6)) fall.push(p); this.fx.collapse(b); break; }
     }
     if (fall.length) { for (const p of fall) this.detach(p, null); b.dirty = true; b.again = true; }
   }
   crush(p, vel) { if (!p.alive) return; p.alive = false; this.onBreak?.(p); const b = p.b; b.dirty = true; b.hit = (b.hit || 0) + 1; this.ph.remove(p.col3); this.cash += p.vol * 900 + 60; this.broken++; this.fx.shatter(p.c, p.vol, vel); }
+  shardsOf(p) { // Platte in unregelmäßige Stücke brechen
+    const e1 = norm(sub(p.A[1], p.A[0])), nn = newell(p.A); const e2 = cross(nn, e1), o = p.A[0], to = q => { const d = sub(q, o); return [dot(d, e1), dot(d, e2)]; }, P = p.A.map(to), ar = area(P); if (ar < 1.6) return null;
+    let I = [0, 1, 2], bd = 0; for (let i = 1; i < P.length - 1; i++) for (let j = i + 1; j < P.length; j++) { const q = Math.abs((P[i][0] - P[0][0]) * (P[j][1] - P[0][1]) - (P[j][0] - P[0][0]) * (P[i][1] - P[0][1])); if (q > bd) { bd = q; I = [0, i, j]; } } const [a, c, d] = I.map(i => P[i]), U = I.map(i => p.uv[i]), det = (c[0] - a[0]) * (d[1] - a[1]) - (d[0] - a[0]) * (c[1] - a[1]); if (Math.abs(det) < 1e-5) return null; const uv = q => { const s = ((q[0] - a[0]) * (d[1] - a[1]) - (d[0] - a[0]) * (q[1] - a[1])) / det, t = ((c[0] - a[0]) * (q[1] - a[1]) - (q[0] - a[0]) * (c[1] - a[1])) / det; return [0, 1].map(k => U[0][k] + (U[1][k] - U[0][k]) * s + (U[2][k] - U[0][k]) * t); };
+    let L = [P]; const cuts = ar > 9 ? 3 : ar > 4 ? 2 : 1; for (let k = 0; k < cuts; k++) { const N = []; for (const q of L) { if (area(q) < .9) { N.push(q); continue; } const c0 = q.reduce((s, v) => [s[0] + v[0] / q.length, s[1] + v[1] / q.length], [0, 0]), an = Math.random() * 3.14, x = Math.cos(an), y = Math.sin(an), w = -(x * c0[0] + y * c0[1]) + (Math.random() - .5) * Math.sqrt(area(q)) * .35; for (const z of [clip(q, x, y, w), clip(q, -x, -y, -w)]) if (z.length > 2 && area(z) > .06) N.push(z); } L = N; }
+    return L.length > 1 ? L.map(q => { const A = q.map(v => [0, 1, 2].map(k => o[k] + e1[k] * v[0] + e2[k] * v[1])), all = [...A, ...A.map(v => [v[0] + p.E[0], v[1] + p.E[1], v[2] + p.E[2]])], c = [0, 1, 2].map(k => all.reduce((s, v) => s + v[k], 0) / all.length), f = area(q) / ar; return { ...p, A, uv: q.map(uv), c, pts: new Float32Array(all.flatMap(v => sub(v, c))), vol: p.vol * f, mass: p.mass * f }; }) : null;
+  }
+  spawn(p, vel, spin) {
+    let s = this.slots.pop(); if (!s) { let i = this.debris.findIndex(d => d.body.isSleeping()); if (i < 0) i = this.debris.findIndex(d => d.age > 6); if (i < 0) { this.fx.shatter(p.c, p.vol); return; } this.drop(i); s = this.slots.pop(); }
+    const o = new Out(); prism(o, p.A, p.E, p.uv, p.lA, p.lB, p.lS, p.col, p.c); if (o.i.length > this.VC) { this.slots.push(s); this.fx.shatter(p.c, p.vol); return; }
+    this.bm.setGeometryAt(s.gi, o.geo(true)); this.bm.setVisibleAt(s.ii, true); const body = this.ph.dynamic(p.c, p.pts, p.mass, { k: 'd' }), d = { ...s, body, mass: p.mass, vol: p.vol, age: 0, lv: 0, src: p }; this.ph.info.get(body.collider(0).handle).d = d; const j = () => Math.random() - .5;
+    body.setLinvel(vel ? { x: vel[0] + j() * 1.2, y: vel[1] + j(), z: vel[2] + j() * 1.2 } : { x: j() * .5, y: -.3, z: j() * .5 }, true); body.setAngvel({ x: j() * spin * 2, y: j() * spin, z: j() * spin * 2 }, true); this.bm.setMatrixAt(s.ii, this.M.makeTranslation(...p.c)); this.debris.push(d); return d;
+  }
+  topple(b, list, f) { // Oberteil kippt als Ganzes und zerbricht beim Aufprall
+    const n = list.length, c = [0, 0, 0]; let M = 0; for (const p of list) { M += p.mass; for (let k = 0; k < 3; k++) c[k] += p.c[k] * p.mass; } for (let k = 0; k < 3; k++) c[k] /= M; let dx = 0, dz = 0; for (const p of b.pieces) if (p.kind === 'w' && p.f === f) { const s = p.alive ? -1 : 1; dx += (p.c[0] - b.cx) * s; dz += (p.c[2] - b.cz) * s; } const l = Math.hypot(dx, dz) || 1; dx /= l; dz /= l; if (l === 1 && !dx && !dz) dx = 1;
+    const o = new Out(), W = this.ph.world, body = W.createRigidBody(this.ph.R.RigidBodyDesc.kinematicPositionBased().setTranslation(...c).setAngularDamping(.1).setCcdEnabled(true)); for (const p of list) { p.alive = false; this.onBreak?.(p); this.ph.remove(p.col3); prism(o, p.A, p.E, p.uv, p.lA, p.lB, p.lS, p.col, c); this.ph.reg(W.createCollider(this.ph.shape(p.pts).setTranslation(p.c[0] - c[0], p.c[1] - c[1], p.c[2] - c[2]).setMass(p.mass).setFriction(.8), body), { k: 'top' }); this.cash += p.vol * 900 + 60; } b.hit = (b.hit || 0) + n; b.dirty = true;
+    const m = new THREE.Mesh(o.geo(), this.dmat); m.castShadow = m.receiveShadow = true; this.scene.add(m); const lo = Math.min(...list.map(p => p.lo[1])), H = Math.max(...list.map(p => p.hi[1])) - lo, hw = Math.min(b.hv, 5) * .8; this.tops.push({ body, m, list, c, t: 0, lv: null, b, dx, dz, H, kin: true, th: .02, w: .1, pv: [b.cx + dx * hw, lo, b.cz + dz * hw] }); this.fx.rumble({ x: c[0], y: c[1], z: c[2] }, 1);
+  }
+  untop(T, i) { const t = T.body.translation(), r = T.body.rotation(), l = T.body.linvel(), w = T.body.angvel(), q = new THREE.Quaternion(r.x, r.y, r.z, r.w), v = new THREE.Vector3(), tr = p => { v.set(p[0] - T.c[0], p[1] - T.c[1], p[2] - T.c[2]).applyQuaternion(q); return [v.x + t.x, v.y + t.y, v.z + t.z]; }; this.scene.remove(T.m); T.m.geometry.dispose(); this.ph.removeBody(T.body); this.tops.splice(i, 1); v.set(0, T.H * .5, 0).applyQuaternion(q); for (const k of [-.5, .1, .7]) { const P = { x: t.x + v.x * k, y: t.y + v.y * k, z: t.z + v.z * k }; this.ensure(P.x - 9, P.z - 9, P.x + 9, P.z + 9); setTimeout(() => this.blast(P, 6.5, 190), 30 + (k + .5) * 90); }
+    const L = [...T.list].sort(() => Math.random() - .5); L.forEach((p, k) => { const A = p.A.map(tr), c = tr(p.c); v.set(...p.E).applyQuaternion(q); const E = [v.x, v.y, v.z], rx = c[0] - t.x, ry = c[1] - t.y, rz = c[2] - t.z, vel = [l.x + w.y * rz - w.z * ry, l.y + w.z * rx - w.x * rz, l.z + w.x * ry - w.y * rx].map(x => x * .8), all = [...A, ...A.map(a => [a[0] + E[0], a[1] + E[1], a[2] + E[2]])], Q = { ...p, A, E, c, pts: new Float32Array(all.flatMap(a => sub(a, c))) }; if (k < this.N * .45) this.spawn(Q, vel, 2); else this.fx.shatter(c, p.vol, vel); if (k % 5 === 0) this.fx.dust(c[0], c[1], c[2], 1, 5, 4); }); this.fx.rumble(t, 1.3); this.fx.kick(t, .9); }
   detach(p, vel, spin = 1) {
     if (!p.alive) return; p.alive = false; this.onBreak?.(p); const b = p.b; b.dirty = true; this.ph.remove(p.col3); this.cash += p.vol * 900 + 60; this.broken++;
     if (!b.hit) b.hit = 0; b.hit++;
-    let s = this.slots.pop(); if (!s) { let i = this.debris.findIndex(d => d.body.isSleeping()); if (i < 0) i = this.debris.findIndex(d => d.age > 6); if (i < 0) { this.fx.shatter(p.c, p.vol); return; } this.drop(i); s = this.slots.pop(); }
-    const o = new Out(); prism(o, p.A, p.E, p.uv, p.lA, p.lB, p.lS, p.col, p.c); if (o.i.length > this.VC) { this.slots.push(s); this.fx.shatter(p.c, p.vol); return; }
-    this.bm.setGeometryAt(s.gi, o.geo(true)); this.bm.setVisibleAt(s.ii, true);
-    const body = this.ph.dynamic(p.c, p.pts, p.mass, { k: 'd' }), d = { ...s, body, mass: p.mass, vol: p.vol, age: 0, lv: 0, c: p.c }; body.userDebris = d; this.ph.info.get(body.collider(0).handle).d = d;
-    const j = () => (Math.random() - .5); body.setLinvel(vel ? { x: vel[0], y: vel[1], z: vel[2] } : { x: j() * .6, y: -.3, z: j() * .6 }, true); body.setAngvel({ x: j() * spin * 2, y: j() * spin, z: j() * spin * 2 }, true);
-    this.bm.setMatrixAt(s.ii, this.M.makeTranslation(...p.c)); this.debris.push(d);
+    if (GLASSY.has(p.lA)) this.fx.glass(p.c, 4 + p.vol * 8); const S = (vel || Math.random() < .45) && this.slots.length > 25 ? this.shardsOf(p) : null; if (S) for (const q of S) { const k = vel ? [(q.c[0] - p.c[0]) * 1.4, (q.c[1] - p.c[1]) * 1.4, (q.c[2] - p.c[2]) * 1.4] : 0; this.spawn(q, vel ? [vel[0] + k[0], vel[1] + k[1], vel[2] + k[2]] : null, spin); } else this.spawn(p, vel, spin);
   }
   drop(i) { const d = this.debris[i]; this.bm.setVisibleAt(d.ii, false); this.ph.removeBody(d.body); this.slots.push({ gi: d.gi, ii: d.ii }); this.debris[i] = this.debris[this.debris.length - 1]; this.debris.pop(); }
   hurt(p, dmg, vel) { if (!p.alive) return false; p.hp -= dmg; if (p.hp <= 0) { this.detach(p, vel, 3); return true; } return false; }
@@ -261,6 +276,7 @@ export class City {
         if (dmg > p.hp * 2.6 && p.vol < 3) { p.alive = false; this.onBreak?.(p); b.dirty = true; b.hit = (b.hit || 0) + 1; this.ph.remove(p.col3); this.cash += p.vol * 900 + 60; this.broken++; this.fx.shatter(p.c, p.vol, w.map(q => q / l * sp)); } else this.hurt(p, dmg, [w[0] / l * sp, w[1] / l * sp + 2.5 * f, w[2] / l * sp]);
       }
     }
+    this.tops.forEach((T, i) => { const t = T.body.translation(); if (Math.hypot(t.x - pos.x, t.y - pos.y, t.z - pos.z) < R + 7) T.t = 99; });
     for (const d of this.debris) { const t = d.body.translation(), x = t.x - pos.x, y = t.y - pos.y, z = t.z - pos.z, l = Math.hypot(x, y, z) || .01; if (l < R * 1.3) { const f = (1 - l / (R * 1.3)) * Math.min(14, power / 22); d.body.setLinvel({ x: x / l * f, y: y / l * f + f * .5, z: z / l * f }, true); } }
   }
   mesh(b) {
@@ -268,13 +284,16 @@ export class City {
   }
   update(dt) {
     let n = 0; for (const b of this.active) { if (b.sup !== undefined && (b.sup -= dt) <= 0 && n < 3) { n++; b.sup = undefined; b.again = false; this.support(b); } if (b.dirty) { b.again = false; this.mesh(b); if (b.sup === undefined && b.hit) b.sup = .09; } }
+    for (let i = this.tops.length - 1; i >= 0; i--) { const T = this.tops[i], t = T.body.translation(), r = T.body.rotation(), l = T.body.linvel(); T.t += dt; T.m.position.set(t.x, t.y, t.z); T.m.quaternion.set(r.x, r.y, r.z, r.w); const s = Math.hypot(l.x, l.y, l.z), up = 1 - 2 * (r.x * r.x + r.z * r.z); if (T.kin) { T.w += 21 / T.H * Math.sin(T.th + .03) * dt * 1.5; T.th += T.w * dt; const q = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(T.dz, 0, -T.dx), T.th), d = new THREE.Vector3(T.c[0] - T.pv[0], T.c[1] - T.pv[1], T.c[2] - T.pv[2]).applyQuaternion(q), P = { x: T.pv[0] + d.x, y: T.pv[1] + d.y - T.t * .35, z: T.pv[2] + d.z }; T.body.setTranslation(P, true); T.body.setRotation(q, true); if (T.th > .72) { T.kin = false; T.body.setBodyType(this.ph.R.RigidBodyType.Dynamic, true); T.body.setAngvel({ x: T.dz * T.w, y: 0, z: -T.dx * T.w }, true); const s = T.w * d.length(); T.body.setLinvel({ x: T.dx * s * Math.cos(T.th), y: -s * Math.sin(T.th), z: T.dz * s * Math.cos(T.th) }, true); } if (Math.random() < dt * 14) this.fx.dust(T.b.cx, T.pv[1], T.b.cz, 1, 5, 4); continue; }
+      if (T.t > .5 && (up < .8 && T.lv !== null && T.lv - s > 2.6 || T.t > 12 || up < .12)) { this.untop(T, i); continue; } T.lv = s; if (Math.random() < dt * 9) this.fx.dust(T.b.cx, T.b.y0 + 3, T.b.cz, 1, 4, 3); }
     const M = this.M, q = this.q ||= new THREE.Quaternion(), v = this.v ||= new THREE.Vector3(); let imp = 0;
     for (let i = this.debris.length - 1; i >= 0; i--) {
       const d = this.debris[i], b = d.body; d.age += dt; if (b.isSleeping()) continue; const t = b.translation(), r = b.rotation(), l = b.linvel(), s = Math.hypot(l.x, l.y, l.z);
       if (t.y < 300) { this.drop(i); continue; } M.compose(v.set(t.x, t.y, t.z), q.set(r.x, r.y, r.z, r.w), this.one); this.bm.setMatrixAt(d.ii, M);
+      if (d.lv - s > 7 && d.vol > .22 && d.age > .12 && imp < 5 && !d.src.broke && this.slots.length > 30) { const w = d.src, qq = new THREE.Quaternion(r.x, r.y, r.z, r.w), tv = a => { v.set(a[0] - w.c[0], a[1] - w.c[1], a[2] - w.c[2]).applyQuaternion(qq); return [v.x + t.x, v.y + t.y, v.z + t.z]; }, A = w.A.map(tv); v.set(...w.E).applyQuaternion(qq); const S = this.shardsOf({ ...w, A, E: [v.x, v.y, v.z], c: [t.x, t.y, t.z] }); if (S) { imp++; this.drop(i); this.fx.impact(t, d.vol, 6); for (const g of S) { g.broke = true; this.spawn(g, [l.x, l.y + 1, l.z], 3); } continue; } }
       if (d.lv - s > 3.2 && imp < 5) { imp++; const e = d.mass * (d.lv - s); this.fx.impact(t, d.vol, d.lv - s); if (d.age > .15) for (const o of this.near(t.x, t.z, 1.6)) if (o.state) for (const p of o.pieces) if (p.alive && Math.abs(p.c[0] - t.x) < 2.6 && Math.abs(p.c[2] - t.z) < 2.6 && p.c[1] < t.y + .8 && p.c[1] > t.y - 2.6) this.hurt(p, e * .012, [l.x * .3, -1, l.z * .3]); }
       d.lv = s;
     }
   }
-  reset() { while (this.debris.length) this.drop(0); for (const b of this.active) { if (b.m) { this.scene.remove(b.m); b.m.geometry.dispose(); b.m = null; } if (b.fcol) this.ph.remove(b.fcol); for (const p of b.pieces) if (p.alive) this.ph.remove(p.col3); b.pieces = b.found = b.fcol = null; b.state = 0; b.hit = 0; b.sup = undefined; if (b.ch.mesh) { this.scene.remove(b.ch.mesh); b.ch.mesh.geometry.dispose(); b.ch.mesh = null; } } this.active.clear(); this.cash = this.broken = 0; }
+  reset() { while (this.debris.length) this.drop(0); for (const T of this.tops.splice(0)) { this.scene.remove(T.m); T.m.geometry.dispose(); this.ph.removeBody(T.body); } for (const b of this.active) { if (b.m) { this.scene.remove(b.m); b.m.geometry.dispose(); b.m = null; } if (b.fcol) this.ph.remove(b.fcol); for (const p of b.pieces) if (p.alive) this.ph.remove(p.col3); b.pieces = b.found = b.fcol = null; b.state = 0; b.hit = 0; b.sup = undefined; if (b.ch.mesh) { this.scene.remove(b.ch.mesh); b.ch.mesh.geometry.dispose(); b.ch.mesh = null; } } this.active.clear(); this.cash = this.broken = 0; }
 }

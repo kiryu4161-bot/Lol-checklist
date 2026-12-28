@@ -3,7 +3,7 @@ import RAPIER from '../lib/rapier.js';
 export { RAPIER };
 export class Physics {
   static async create() { await RAPIER.init(); return new Physics(); }
-  constructor() { this.world = new RAPIER.World({ x: 0, y: -14, z: 0 }); this.info = new Map(); this.acc = 0; this.alpha = 1; }
+  constructor() { this.R = RAPIER; this.world = new RAPIER.World({ x: 0, y: -14, z: 0 }); this.info = new Map(); this.acc = 0; this.alpha = 1; }
   reg(c, i) { this.info.set(c.handle, i); return c; }
   heightfield(n, h, size, x, z) { return this.reg(this.world.createCollider(RAPIER.ColliderDesc.heightfield(n, n, h, { x: size, y: 1, z: size }).setTranslation(x, 0, z).setFriction(1)), { k: 'g' }); }
   trimesh(p, i, info) { return this.reg(this.world.createCollider(RAPIER.ColliderDesc.trimesh(new Float32Array(p), new Uint32Array(i)).setFriction(.8)), info); }

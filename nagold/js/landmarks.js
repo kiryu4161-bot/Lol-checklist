@@ -1,6 +1,6 @@
 // Orte in Nagold: Brunnen, Supermärkte, Tankstellen, Ladenschilder, Straßenmöbel
 import * as THREE from 'three';
-import { flat, W, hBase, hAt, inPoly, nearestRoad, landAt, rnd, tileAt } from './world.js';
+import { waterMat, flat, W, hBase, hAt, inPoly, nearestRoad, landAt, rnd, tileAt } from './world.js';
 import { L } from './textures.js';
 const lin = h => { const c = new THREE.Color(h); return [c.r * 255, c.g * 255, c.b * 255]; }, UV = [[0, 0], [1, 0], [1, 1], [0, 1]];
 export const POI = {};
@@ -20,7 +20,7 @@ const figure = (k, x, y, z, s, c, o) => k.lathe(x, y, z, [[.3, 0], [.31, .12], [
 export class Landmarks {
   constructor(scene, city, fx, low) {
     Object.assign(this, { scene, city, fx, low }); this.jets = []; this.water = []; this.signs = [];
-    this.wmat = new THREE.MeshStandardMaterial({ color: 0x4d8f95, roughness: .06, metalness: .1, transparent: true, opacity: .82 });
+    this.wmat = waterMat({ color: 0x3f7f86, opacity: .78 });
     this.fountains(); this.markets(); this.fuel(); this.shops(); this.buildSigns();
   }
   struct(k, dens = 2e3, hp = 150, extra = {}) { const o = { kind: 'prop', segs: k.s, hp, dens, ...extra }; this.city.addLinear(o); return o; }
