@@ -74,6 +74,7 @@ export function hBase(x, z) {                      // Ursprungsgelände, bikubis
 }
 
 // ---------- Nahe Kacheln ----------
+export const flat = [];
 export const tiles = new Map(), craters = new Map(), decals = new Map();
 export function heights(t) {
   const tl = tiles.get(t); if (tl) return tl.H;
@@ -84,6 +85,7 @@ export function heights(t) {
     for (const w of wat) if (x >= w.bb[0] && x <= w.bb[2] && z >= w.bb[1] && z <= w.bb[3] && inPoly(w.r[0], x, z) && !w.r.slice(1).some(r => inPoly(r, x, z))) { h -= 1.7; wet = true; break; }
     H[b * V + a] = h + (cr ? cr[b * V + a] : 0);
   }
+  for (const f of flat) if (Math.abs(f.x - X - 128) < 128 + f.r && Math.abs(f.z - Z - 128) < 128 + f.r) for (let b = 0; b < V; b++) for (let a = 0; a < V; a++) { const x = X + a * GS, z = Z + b * GS; if (inPoly(f.p, x, z)) H[b * V + a] = Math.min(H[b * V + a], f.y); }
   tiles.set(t, { t, i, j, X, Z, H, wet, ready: false, lru: performance.now() });
   return H;
 }
@@ -123,6 +125,8 @@ async function loadChunk(a, b) { // 512-m-Feld aus dem 2-km-Paket
   const k = a + '_' + b, pk = (a >> 2) + '_' + (b >> 2); chunks.set(k, { t: performance.now() });
   try { if (!packs.has(pk)) packs.set(pk, fetch(`data/ground/g_${pk}.bin`).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })); const buf = await packs.get(pk), h = new Uint32Array(buf, 0, 16), n = (b & 3) * 4 + (a & 3); let o = 64; for (let i = 0; i < n; i++) o += h[i]; if (!h[n]) return; const im = await createImageBitmap(new Blob([new Uint8Array(buf, o, h[n])], { type: 'image/webp' })); chunks.set(k, { im, t: performance.now() }); onChunk(a, b); } catch (e) { packs.delete(pk); setTimeout(() => chunks.delete(k), 4000); }
 }
+async function chunkBlob(a, b) { const pk = (a >> 2) + '_' + (b >> 2); if (!packs.has(pk)) packs.set(pk, fetch(`data/ground/g_${pk}.bin`).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })); const buf = await packs.get(pk), h = new Uint32Array(buf, 0, 16), n = (b & 3) * 4 + (a & 3); let o = 64; for (let i = 0; i < n; i++) o += h[i]; return h[n] ? new Blob([new Uint8Array(buf, o, h[n])], { type: 'image/webp' }) : null; }
+export async function chunkImage(x, z, max) { try { const B = await chunkBlob(Math.floor((x - W.x0) / 512 + .5), Math.floor((z - W.z0) / 512 + .5)); if (!B) return null; const im = await createImageBitmap(B); if (im.width <= max) return im; const o = await createImageBitmap(im, { resizeWidth: max, resizeHeight: max, resizeQuality: 'medium' }); im.close(); return o; } catch { return null; } }
 function photo(g, t, px) { const i = t % W.nx, j = t / W.nx | 0, a = i >> 1, b = j >> 1, k = a + '_' + b, c = chunks.get(k); if (!c) { loadChunk(a, b); return false; } if (!c.im) return false; c.t = performance.now(); const s = c.im.width / 2; g.setTransform(1, 0, 0, 1, 0, 0); g.imageSmoothingQuality = 'high'; g.drawImage(c.im, (i & 1) * s, (j & 1) * s, s, s, 0, 0, px, px); return true; }
 function trimChunks(max) { const L = [...chunks].filter(([, c]) => c.im).sort((a, b) => a[1].t - b[1].t); while (L.length > max) { const [k, c] = L.shift(); c.im.close(); chunks.delete(k); } if (packs.size > 5) packs.delete(packs.keys().next().value); }
 let bldQuery = () => []; export const setBldQuery = f => bldQuery = f;

@@ -1,7 +1,7 @@
 // Fassaden, Dächer, Materialien als Textur-Array mit Relief – alles auf Canvas gezeichnet
 import * as THREE from 'three';
-export const L = { HOUSE: 0, FACH: 1, ALT: 2, GEW: 3, IND: 4, CHURCH: 5, GARAGE: 6, WOOD: 7, BLOCK: 8, PLASTER: 9, STONE: 10, TILES: 11, GRAVEL: 12, INNER: 13, CONCRETE: 14, FLOOR: 15, SHOP: 16, DOOR: 17, HEDGE: 18, FENCE: 19, ASPHALT: 20, FACHP: 21, METAL: 22, SLATE: 23, PORTAL: 24, CLOCK: 25, ROSE: 26, PHOTO: 27 };
-const N = 27;
+export const L = { HOUSE: 0, FACH: 1, ALT: 2, GEW: 3, IND: 4, CHURCH: 5, GARAGE: 6, WOOD: 7, BLOCK: 8, PLASTER: 9, STONE: 10, TILES: 11, GRAVEL: 12, INNER: 13, CONCRETE: 14, FLOOR: 15, SHOP: 16, DOOR: 17, HEDGE: 18, FENCE: 19, ASPHALT: 20, FACHP: 21, METAL: 22, SLATE: 23, PORTAL: 24, CLOCK: 25, ROSE: 26, SHELF: 27, FREEZER: 28, PUMP: 29, GLASS: 30, HOUSE2: 31, HOUSE3: 32, ALT2: 33, ALT3: 34, MODERN: 35, SHOP2: 36 };
+const N = 37;
 let seed = 7; const rn = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 export function makeArrays(S) {
   const cv = () => { const c = document.createElement('canvas'); c.width = c.height = S; const g = c.getContext('2d', { willReadFrequently: true }); g.scale(S / 256, S / 256); return g; };
@@ -44,7 +44,17 @@ export function makeArrays(S) {
     () => { plaster('#f1ebdd'); beam(0, 6, A, 6, 14); beam(0, 249, A, 249, 14); for (const x of [4, 128, 252]) beam(x, 0, x, A, 13); beam(0, 128, A, 128); beam(10, 134, 120, 244, 10); beam(246, 134, 136, 244, 10); }, () => { R(0, 0, A, A, '#b7bcbf'); H(0, 0, A, A, 160); for (let y = 0; y < A; y += 64) { R(0, y, A, 1.6, '#6f7579'); H(0, y, A, 3, 70); } grain(.04); stain(9, .09); },
     () => tiles(150, 16, true), () => { stones(9, [208, 190, 158]); archP(58, 140, 26, 256, '#cbb994', 128, 215); archP(72, 112, 46, 256, '#8d7d5f', 128, 150); archP(84, 88, 64, 256, '#33251a', 128, 60); for (let x = 90; x < 168; x += 10) R(x, 96, 1.4, 160, '#170f09'); P(126, 80, 4, 176, '#1b120b', 90); P(120, 176, 5, 14, '#a08a52', 180); P(131, 176, 5, 14, '#a08a52', 180); },
     () => { stones(9, [208, 190, 158]); for (const [z, a, b, c] of [[g, '#c7b896', '#f3efe2', '#1d1a16'], [k, G(128), G(128), G(128)], [q, G(210), G(190), G(200)]]) { z.fillStyle = a; z.beginPath(); z.arc(128, 128, 98, 0, 7); z.fill(); z.fillStyle = b; z.beginPath(); z.arc(128, 128, 86, 0, 7); z.fill(); z.fillStyle = c; for (let i = 0; i < 12; i++) { z.save(); z.translate(128, 128); z.rotate(i * Math.PI / 6); z.fillRect(-3, -80, 6, i % 3 ? 12 : 20); z.restore(); } for (const [an, l, w] of [[-1.05, 46, 8], [1.0, 70, 5]]) { z.save(); z.translate(128, 128); z.rotate(an); z.fillRect(-w / 2, -l, w, l + 12); z.restore(); } } },
-    () => { stones(9, [208, 190, 158]); for (const [z, a, b] of [[g, '#cbb994', '#2a3338'], [k, G(128), G(0)], [q, G(215), G(50)]]) { z.fillStyle = a; z.beginPath(); z.arc(128, 128, 104, 0, 7); z.fill(); z.fillStyle = b; for (let i = 0; i < 8; i++) { z.beginPath(); z.arc(128 + Math.cos(i * .785) * 62, 128 + Math.sin(i * .785) * 62, 22, 0, 7); z.fill(); } z.beginPath(); z.arc(128, 128, 30, 0, 7); z.fill(); } }];
+    () => { stones(9, [208, 190, 158]); for (const [z, a, b] of [[g, '#cbb994', '#2a3338'], [k, G(128), G(0)], [q, G(215), G(50)]]) { z.fillStyle = a; z.beginPath(); z.arc(128, 128, 104, 0, 7); z.fill(); z.fillStyle = b; for (let i = 0; i < 8; i++) { z.beginPath(); z.arc(128 + Math.cos(i * .785) * 62, 128 + Math.sin(i * .785) * 62, 22, 0, 7); z.fill(); } z.beginPath(); z.arc(128, 128, 30, 0, 7); z.fill(); } },
+    () => { R(0, 0, A, A, '#d9dcdd'); H(0, 0, A, A, 90); const C = ['#c3352b', '#e2b21c', '#2f6fb0', '#3d8a45', '#e9e4d8', '#d8702a', '#7a3f8c', '#1f2a33', '#b9d3e6', '#f1efe9']; for (let y = 0; y < 5; y++) { P(0, 4 + y * 51, A, 5, '#9aa0a3', 220); R(0, 9 + y * 51, A, 44, '#4a4d50'); let x = 2; while (x < 252) { const w = 8 + rn() * 14, c = C[rn() * 10 | 0], h = 22 + rn() * 16, n = 2 + rn() * 3 | 0; for (let i = 0; i < n && x < 252; i++) { P(x, 55 + y * 51 - h, w - 1.5, h, c, 170); R(x + 2, 55 + y * 51 - h * .62, w - 5.5, h * .28, 'rgba(255,255,255,.7)'); R(x, 55 + y * 51 - h, 2, h, 'rgba(0,0,0,.18)'); x += w; } } R(0, 9 + y * 51, A, 7, 'rgba(0,0,0,.45)'); } M(0, 0, A, A, 128); },
+    () => { R(0, 0, A, A, '#e6eaec'); for (let i = 0; i < 3; i++) { P(i * 85 + 4, 26, 78, 200, '#c9d8e0', 90); for (let y = 0; y < 4; y++) for (let x = 0; x < 5; x++) R(i * 85 + 8 + x * 14, 40 + y * 46, 12, 32, ['#4f86b5', '#d9e6ee', '#c94b3b', '#7fa86a', '#e0c34f'][rn() * 5 | 0]); P(i * 85 + 4, 26, 78, 4, '#fbfdff', 200); } M(0, 0, A, A, 128); R(0, 0, A, 20, '#2f5f86'); },
+    () => { R(0, 0, A, A, '#e9ebec'); R(0, 0, A, 60, '#ffffff'); M(0, 60, A, 196, 128); P(20, 76, 216, 74, '#14181b', 120); g.fillStyle = '#d8f0c8'; g.font = '700 26px Arial'; g.fillText('52,40', 40, 108); g.fillText('29,93', 40, 140); for (let i = 0; i < 3; i++) { P(26 + i * 72, 166, 54, 74, ['#1d5f3a', '#2b2d30', '#c7a21d'][i], 210); P(46 + i * 72, 176, 14, 50, '#0d0e0f', 240); } },
+    () => { R(0, 0, A, A, '#eeeeea'); H(0, 0, A, A, 170); P(0, 96, A, 160, '#3b4146', 130); for (let i = 0; i < 3; i++) { glass(i * 85.3 + 4, 102, 77, 150); g.fillStyle = 'rgba(255,245,215,.16)'; g.fillRect(i * 85.3 + 4, 102, 77, 150); } R(0, 90, A, 6, 'rgba(0,0,0,.35)'); },
+    () => { plaster(); win(52, 82, 152, 92, { n: 2, f: 5 }); P(46, 60, 164, 17, '#d9d6cd', 190); R(46, 77, 164, 2, 'rgba(0,0,0,.4)'); },
+    () => { plaster('#efece4'); win(96, 72, 64, 104, { n: 1, f: 5, t: 9, sur: '#e4ded0' }); P(80, 54, 96, 8, '#dad4c6', 205); },
+    () => { plaster('#ebe5d8'); win(88, 52, 80, 134, { tr: 1, f: 4, t: 13, sur: '#c8b38c' }); P(66, 30, 124, 11, '#c8b38c', 225); P(0, 240, A, 12, '#c8b38c', 215); R(0, 252, A, 4, 'rgba(0,0,0,.3)'); },
+    () => { plaster('#ece6da'); win(82, 58, 92, 122, { fr: '#6a4a33', sp: 1, f: 5, t: 6, sur: '#ded6c5' }); P(70, 188, 116, 22, '#5b4a3a', 235); for (let i = 0; i < 26; i++) { g.fillStyle = ['#c23b54', '#d8557a', '#4e7a35', '#3f6a2c', '#e2e0da'][rn() * 5 | 0]; g.beginPath(); g.arc(74 + rn() * 108, 184 + rn() * 8, 3 + rn() * 4, 0, 7); g.fill(); } },
+    () => { plaster('#f0eeea'); P(20, 46, 216, 158, '#34383b', 110); glass(27, 53, 98, 144); glass(131, 53, 98, 144); },
+    () => { plaster('#e2ddd2'); P(6, 40, 118, 216, '#3a3b3c', 110); P(132, 40, 118, 216, '#3a3b3c', 110); glass(13, 48, 104, 168); glass(139, 48, 104, 208); P(13, 216, 104, 34, '#55504a', 150); for (let i = 0; i < 5; i++) { g.fillStyle = 'rgba(235,220,190,.25)'; g.fillRect(20 + i * 19, 120 + rn() * 20, 12, 70); } R(6, 40, 244, 8, 'rgba(0,0,0,.45)'); }];
   const px = S * S, hh = new Float32Array(px);
   for (let l = 0; l < N; l++) {
     seed = 1000 + l * 77; k.fillStyle = '#fff'; k.fillRect(0, 0, A, A); q.fillStyle = G(140); q.fillRect(0, 0, A, A); D[l](); const a = g.getImageData(0, 0, S, S).data, b = k.getImageData(0, 0, S, S).data, c = q.getImageData(0, 0, S, S).data, o = l * px * 4;
@@ -59,20 +69,28 @@ let nz; export function noiseTex() { // kachelbares Rauschen für Verwitterung u
   nz = new THREE.DataTexture(d, S, S); nz.wrapS = nz.wrapT = THREE.RepeatWrapping; nz.magFilter = THREE.LinearFilter; nz.minFilter = THREE.LinearMipmapLinearFilter; nz.generateMipmaps = true; nz.anisotropy = 4; nz.needsUpdate = true; return nz;
 }
 export const night = { value: 0 };
-export function cityMaterial([arr, nrm], side) {
+export function cityMaterial([arr, nrm], side, photo) {
   const m = new THREE.MeshStandardMaterial({ vertexColors: true, side, roughness: .92, metalness: 0 });
   m.onBeforeCompile = s => {
-    Object.assign(s.uniforms, { arr: { value: arr }, nrm: { value: nrm }, nz: { value: noiseTex() }, night });
-    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute float layer; varying vec2 vT; flat varying float vLay;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvT=uv; vLay=layer;');
+    Object.assign(s.uniforms, { arr: { value: arr }, nrm: { value: nrm }, nz: { value: noiseTex() }, night, ...(photo || {}) }); if (photo) { s.vertexShader = '#define PHOTO\n' + s.vertexShader; s.fragmentShader = '#define PHOTO\n' + s.fragmentShader; }
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute float layer; varying vec2 vT; flat varying float vLay; varying vec2 vWp;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvT=uv; vLay=layer; vWp=position.xz;');
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
-      uniform mediump sampler2DArray arr,nrm; uniform sampler2D nz; uniform float night; varying vec2 vT; flat varying float vLay; float gGlass,gAO; vec4 gN;`)
+      uniform mediump sampler2DArray arr,nrm; uniform sampler2D nz; varying vec2 vWp;
+#ifdef PHOTO
+uniform sampler2D ph,pf; uniform vec4 pr,qr;
+#endif
+ uniform float night; varying vec2 vT; flat varying float vLay; float gGlass,gAO; vec4 gN;`)
       .replace('#include <color_fragment>', `float la=floor(vLay+.5); vec4 tx=texture(arr,vec3(vT,la)); gN=texture(nrm,vec3(vT,la)); gGlass=1.-smoothstep(.0,.45,tx.a);
         float hw=fract(sin(dot(floor(vT+1e-3)+floor(vColor.rg*255.+.5)*.31,vec2(12.9898,78.233)))*43758.5453), h2=fract(hw*57.31); vec2 lf=fract(vT);
         vec3 al=tx.rgb*mix(vec3(1.),vColor.rgb,smoothstep(.52,.95,tx.a)); bool roof=la==11.||la==23.;
         vec4 w1=texture(nz,vT*.137+vColor.rg*3.), w2=texture(nz,vT*vec2(.9,.05)+vColor.gb*5.);
         float dirt=mix(.8,1.12,w1.r)*mix(.9,1.06,w2.g); if(roof) { dirt=mix(.62,1.2,w1.r)*mix(.8,1.12,w1.g); al=mix(al,vec3(.19,.2,.13),smoothstep(.62,.95,w1.b)*.55); }
-        al*=mix(dirt,1.,gGlass); if(la<4.||la==9.||la==17.||la==21.||la==8.) al*=mix(.72,1.,smoothstep(-.02,.22,vT.y+w1.g*.12));
-        if(gGlass>.5 && la<9. && la!=5.) { float sh=mix(.95,.3,h2); if(hw>.66 && lf.y>sh) { al=vec3(.62,.61,.57)*(.72+.28*step(.35,fract(lf.y*46.))); gGlass=0.; } else if(hw<.4) al=mix(al,vec3(.5,.48,.44),smoothstep(.1,.17,abs(lf.x-.5))*.75); }
+
+        #ifdef PHOTO
+        if(roof||la==12.) { vec2 pu=(vWp-pr.xy)*pr.zw; vec3 pc=texture2D(ph,pu).rgb; if(any(lessThan(pu,vec2(0.)))||any(greaterThan(pu,vec2(1.)))) pc=texture2D(pf,(vWp-qr.xy)*qr.zw).rgb; float gn=smoothstep(.0,.05,pc.g-max(pc.r,pc.b))*(roof?1.:.0); float lm=dot(tx.rgb,vec3(.333)); float df=1.-smoothstep(25.,110.,length(vViewPosition)); al=mix(pc*mix(1.,.55+lm*1.5,(roof?.75:.35)*df),al,gn*.8); dirt=1.; }
+        #endif
+        al*=mix(dirt,1.,gGlass); if(la<4.||la==9.||la==17.||la==21.||la==8.||la>30.) al*=mix(.72,1.,smoothstep(-.02,.22,vT.y+w1.g*.12));
+        if(gGlass>.5 && (la<3. || la==8. || la>30. && la<36.)) { float sh=mix(.95,.3,h2); if(hw>.66 && lf.y>sh) { al=vec3(.62,.61,.57)*(.72+.28*step(.35,fract(lf.y*46.))); gGlass=0.; } else if(hw<.4) al=mix(al,vec3(.5,.48,.44),smoothstep(.1,.17,abs(lf.x-.5))*.75); }
         diffuseColor.rgb*=al; gAO=gN.b;`)
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=mix(roof?.82:.93,.07,gGlass);').replace('#include <metalnessmap_fragment>', 'float metalnessFactor=gGlass*.35;')
       .replace('#include <normal_fragment_maps>', `{ vec3 q0=dFdx(-vViewPosition),q1=dFdy(-vViewPosition); vec2 s0=dFdx(vT),s1=dFdy(vT); vec3 q1p=cross(q1,normal),q0p=cross(normal,q0); vec3 Tg=q1p*s0.x+q0p*s1.x, Bg=q1p*s0.y+q0p*s1.y; float dm=max(dot(Tg,Tg),dot(Bg,Bg)); float sc=dm==0.?0.:inversesqrt(dm); vec2 nxy=(gN.xy*2.-1.)*(1.-gGlass*.9); normal=normalize(Tg*sc*nxy.x+Bg*sc*nxy.y+normal*sqrt(max(.05,1.-dot(nxy,nxy)))); }`)

@@ -56,12 +56,12 @@ export class Vehicles {
     this.scene.add(g); this.list.push(v); this.sync(v); return v;
   }
   remove(v) { this.scene.remove(v.g); v.mat.dispose(); this.ph.world.removeVehicleController(v.ctl); this.ph.removeBody(v.body); this.list.splice(this.list.indexOf(v), 1); }
-  sync(v) { const t = v.body.translation(), r = v.body.rotation(); v.g.position.set(t.x, t.y, t.z); v.g.quaternion.set(r.x, r.y, r.z, r.w); for (const w of v.wheels) if (w.o) { const s = v.ctl.wheelSuspensionLength(w.i) ?? .3; w.o.position.set(w.x, w.cy - s, w.z); w.o.rotation.set(0, v.ctl.wheelSteering(w.i) || 0, 0); w.o.rotateX(w.rot = (w.rot || 0) + v.sp / v.T.r * .016); } }
+  sync(v, a = 1) { const t = v.body.translation(), r = v.body.rotation(); v.g.position.set(t.x, t.y, t.z); v.g.quaternion.set(r.x, r.y, r.z, r.w); if (a < 1 && v.p0 && v.p0.distanceToSquared(v.g.position) < 9) { v.g.position.lerpVectors(v.p0, v.g.position, a); v.g.quaternion.slerpQuaternions(v.q0, v.g.quaternion.clone(), a); } for (const w of v.wheels) if (w.o) { const s = v.ctl.wheelSuspensionLength(w.i) ?? .3; w.o.position.set(w.x, w.cy - s, w.z); w.o.rotation.set(0, v.ctl.wheelSteering(w.i) || 0, 0); w.o.rotateX(w.rot = (w.rot || 0) + v.sp / v.T.r * (this.dt || .016)); } }
   damage(v, d) { if (v.dead) return; v.hp -= d; if (v.hp <= 0) { v.hp = 0; this.explode?.(v); } }
   drive(v, inp, h) {                                // Eingabe → Räder
     const T = v.T, c = v.ctl, sp = v.sp, dead = v.dead; v.push = !dead && inp.thr && Math.abs(sp) < 2 ? (v.push || 0) + h : 0; v.thr = inp.thr; let F = 0, B = 0, thr = inp.thr;
     if (dead) thr = 0; if (thr > 0) { if (sp < -1.5) B = 1; else F = Math.max(0, 1 - sp / T.vmax); } else if (thr < 0) { if (sp > 1.5) B = 1; else F = -.6 * Math.max(0, 1 + sp / (T.vmax * .35)); } if (inp.boost) F *= 1.6;
-    const st = T.steer / (1 + Math.abs(sp) * .045), n = v.wheels.length; v.st += (inp.st * st - v.st) * Math.min(1, h * 9);
+    const st = T.steer / (1 + Math.abs(sp) * .045), n = v.wheels.length; v.st += (inp.st * st - v.st) * Math.min(1, h * 14);
     for (const w of v.wheels) { let f = F * T.F / n; if (v.tu) { f += -inp.st * w.sx * T.F / n * .0; c.setWheelBrake(w.i, B * T.mass * .03 + (thr ? 0 : T.mass * .02)); } else { c.setWheelSteering(w.i, w.front ? v.st : 0); c.setWheelBrake(w.i, B * T.mass * .075 + (inp.brake ? T.mass * (w.front ? .03 : .09) : 0) + (thr || inp.brake ? 0 : T.mass * .0015)); c.setWheelFrictionSlip(w.i, inp.brake && !w.front ? 1.1 : (T.grip || 2.4)); } c.setWheelEngineForce(w.i, f); }
     if (v.tu && this.grounded(v)) { const a = v.body.angvel(), y = inp.st * 1.15, r = v.body.rotation(); v.body.setAngvel({ x: a.x, y: a.y + (y - a.y) * .18, z: a.z }, true); }
     if (!dead && !this.grounded(v)) { const r = v.g.quaternion, q = new THREE.Vector3(1, 0, 0).applyQuaternion(r), a = v.body.angvel(), k = 1.6 * h; v.body.setAngvel({ x: a.x + q.x * thr * k, y: a.y + inp.st * k, z: a.z + q.z * thr * k }, true); }
@@ -70,7 +70,7 @@ export class Vehicles {
   pre(h, cur) {                                     // vor jedem Physikschritt
     const f = new THREE.Vector3();
     for (const v of this.list) {
-      if (!v.body.isEnabled()) continue; if (v !== cur) { if (v.body.isSleeping()) continue; const l = v.body.linvel(), a = v.body.angvel(); if (Math.hypot(l.x, l.y, l.z) < .25 && Math.hypot(a.x, a.y, a.z) < .25) { v.idle += h; if (v.idle > 1) { v.body.sleep(); continue; } } else v.idle = 0; for (const w of v.wheels) { v.ctl.setWheelEngineForce(w.i, 0); v.ctl.setWheelBrake(w.i, v.T.mass * .012); } }
+      if (!v.body.isEnabled()) continue; { const t = v.body.translation(), r = v.body.rotation(); (v.p0 ||= new THREE.Vector3()).set(t.x, t.y, t.z); (v.q0 ||= new THREE.Quaternion()).set(r.x, r.y, r.z, r.w); } if (v !== cur) { if (v.body.isSleeping()) continue; const l = v.body.linvel(), a = v.body.angvel(); if (Math.hypot(l.x, l.y, l.z) < .25 && Math.hypot(a.x, a.y, a.z) < .25) { v.idle += h; if (v.idle > 1) { v.body.sleep(); continue; } } else v.idle = 0; for (const w of v.wheels) { v.ctl.setWheelEngineForce(w.i, 0); v.ctl.setWheelBrake(w.i, v.T.mass * .012); } }
       v.ctl.updateVehicle(h, RAPIER.QueryFilterFlags.EXCLUDE_SENSORS, undefined, c => c.parent()?.handle !== v.body.handle);
       const l = v.body.linvel(); f.set(0, 0, 1).applyQuaternion(v.g.quaternion.copy(v.body.rotation())); v.sp = l.x * f.x + l.y * f.y + l.z * f.z; const T = v.T, top = v.k === 'truck' ? 1.65 : v.tu ? 1.3 : T.h * .8 + .5, bot = T.h * .5; let L = l; if (v.push > .4) { v.push = 0; const s = v.thr * 9; L = { x: f.x * s, y: 0, z: f.z * s, kick: true }; }
       this.ram(v.body, L, T.mass, [T.w + .1, (top + bot) / 2, T.l + .1], h, v, (top - bot) / 2);
@@ -85,8 +85,8 @@ export class Vehicles {
       const q = i.p, c = q.hp * (q.b.kind === 'bridge' ? 9000 : 420); if (q.b.kind === 'bridge' && q.f < 2) continue; if (q.kind === 's' && q.f === 0) continue; if (en > c) { en -= c * .8; loss *= 1 - Math.min(.35, c * .8 / (.5 * mass * s * s)); const bv = [l.x * .7, 2, l.z * .7]; if (q.mass > mass * .2 || Math.random() < .4) this.city.crush(q, bv); else this.city.detach(q, [l.x * .75 + (Math.random() - .5) * 2, l.y + Math.random() * 2.5, l.z * .75 + (Math.random() - .5) * 2], 4); this.fx.dust(...q.c, 2, 1.8); this.fx.thud({ x: q.c[0], y: q.c[1], z: q.c[2] }, .7); if (v && !v.tu) this.damage(v, 2.2 * 1500 / mass * (q.b.t === 5 ? 3 : 1)); } }
     if (loss < 1 && !l.kick) body.setLinvel({ x: l.x * loss, y: l.y, z: l.z * loss }, true);
   }
-  update(dt, cam) {
-    for (const v of [...this.list]) { const t = v.body.translation(), d = Math.hypot(t.x - cam.x, t.z - cam.z); if (t.y < hAt(t.x, t.z) - 12) { v.body.setTranslation({ x: t.x, y: hAt(t.x, t.z) + 2, z: t.z }, true); v.body.setLinvel({ x: 0, y: 0, z: 0 }, true); } const on = d < 330; if (v.body.isEnabled() !== on) v.body.setEnabled(on); v.g.visible = d < 900; if (!on) continue; if (!v.body.isSleeping()) this.sync(v);
+  update(dt, cam, al = 1) { this.dt = dt;
+    for (const v of [...this.list]) { const t = v.body.translation(), d = Math.hypot(t.x - cam.x, t.z - cam.z); if (t.y < hAt(t.x, t.z) - 12) { v.body.setTranslation({ x: t.x, y: hAt(t.x, t.z) + 2, z: t.z }, true); v.body.setLinvel({ x: 0, y: 0, z: 0 }, true); } const on = d < 330; if (v.body.isEnabled() !== on) v.body.setEnabled(on); v.g.visible = d < 900; if (!on) continue; if (!v.body.isSleeping()) this.sync(v, al);
       if (v.hp < v.T.hp * .35 || v.dead && v.burn > 0) { v.burn = (v.burn ?? 14) - dt; if (Math.random() < dt * 14) { const t = v.g.position, c = .12 * this.fx.light + .03; this.fx.smoke.add(t.x, t.y + 1, t.z, Math.random() - .5, 2.4, Math.random() - .5, 2.5, .8, 3.2, c, c, c, .5, -.4); if (v.hp < v.T.hp * .15) this.fx.fire.add(t.x, t.y + .8, t.z + (Math.random() - .5), 0, 2, 0, .5, 1, .4, 1, .5, .15, .8); } if (!v.dead && v.hp < v.T.hp * .15) this.damage(v, dt * v.T.hp * .05); } }
   }
 }

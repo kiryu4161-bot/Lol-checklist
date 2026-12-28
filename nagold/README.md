@@ -5,6 +5,7 @@ Statische Seite ohne Build-Schritt. Zum Testen `python3 -m http.server` im Repo 
 
 - `js/world.js` Gelände, Bodentexturen, Straßen · `js/build.js` Gebäude, Bauteile, Statik · `js/vehicles.js` Fahrzeuge und Rammen
 - `js/scenery.js` Bäume, parkende Autos · `js/fx.js` Partikel, Klang · `js/main.js` Spieler, Waffen, Oberfläche
+- `js/landmarks.js` Brunnen, Märkte, Tankstellen, Schilder, Straßenmöbel (Daten: `tools/bake4.py`)
 - `js/textures.js` Fassaden mit Relief · `js/post.js` Himmel, Wolken, Bildnachbearbeitung · `js/flora.js` Bäume, Gras
 - `data/` erzeugt mit `tools/`: `fetch.py`, `bake.py` (Straßen, Flächen), dann mit heruntergeladenen LGL-Kacheln `r1.py`, `g1.py`, `dop.py`, `match*.py`, `bake2.py`, `bake3.py`
 - `lib/` three.js 0.180 (MIT), Rapier 3D 0.19 (Apache-2.0)
