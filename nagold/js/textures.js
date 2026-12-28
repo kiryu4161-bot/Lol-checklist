@@ -68,14 +68,14 @@ let nz; export function noiseTex() { // kachelbares Rauschen für Verwitterung u
   if (nz) return nz; const S = 256, d = new Uint8Array(S * S * 4); for (let c = 0; c < 4; c++) { const o = [[8, .5], [16, .27], [32, .15], [64, .1], [128, .08]].map(([n, w]) => [n, w, Float32Array.from({ length: n * n }, rn)]); for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) { let v = 0; for (const [n, w, t] of o) { const u = x / S * n, r = y / S * n, i = u | 0, j = r | 0; let a = u - i, b = r - j; a = a * a * (3 - 2 * a); b = b * b * (3 - 2 * b); const p = (q, s) => t[(s % n) * n + q % n]; v += w * ((p(i, j) * (1 - a) + p(i + 1, j) * a) * (1 - b) + (p(i, j + 1) * (1 - a) + p(i + 1, j + 1) * a) * b); } d[(y * S + x) * 4 + c] = Math.max(0, Math.min(255, (v / 1.1 - .5) * 460 + 128)); } }
   nz = new THREE.DataTexture(d, S, S); nz.wrapS = nz.wrapT = THREE.RepeatWrapping; nz.magFilter = THREE.LinearFilter; nz.minFilter = THREE.LinearMipmapLinearFilter; nz.generateMipmaps = true; nz.anisotropy = 4; nz.needsUpdate = true; return nz;
 }
-export const night = { value: 0 };
+export const night = { value: 0 }, wx = { wet: { value: 0 }, snow: { value: 0 }, li: { value: 1 } };
 export function cityMaterial([arr, nrm], side, photo) {
   const m = new THREE.MeshStandardMaterial({ vertexColors: true, side, roughness: .92, metalness: 0 });
   m.onBeforeCompile = s => {
-    Object.assign(s.uniforms, { arr: { value: arr }, nrm: { value: nrm }, nz: { value: noiseTex() }, night, ...(photo || {}) }); if (photo) { s.vertexShader = '#define PHOTO\n' + s.vertexShader; s.fragmentShader = '#define PHOTO\n' + s.fragmentShader; }
-    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute float layer; varying vec2 vT; flat varying float vLay; varying vec2 vWp;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvT=uv; vLay=layer; vWp=position.xz;');
+    Object.assign(s.uniforms, { arr: { value: arr }, nrm: { value: nrm }, nz: { value: noiseTex() }, night, wet: wx.wet, snow: wx.snow, ...(photo || {}) }); if (photo) { s.vertexShader = '#define PHOTO\n' + s.vertexShader; s.fragmentShader = '#define PHOTO\n' + s.fragmentShader; }
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute float layer; varying vec2 vT; flat varying float vLay; varying vec2 vWp; varying vec3 vWn;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvT=uv; vLay=layer; vWp=position.xz; vWn=normal;');
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
-      uniform mediump sampler2DArray arr,nrm; uniform sampler2D nz; varying vec2 vWp;
+      uniform mediump sampler2DArray arr,nrm; uniform sampler2D nz; uniform float wet,snow; varying vec2 vWp; varying vec3 vWn;
 #ifdef PHOTO
 uniform sampler2D ph,pf; uniform vec4 pr,qr;
 #endif
@@ -91,8 +91,8 @@ uniform sampler2D ph,pf; uniform vec4 pr,qr;
         #endif
         al*=mix(dirt,1.,gGlass); if(la<4.||la==9.||la==17.||la==21.||la==8.||la>30.) al*=mix(.72,1.,smoothstep(-.02,.22,vT.y+w1.g*.12));
         if(gGlass>.5 && (la<3. || la==8. || la>30. && la<36.)) { float sh=mix(.95,.3,h2); if(hw>.66 && lf.y>sh) { al=vec3(.62,.61,.57)*(.72+.28*step(.35,fract(lf.y*46.))); gGlass=0.; } else if(hw<.4) al=mix(al,vec3(.5,.48,.44),smoothstep(.1,.17,abs(lf.x-.5))*.75); }
-        diffuseColor.rgb*=al; gAO=gN.b;`)
-      .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=mix(roof?.82:.93,.07,gGlass);').replace('#include <metalnessmap_fragment>', 'float metalnessFactor=gGlass*.35;')
+        al*=mix(1.,.68,wet*(roof?1.:.4)); float sno=snow*smoothstep(.3,.62,vWn.y+(w1.g-.5)*.3); al=mix(al,vec3(.86,.89,.94),sno*.93*(1.-gGlass)); diffuseColor.rgb=mix(diffuseColor.rgb*al,al,sno); gAO=mix(gN.b,1.,sno*.7);`)
+      .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=mix(mix(roof?.82:.93,roof?.28:.7,wet*(1.-sno)),.07,gGlass);').replace('#include <metalnessmap_fragment>', 'float metalnessFactor=gGlass*.35;')
       .replace('#include <normal_fragment_maps>', `{ vec3 q0=dFdx(-vViewPosition),q1=dFdy(-vViewPosition); vec2 s0=dFdx(vT),s1=dFdy(vT); vec3 q1p=cross(q1,normal),q0p=cross(normal,q0); vec3 Tg=q1p*s0.x+q0p*s1.x, Bg=q1p*s0.y+q0p*s1.y; float dm=max(dot(Tg,Tg),dot(Bg,Bg)); float sc=dm==0.?0.:inversesqrt(dm); vec2 nxy=(gN.xy*2.-1.)*(1.-gGlass*.9); normal=normalize(Tg*sc*nxy.x+Bg*sc*nxy.y+normal*sqrt(max(.05,1.-dot(nxy,nxy)))); }`)
       .replace('#include <aomap_fragment>', 'reflectedLight.indirectDiffuse*=gAO; reflectedLight.directDiffuse*=mix(1.,gAO,.5);')
       .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance+=vec3(1.,.68,.34)*gGlass*night*step(.5,hw)*(.35+h2*.6);');

@@ -1,7 +1,7 @@
 // Sichtbare Spielfigur mit prozeduraler Animation (eigener Anzug in Ortsschild-Farben)
 import * as THREE from 'three';
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), cl = (v, a, b) => Math.max(a, Math.min(b, v));
-export const SKINS = [{ n: 'Ortsschild', k: '#20262e', p: '#39424d', y: '#e2ae0a', c: 0 }, { n: 'Schwarzwald', k: '#1d3527', p: '#2f5540', y: '#d8d3c3', c: 2000 }, { n: 'Nagold bei Nacht', k: '#0c0e16', p: '#151a2c', y: '#35d0ff', c: 4000 }, { n: 'Stockente', k: '#5a4636', p: '#0f6a44', y: '#efc02c', c: 6000 }, { n: 'Pures Gold', k: '#c98f1c', p: '#e3b13a', y: '#fff0b8', m: .85, c: 20000 }];
+export const SKINS = [{ n: 'Ortsschild', k: '#20262e', p: '#39424d', y: '#e2ae0a', c: 0 }, { n: 'Schwarzwald', k: '#1d3527', p: '#2f5540', y: '#d8d3c3', c: 2000 }, { n: 'Nagold bei Nacht', k: '#0c0e16', p: '#151a2c', y: '#35d0ff', c: 4000 }, { n: 'Stockente', k: '#5a4636', p: '#0f6a44', y: '#efc02c', c: 6000 }, { n: 'Pures Gold', k: '#c98f1c', p: '#e3b13a', y: '#fff0b8', m: .85, c: 20000 }, { n: 'Arena-Held', k: '#14142a', p: '#3a2d63', y: '#c8aa6e', ar: 25 }, { n: 'Dedication', k: '#3a2d12', p: '#c8aa6e', y: '#f7ecd0', m: .5, ar: 100 }];
 export class Hero {
   constructor(scene, guns) {
     const M = (c, r = .62, m = .05) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: m }), K = M('#20262e', .55, .12), P2 = M('#39424d', .6, .1), Y = M('#e2ae0a', .42, .15), W = M('#f4f6f7', .2, .1), D = M('#101214', .5);
@@ -20,6 +20,9 @@ export class Hero {
   }
   skin(i) { const S = SKINS[i] || SKINS[0]; this.mats.K.color.set(S.k); this.mats.P2.color.set(S.p); this.mats.Y.color.set(S.y); for (const m of [this.mats.K, this.mats.P2]) m.metalness = S.m ?? .1; this.mats.Y.metalness = S.m ?? .15; }
   set(n, x, y, z, k) { const o = this.j[n], p = this.pose[n] ||= [0, 0, 0]; p[0] += (x - p[0]) * k; p[1] += (y - p[1]) * k; p[2] += (z - p[2]) * k; o.rotation.set(p[0], p[1], p[2]); }
+  ride(v, dt) { // sichtbar auf Motorrad und Boot
+    this.g.visible = true; this.webs.forEach(m => m.visible = false); this.guns.forEach(g => g.visible = false); const b = v.T.bike, S = this, k = .5, st = v.st * 1.6; this.g.position.copy(v.g.localToWorld(V(b ? 0 : .38, b ? .56 : .92, b ? -.3 : -.5))); this.g.quaternion.copy(v.g.quaternion); this.body.rotation.set(0, 0, 0); this.yaw = Math.atan2(2 * (v.g.quaternion.x * v.g.quaternion.z + v.g.quaternion.w * v.g.quaternion.y), 1 - 2 * (v.g.quaternion.x ** 2 + v.g.quaternion.y ** 2)); S.set('hips', 0, 0, 0, k); S.set('spine', b ? .62 : .1, 0, 0, k); S.set('neck', b ? -.45 : 0, st * .5, 0, k); for (const [n, s] of [['L', 1], ['R', -1]]) { S.set('ua' + n, b ? -1.5 : -1.05, 0, s * .22, k); S.set('la' + n, b ? -.35 : -.45, 0, 0, k); S.set('ul' + n, b ? -1.25 : -1.45, 0, s * (b ? .32 : .1), k); S.set('ll' + n, b ? 1.75 : 1.4, 0, 0, k); S.set('f' + n, 0, 0, 0, k); }
+  }
   hand(s, out) { return this.j['h' + s].getWorldPosition(out); }
   update(dt, P, w, vis) {
     this.g.visible = vis; if (!vis) { this.webs.forEach(m => m.visible = false); return; } this.t += dt; const v = P.vel, sp = Math.hypot(v.x, v.z), full = Math.hypot(sp, P.vy), st = w.st, k = 1 - Math.exp(-dt * 13), S = this, t = this.t, aim = P.aimT > 0; this.guns.forEach((g, i) => g.visible = i === P.w && aim);
