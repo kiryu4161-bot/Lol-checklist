@@ -17,7 +17,7 @@ import { flora, Grass, wind } from './flora.js';
 import { City } from './build.js';
 import { Physics, RAPIER } from './physics.js';
 import { FX } from './fx.js';
-import { Vehicles, TYPES, rideY, CARC } from './vehicles.js';
+import { loadCars, Vehicles, TYPES, rideY, CARC } from './vehicles.js';
 import { Scenery } from './scenery.js';
 const $ = i => document.getElementById(i), V3 = THREE.Vector3, cl = (v, a, b) => Math.max(a, Math.min(b, v));
 const touch = matchMedia('(pointer:coarse)').matches, low = touch || (navigator.hardwareConcurrency || 8) <= 2 && !/hi/.test(location.hash);
@@ -35,7 +35,7 @@ const rockets = [], nades = [], c4 = [], balls = [], strikes = [];
 // ---------- Start ----------
 const bar = (f, t) => { $('bar').style.width = f * 100 + '%'; if (t) $('stat').textContent = t; }, frameWait = () => new Promise(r => setTimeout(r));
 async function boot() {
-  bar(.03, 'Karte wird geladen'); const [raw, phys] = await Promise.all([loadWorld(f => bar(f * .35), low), Physics.create(), loadPOI(), loadNet()]); ph = phys;
+  bar(.03, 'Karte wird geladen'); const [raw, phys] = await Promise.all([loadWorld(f => bar(f * .35), low), Physics.create(), loadPOI(), loadNet(), loadCars(low)]); ph = phys;
   ren = new THREE.WebGLRenderer({ canvas: $('c'), antialias: false, powerPreference: 'high-performance' }); ren.setPixelRatio(Math.min(devicePixelRatio, Q.pr)); ren.shadowMap.enabled = true; ren.shadowMap.type = THREE.PCFSoftShadowMap; ren.toneMapping = THREE.ACESFilmicToneMapping;
   const LL = (n, lo, la, k) => W.places.push([n, (lo - 8.7240) * 73689.5, (48.5512 - la) * 111200, k]);
   for (const c of [['Ev. Stadtkirche', 8.72595, 48.55212], ['Alter Turm', 8.72386, 48.55095], ['St. Petrus und Paulus', 8.71769, 48.54691], ['Remigiuskirche', 8.71403, 48.54395], ['Friedenskirche', 8.72009, 48.54864], ['Kirche Iselshausen', 8.72282, 48.53098], ['Kirche Emmingen', 8.73535, 48.58352], ['Kirche Mindersbach', 8.70448, 48.58437], ['Nikolauskirche Pfrondorf', 8.72453, 48.59034], ['St. Remigius Gündringen', 8.70737, 48.5153], ['Kirche Schietingen', 8.69506, 48.50657], ['St. Georg Vollmaringen', 8.7493, 48.5137]]) LL(...c, 3);
@@ -45,7 +45,7 @@ async function boot() {
   sky = new Sky(ren, scene, low); post = new Post(ren, low);
   fx = new FX(scene, cam, Q); bar(.4, 'Fassaden werden gemalt'); await frameWait();
   city = new City(scene, Q, ph, fx, makeArrays(Q.arr)); city.init(raw); city.initLinear(); setBldQuery((a, b, c, d) => city.query(a, b, c, d));
-  cars = new Vehicles(scene, ph, fx, city); cars.explode = v => { v.dead = true; v.burn = 16; v.mat.color.set('#1c1a18'); explode(v.g.position.clone(), 5.5, 150, v); city.cash += 18000; const l = v.body.linvel(); v.body.setLinvel({ x: l.x, y: l.y + 5, z: l.z }, true); }; cars.onTree = (t, l) => scen.fell(t, l);
+  cars = new Vehicles(scene, ph, fx, city); cars.explode = v => { v.dead = true; v.burn = 16; v.mat.userData.burn.value = 1; explode(v.g.position.clone(), 5.5, 150, v); city.cash += 18000; const l = v.body.linvel(); v.body.setLinvel({ x: l.x, y: l.y + 5, z: l.z }, true); }; cars.onTree = (t, l) => scen.fell(t, l);
   const fl = flora(ren, low); scen = new Scenery(scene, ph, Q, city, fl); grass = new Grass(scene, fl.map, low); ground = new Ground(scene, Q, ph);
   ground.buildFar(); city.far = { t: ground.farTex, r: [W.x0, W.z0, 1 / (W.x1 - W.x0), 1 / (W.z1 - W.z0)] }; initNet(); traffic = new Traffic(scene, ph, fx, city, cars, low); peds = new Peds(scene, fx, city, low); traffic.peds = peds; police = new Police(scene, ph, fx, city, cars, peds, low); radio = new Radio(fx); police.tr = traffic; train = new Train(scene, ph, fx); gang = new Gang(peds, fx, ph, city); { const d = new Date(), M = d.getMonth(); P.winter = M === 11 || M === 0 && d.getDate() < 12; if (P.winter || opt.xmas) market = new Market(scene, city, fx, (x, z) => { for (let j = -1; j < 2; j++) for (let i = -1; i < 2; i++) { const a = Math.floor((x - W.x0) / 8) + i, b = Math.floor((z - W.z0) / 8) + j, q = (b * W.lw + a) * 4; if (W.tree[q + 2] && Math.hypot(W.x0 + a * 8 + (W.tree[q + 1] >> 4) + .5 - x, W.z0 + b * 8 + (W.tree[q + 1] & 15) + .5 - z) < 7.5) return true; } return false; }); } gang.shoot = (o, d, b) => { fx.noise(o, .45, .11, 'lowpass', 3000, 240); tracer2(new V3(o.x, o.y, o.z), P.pos.clone().add(new V3(Math.random() - .5, Math.random() * .8, Math.random() - .5))); if (Math.random() < cl(.9 - d / 48, .1, .55) * (['swing', 'zip', 'wall'].includes(web.st) ? .3 : 1)) hurt(P.car ? 0 : b ? 8 : 5); if (P.car) cars.damage(P.car, 2.5); }; gang.onOut = () => { style.add('Ausgeschaltet', 80); ding(); }; cars.onTc = (c, l, v) => { const w = traffic.toReal(c); if (v === P.car) police.crime(4); return w; };
   police.ev = (e, s) => { if (e === 'bust') busted(); else if (e === 'stars') { toast(s === 1 ? 'Die Polizei sucht dich' : `Fahndungsstufe ${s}`); } else if (!s) toast('Abgehängt!'); }; police.shoot = (o, d) => { fx.noise(o, .5, .12, 'lowpass', 3600, 260); tracer2(new V3(o.x, o.y, o.z), P.pos.clone().add(new V3(Math.random() - .5, Math.random() * .8, Math.random() - .5))); if (Math.random() < cl(1.05 - d / 34, .12, .7) * (web.st === 'swing' ? .35 : 1)) hurt(P.car ? 0 : 6); if (P.car) cars.damage(P.car, 3); };

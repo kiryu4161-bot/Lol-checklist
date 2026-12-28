@@ -16,3 +16,11 @@ Statische Seite ohne Build-Schritt. Zum Testen `python3 -m http.server` im Repo 
 
 Gebäude (LoD2), Gelände (DGM1/DOM1) und Luftbilder (DOP20): Datenquelle LGL, www.lgl-bw.de, dl-de/by-2-0, bearbeitet.
 Straßen und Flächen: © OpenStreetMap-Mitwirkende (ODbL), Overture Maps Foundation.
+
+## Fahrzeugmodelle (Quellen und Lizenzen)
+
+Bearbeitet (vereinfacht, umgefärbt, Logos entfernt) mit `tools/cars_atlas.py` und `tools/cars_mesh.mjs`, Ergebnis: `data/cars.bin`, `data/cars.webp`.
+
+- „Car Concept“, © 2024 Darmstadt Graphics Group GmbH, Eric Chadwick, nach einem gemeinfreien Modell von Unity Fan, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [Khronos glTF Sample Assets](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept)
+- „Classic Muscle car“ von [Alexus16](https://sketchfab.com/Alexus16), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [Sketchfab](https://sketchfab.com/3d-models/classic-muscle-car-641efc889e5f4543bae51d0922e6f4b3)
+- Hatchback, SUV, Pickup, Ambulance, Fire truck, Bus: Nate Koenig / OSRF, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), [gazebo_models](https://github.com/osrf/gazebo_models)
