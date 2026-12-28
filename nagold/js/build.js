@@ -4,9 +4,9 @@ import { W, dec, hBase, inPoly, rnd } from './world.js';
 import { L, cityMaterial } from './textures.js';
 const CH = 512, CELL = 64;
 const lin = h => { const c = new THREE.Color(h); return [c.r * 255, c.g * 255, c.b * 255]; };
-const WALLC = ['#fbf6ea', '#f3e6c4', '#f0dcae', '#ead0b0', '#f6f2ec', '#e6d9c8', '#dfe3da', '#f1cfa6', '#e8c9b4', '#fffdf6', '#d9dfe3', '#efe2b4'].map(lin);
-const OLDC = ['#f4e3bd', '#e9c79a', '#d9a988', '#f3ecda', '#c9d3c0', '#e2b9a2', '#efd9a0', '#d7c8b2'].map(lin);
-const ROOFC = ['#a8503a', '#96452f', '#b45f43', '#8a4636', '#7b4a3c', '#6b5148', '#55504e', '#a35a42'].map(lin);
+const WALLC = ['#f6f3ea', '#efe6d0', '#ebdfc4', '#e4d5c0', '#f3f0ea', '#ddd4c6', '#d9dcd6', '#e6d3b8', '#dccabc', '#fbf9f3', '#d3d7d9', '#e9dfc2'].map(lin);
+const OLDC = ['#ece0c4', '#dfc8a6', '#cfae96', '#eee8da', '#c6ccbe', '#d6b9a8', '#e6d6ac', '#d1c6b5'].map(lin);
+const ROOFC = ['#a5674f', '#935640', '#a96d52', '#855243', '#7a5546', '#6d5a50', '#5c5856', '#9c6750'].map(lin);
 const WHITE = [255, 255, 255], GREY = lin('#c9c5bd');
 
 export class Out {
@@ -37,64 +37,73 @@ const area = P => { let s = 0; for (let i = 0, n = P.length; i < n; i++) { const
 const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], norm = a => { const l = Math.hypot(...a) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
 
 // Haustypen: [Geschosshöhe, Fensterabstand, EG-Textur, OG-Textur, Giebel, HP, Dichte]
-const T = [[2.9, 2.9, L.HOUSE, L.HOUSE, L.PLASTER, 100, 1100], [2.8, 2.7, L.ALT, L.FACH, L.FACHP, 80, 900], [3.2, 2.7, L.ALT, L.ALT, L.PLASTER, 120, 1200], [3.6, 4.6, L.GEW, L.GEW, L.METAL, 90, 900], [5.5, 6, L.IND, L.IND, L.METAL, 70, 500], [5.5, 4, L.STONE, L.CHURCH, L.STONE, 240, 1700], [2.8, 3.2, L.GARAGE, L.PLASTER, L.PLASTER, 80, 1000], [2.8, 3.2, L.WOOD, L.WOOD, L.WOOD, 45, 500], [2.8, 4.4, L.BLOCK, L.BLOCK, L.PLASTER, 130, 1200]];
+const T = [[2.8, 2.9, L.HOUSE, L.HOUSE, L.PLASTER, 100, 1100], [2.7, 2.6, L.ALT, L.FACH, L.FACHP, 80, 900], [3.1, 2.7, L.ALT, L.ALT, L.PLASTER, 120, 1200], [3.6, 4.6, L.GEW, L.GEW, L.METAL, 90, 900], [5.5, 6, L.IND, L.IND, L.METAL, 70, 500], [5.2, 4, L.STONE, L.CHURCH, L.STONE, 240, 1700], [2.6, 3.2, L.GARAGE, L.PLASTER, L.PLASTER, 80, 1000], [2.9, 3.2, L.WOOD, L.WOOD, L.WOOD, 45, 500], [2.8, 4.4, L.BLOCK, L.BLOCK, L.PLASTER, 130, 1200], [2.6, 4, L.METAL, L.METAL, L.METAL, 40, 500], [4, 4, L.METAL, L.METAL, L.METAL, 90, 600]];
+let blocked = () => false; export const setBlocked = f => blocked = f;
 
 export function initBuilding(e, id) {
-  const b = { id, t: e[0], rs: e[1], eave: e[2] / 10, rh: e[3] / 10, name: W.names[e[4]], pts: dec(e[5], 10), state: 0 }, p = b.pts, n = p.length;
+  const [t, ox, oz, gz, v, roofs, walls, foot, rc, name] = e, b = { id, t, ox, oz, gz: gz / 20, v, roofs, walls, name: name || '', state: 0, pts: new Float32Array(foot.length * 2) }, p = b.pts, n = p.length;
+  foot.forEach((k, i) => { p[i * 2] = v[k * 3] / 20 + ox; p[i * 2 + 1] = v[k * 3 + 1] / 20 + oz; }); let mz = 0; for (let i = 2; i < v.length; i += 3) mz = Math.max(mz, v[i]); b.h = mz / 20;
   let x = 0, z = 0; for (let i = 0; i < n; i += 2) { x += p[i]; z += p[i + 1]; } b.x = x / (n / 2); b.z = z / (n / 2);
   let best = 1e18; for (let i = 0; i < n; i += 2) {   // kleinstes umschließendes Rechteck
-    const dx = p[(i + 2) % n] - p[i], dz = p[(i + 3) % n] - p[i + 1], l = Math.hypot(dx, dz); if (l < .5) continue; const ux = dx / l, uz = dz / l;
-    let a0 = 1e9, a1 = -1e9, b0 = 1e9, b1 = -1e9; for (let k = 0; k < n; k += 2) { const u = p[k] * ux + p[k + 1] * uz, v = -p[k] * uz + p[k + 1] * ux; a0 = Math.min(a0, u); a1 = Math.max(a1, u); b0 = Math.min(b0, v); b1 = Math.max(b1, v); }
-    const A = (a1 - a0) * (b1 - b0); if (A < best) { best = A; const u = (a0 + a1) / 2, v = (b0 + b1) / 2; b.ux = ux; b.uz = uz; b.hu = (a1 - a0) / 2; b.hv = (b1 - b0) / 2; b.cx = u * ux - v * uz; b.cz = u * uz + v * ux; }
+    const dx = p[(i + 2) % n] - p[i], dz = p[(i + 3) % n] - p[i + 1], l = Math.hypot(dx, dz); if (l < .4) continue; const ux = dx / l, uz = dz / l;
+    let a0 = 1e9, a1 = -1e9, b0 = 1e9, b1 = -1e9; for (let k = 0; k < n; k += 2) { const u = p[k] * ux + p[k + 1] * uz, w = -p[k] * uz + p[k + 1] * ux; a0 = Math.min(a0, u); a1 = Math.max(a1, u); b0 = Math.min(b0, w); b1 = Math.max(b1, w); }
+    const A = (a1 - a0) * (b1 - b0); if (A < best) { best = A; const u = (a0 + a1) / 2, w = (b0 + b1) / 2; b.ux = ux; b.uz = uz; b.hu = (a1 - a0) / 2; b.hv = (b1 - b0) / 2; b.cx = u * ux - w * uz; b.cz = u * uz + w * ux; }
   }
-  if (b.hv > b.hu) { const u = b.ux; b.ux = -b.uz; b.uz = u; [b.hu, b.hv] = [b.hv, b.hu]; }
-  b.r = Math.hypot(b.hu, b.hv); b.h = b.eave + b.rh; const S = T[b.t]; b.fl = Math.max(1, Math.round(b.eave / S[0])); b.fh = b.eave / b.fl;
-  const r = rnd(id, 5), q = rnd(id, 8); b.col = b.t === 2 || b.t === 8 ? OLDC[r * 8 | 0] : b.t === 5 ? lin('#e9dcc6') : b.t === 1 ? WHITE : b.t === 4 ? lin(['#dfe3e6', '#c4cfd8', '#e8e4da', '#b8c4be'][r * 4 | 0]) : WALLC[r * 12 | 0]; b.rcol = b.t === 5 ? lin('#6d4a3e') : ROOFC[q * (b.t === 1 ? 5 : 8) | 0];
-  return b;
+  if (b.ux === undefined) { b.ux = 1; b.uz = 0; b.hu = b.hv = 2; b.cx = b.x; b.cz = b.z; } if (b.hv > b.hu) { const u = b.ux; b.ux = -b.uz; b.uz = u; [b.hu, b.hv] = [b.hv, b.hu]; } b.hu += .05; b.hv += .05; b.r = Math.hypot(b.hu, b.hv);
+  const r = rnd(id, 5); b.col = t === 2 || t === 8 ? OLDC[r * 8 | 0] : t === 5 ? lin('#efe6d6') : t === 1 ? WHITE : t === 4 || t === 10 ? lin(['#dfe3e6', '#c4cfd8', '#e8e4da', '#b8c4be'][r * 4 | 0]) : WALLC[r * 12 | 0]; b.tower = t === 5 && b.hu * b.hv * 4 < 110 && b.h > 16;
+  if (rc) { b.rc = [rc >> 16 & 255, rc >> 8 & 255, rc & 255]; } else b.rc = [[150, 96, 78], [132, 84, 68], [108, 92, 84], [92, 88, 88], [160, 108, 86]][rnd(id, 8) * 5 | 0]; return b;
 }
-export function place(b) {                          // Höhe erst bei Bedarf
-  if (b.y0 !== undefined) return; let s = 0, m = 1e9, M = -1e9; const n = b.pts.length;
-  for (let i = 0; i < n; i += 2) { const h = hBase(b.pts[i], b.pts[i + 1]); s += h; m = Math.min(m, h); M = Math.max(M, h); }
-  b.y0 = s / (n / 2) * .8 + M * .2 + .1; b.ymin = m - .8;
+const tint = (c, m) => c.map(q => Math.min(255, Math.pow(q / 255, 2.2) / m * 255 | 0));
+export function place(b) {                          // Geschosse und Dachebenen, erst bei Bedarf
+  if (b.y0 !== undefined) return; let s = 0, m = 1e9, M = -1e9; const n = b.pts.length, V = b.v; for (let i = 0; i < n; i += 2) { const h = hBase(b.pts[i], b.pts[i + 1]); s += h; m = Math.min(m, h); M = Math.max(M, h); }
+  const P = b.P = []; for (let i = 0; i < V.length; i += 3) P.push([V[i] / 20 + b.ox, V[i + 2] / 20 + b.gz, V[i + 1] / 20 + b.oz]);
+  b.ymin = Math.min(m, b.gz) - .7; const eav = []; b.R = [];
+  for (const f of b.roofs) { const q = f.map(i => P[i]), nn = newell(q); if (Math.abs(nn[1]) < .02) continue; if (nn[1] < 0) nn.forEach((_, i) => nn[i] *= -1); let ar = 0; for (let i = 0; i < q.length; i++) { const a = q[i], c = q[(i + 1) % q.length]; ar += a[0] * c[2] - c[0] * a[2]; } ar = Math.abs(ar / 2); eav.push([Math.min(...q.map(a => a[1])), ar]); b.R.push({ f, q, n: nn, ar, c: q[0], flat: nn[1] > .992, y: (x, z) => q[0][1] - (nn[0] * (x - q[0][0]) + nn[2] * (z - q[0][2])) / nn[1] }); }
+  eav.sort((a, c) => a[0] - c[0]); const tot = eav.reduce((a, c) => a + c[1], 0); let k = 0, e = b.gz + 3; for (const [y, a] of eav) { k += a; if (k >= tot * .4) { e = y; break; } }
+  b.y0 = Math.min(s / (n / 2) * .8 + M * .2 + .1, e - 1.9); b.y0 = Math.max(b.y0, b.gz - .2); b.eave = Math.max(1.6, e - b.y0); b.fl = Math.max(1, Math.round(b.eave / T[b.t][0])); b.fh = b.eave / b.fl; b.h = Math.max(...P.map(p => p[1])) - b.y0;
+  // Dachüberstand: Außenkanten nach außen schieben
+  const ov = b.t === 9 ? 0 : b.t === 6 ? .12 : b.t === 5 ? .25 : .45, sh = new Map(); for (const r of b.R) { if (r.flat && b.t !== 9) continue; const g = r.f; for (let i = 0; i < g.length; i++) { const A = P[g[i]], C = P[g[(i + 1) % g.length]], dx = C[0] - A[0], dz = C[2] - A[2], l = Math.hypot(dx, dz); if (l < .1) continue; let nx = dz / l, nz = -dx / l; const mx = (A[0] + C[0]) / 2, mz = (A[2] + C[2]) / 2; if (inPoly(r.xz ||= new Float32Array(r.q.flatMap(p => [p[0], p[2]])), mx + nx * .08, mz + nz * .08)) { nx = -nx; nz = -nz; } if (inPoly(b.pts, mx + nx * .2, mz + nz * .2) || b.R.some(o => o !== r && inPoly(o.xz ||= new Float32Array(o.q.flatMap(p => [p[0], p[2]])), mx + nx * .15, mz + nz * .15)) || blocked(b, mx + nx * .6, mz + nz * .6)) continue; for (const id of [g[i], g[(i + 1) % g.length]]) { const L = sh.get(id) || sh.set(id, []).get(id); if (!L.some(o => o[0] * nx + o[1] * nz > .95)) L.push([nx, nz]); } } }
+  for (const r of b.R) r.o = r.f.map(id => { const p = P[id], L = sh.get(id); if (!L) return p; let x = p[0], z = p[2]; for (const o of L.slice(0, 2)) { x += o[0] * ov; z += o[1] * ov; } return [x, r.y(x, z), z]; });
+  for (const r of b.R) { const st = r.n[1] < .5, d = b.rc, grey = Math.max(...d) - Math.min(...d) < 22; r.l = r.flat ? L.GRAVEL : b.t === 4 || b.t === 9 || b.t === 10 ? L.METAL : st && b.t === 5 || grey && Math.max(...d) < 95 ? L.SLATE : L.TILES; r.col = tint(d, r.flat ? .25 : r.l === L.METAL ? .48 : r.l === L.SLATE ? .2 : .36); const h = Math.hypot(r.n[0], r.n[2]), U = h > .05 ? [-r.n[2] / h, r.n[0] / h] : [b.ux, b.uz]; r.uv = p => { const a = p[0] - b.cx, c = p[2] - b.cz; return [(a * U[0] + c * U[1]) / 2.4, h > .05 ? p[1] / Math.max(h, .1) / 2.4 : (-a * U[1] + c * U[0]) / 2.4]; }; }
+  // Wände in (Strecke, Höhe)
+  b.W = []; let mxl = 0; for (const f of b.walls) { const q = f.map(i => P[i]); let a = 0, c = 0, l = 0; for (let i = 0; i < q.length; i++) for (let j = i + 1; j < q.length; j++) { const d = Math.hypot(q[i][0] - q[j][0], q[i][2] - q[j][2]); if (d > l) { l = d; a = i; c = j; } } if (l < .12) continue; const A = q[a], C = q[c], dx = (C[0] - A[0]) / l, dz = (C[2] - A[2]) / l, nn = newell(q); let nx = dz, nz = -dx; if (nx * nn[0] + nz * nn[2] < 0) { nx = -nx; nz = -nz; } const S = q.map(p => [(p[0] - A[0]) * dx + (p[2] - A[2]) * dz, p[1]]), w = { S, len: l, n: [nx, 0, nz], A, dx, dz, p: (s, y) => [A[0] + dx * s, y, A[2] + dz * s], k: Math.max(1, Math.round(l / T[b.t][1])), lo: Math.min(...S.map(p => p[1])), door: -1 }; b.W.push(w); if (l > mxl && w.lo < b.y0 + .5) { mxl = l; b.main = w; } }
+  if (b.main && (b.t < 3 || b.t === 8 || b.t === 5 && !b.tower)) b.main.door = b.main.k >> 1;
 }
-function frame(b) {
-  const P = [], n = b.pts.length; for (let i = 0; i < n; i += 2) { const x = b.pts[i] - b.cx, z = b.pts[i + 1] - b.cz; P.push([x * b.ux + z * b.uz, -x * b.uz + z * b.ux]); }
-  const { hu, hv, rh, rs } = b, d = hu - hv, w = (u, v, y) => [b.cx + u * b.ux - v * b.uz, y, b.cz + u * b.uz + v * b.ux];
-  const H = rs === 1 ? (u, v) => rh * (1 - Math.abs(v) / hv) : rs === 2 ? (u, v) => rh * Math.min(1 - Math.abs(v) / hv, (hu - Math.abs(u)) / hv) : rs === 4 ? (u, v) => rh * (1 - Math.max(Math.abs(u) / hu, Math.abs(v) / hv)) : () => 0;
-  const reg = rs === 1 ? [[[0, 1, 0]], [[0, -1, 0]]] : rs === 2 ? [[[0, 1, 0], [-1, 1, d], [1, 1, d]], [[0, -1, 0], [-1, -1, d], [1, -1, d]], [[1, -1, -d], [1, 1, -d]], [[-1, -1, -d], [-1, 1, -d]]] : rs === 4 ? [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([a, c]) => a ? [[a / hu, 1 / hv, 0], [a / hu, -1 / hv, 0]] : [[1 / hu, c / hv, 0], [-1 / hu, c / hv, 0]]) : [[]];
-  const o = rs ? (b.t === 6 || b.r < 5 ? .2 : .5) : 0, scale = (P, s) => P.map(([u, v]) => [u * (hu + s) / hu, v * (hv + s) / hv]);
-  return { P, w, H, reg, over: scale(P, o), scale };
+function newell(q) { let x = 0, y = 0, z = 0; for (let i = 0; i < q.length; i++) { const a = q[i], c = q[(i + 1) % q.length]; x += (a[1] - c[1]) * (a[2] + c[2]); y += (a[2] - c[2]) * (a[0] + c[0]); z += (a[0] - c[0]) * (a[1] + c[1]); } return norm([x, y, z]); }
+const band = (P, y0, y1) => clip(clip(P, 0, 1, -y0), 0, -1, y1), span = (P, a, c) => clip(clip(P, 1, 0, -a), -1, 0, c), big = P => P.length > 2 && area(P) > .02;
+function regions(b, w) {                            // Wandfläche in Texturbereiche teilen
+  if (w.reg) return w.reg; const S = T[b.t], out = w.reg = [], { len, k } = w, y0 = b.y0, fh = b.fh, add = (P, l, ku, ou, ov, h = fh, base = y0) => { if (big(P)) out.push({ P, l, uv: p => [p[0] / len * ku - ou, (p[1] - base) / h - ov] }); };
+  const lowP = clip(w.S, 0, -1, y0); if (big(lowP) && w.lo < y0 - .02) out.push({ P: lowP, l: L.CONCRETE, uv: p => [p[0] / 3, p[1] / 3], base: true }); let P = clip(w.S, 0, 1, -y0); if (!big(P)) return out;
+  const top = s => { let m = -1e9; for (let i = 0; i < P.length; i++) { const a = P[i], c = P[(i + 1) % P.length]; if (Math.min(a[0], c[0]) - .01 <= s && Math.max(a[0], c[0]) + .01 >= s) { const d = c[0] - a[0], y = Math.abs(d) < .02 ? Math.max(a[1], c[1]) : a[1] + (c[1] - a[1]) * (s - a[0]) / d; m = Math.max(m, y); } } return m; }, yr = Math.min(top(.03), top(len - .03), ...P.filter(p => p[1] > w.lo + .6 && p[1] > y0 + .5).map(p => p[1])), plain = len < S[1] * .5, pk = Math.max(1, len / 2.8);
+  if (w.lo > y0 + .6) {                             // Gaube oder Absatz über einem Nebendach
+    const H = yr - w.lo; if (H > .9 && len > 1 && b.t !== 5 && b.t !== 6 && !plain) { const m = Math.max(1, Math.round(H / fh)), h = H / m; add(band(P, w.lo, yr), H < 2.1 ? S[3] === L.FACH ? L.FACH : S[3] : S[3], k, 0, 0, h, w.lo); add(clip(P, 0, 1, -yr), S[4], pk, 0, 0); } else add(P, S[4], pk, 0, 0); return out;
+  }
+  const m = plain ? 0 : Math.max(0, Math.floor((yr - y0) / fh + .12)), ye = m && Math.abs(y0 + m * fh - yr) < fh * .35 ? yr : y0 + m * fh, f2 = m ? (ye - y0) / m : fh;
+  if (m) {
+    if (b.tower) { add(band(P, y0, y0 + f2 * Math.max(0, m - 2)), L.STONE, k, 0, 0, f2); if (m > 1) add(band(P, y0 + f2 * (m - 2), y0 + f2 * (m - 1)), L.CLOCK, 1, 0, m - 2, f2); add(band(P, y0 + f2 * (m - 1), ye), L.CHURCH, Math.max(1, Math.round(len / 3.5)), 0, m - 1, f2); }
+    else {
+      const g = band(P, y0, y0 + f2), shop = (b.t === 1 || b.t === 2) && b.id % 3 === 0 && w.door >= 0, gl = b.t === 5 ? (m === 1 ? L.CHURCH : S[2]) : b.t === 6 && !(len > 2 && len < 9) ? L.PLASTER : shop ? L.SHOP : S[2], d = w.door;
+      if (d >= 0) { const a = d / k * len, c = (d + 1) / k * len; add(span(g, 0, a), gl, k, 0, 0, f2); add(span(g, a, c), b.t === 5 ? L.PORTAL : L.DOOR, k, d, 0, f2); add(span(g, c, len), gl, k, 0, 0, f2); } else add(g, gl, k, 0, 0, f2);
+      if (m > 1) add(band(P, y0 + f2, ye), S[3], k, 0, 1, f2);
+    }
+  }
+  let G = clip(P, 0, 1, -ye); if (big(G)) {         // Giebel, mit Fenstern wenn Platz ist
+    for (let yb = ye, n = 0; n < 3; n++) { const h = 2.5, C = band(G, yb + h * .78, yb + h * .82); if ((b.t > 2 && b.t !== 8) || !big(G) || plain || !C.length) break; const s0 = Math.min(...C.map(p => p[0])), s1 = Math.max(...C.map(p => p[0])), wn = Math.min(3, Math.floor((s1 - s0) / 2.5)); if (wn < 1 || top((s0 + s1) / 2) < yb + h) break; const c = (s0 + s1) / 2, a = c - wn * 1.15, e = c + wn * 1.15, Gb = band(G, yb, yb + h), l = b.t === 1 ? L.FACH : S[3]; out.push({ P: span(Gb, a, e), l, uv: p => [(p[0] - a) / 2.3, (p[1] - yb) / h] }); add(span(Gb, -1, a), S[4], pk, 0, 0); add(span(Gb, e, len + 1), S[4], pk, 0, 0); G = clip(G, 0, 1, -(yb + h)); yb += h; }
+    if (big(G)) { if (b.t === 5 && !b.tower && len > 8 && top(len / 2) > ye + 5) { const c = len / 2, h = 3.6, y = ye + .3, Q = band(G, y, y + h); out.push({ P: span(Q, c - 1.8, c + 1.8), l: L.ROSE, uv: p => [(p[0] - c + 1.8) / 3.6, (p[1] - y) / h] }); add(span(Q, -1, c - 1.8), S[4], pk, 0, 0); add(span(Q, c + 1.8, len + 1), S[4], pk, 0, 0); add(clip(G, 0, -1, y), S[4], pk, 0, 0); add(clip(G, 0, 1, -y - h), S[4], pk, 0, 0); } else add(G, S[4], pk, 0, 0); }
+  }
+  return out;
 }
-// Wände als Liste {a,b (uv), k Fensterachsen, n (Welt-Normale)}
-function edges(b, F) {
-  const sp = T[b.t][1]; let mx = 0, me = 0; const E = F.P.map((a, i) => { const c = F.P[(i + 1) % F.P.length], du = c[0] - a[0], dv = c[1] - a[1], len = Math.hypot(du, dv) || .01; if (len > mx) { mx = len; me = i; } const nu = dv / len, nv = -du / len; return { a, c, len, k: Math.max(1, Math.round(len / sp)), plain: len < sp * .55, n: [nu * b.ux - nv * b.uz, 0, nu * b.uz + nv * b.ux], nu, nv }; });
-  E[me].door = b.t === 0 || b.t === 1 || b.t === 2 || b.t === 8 ? E[me].k >> 1 : -1; return E;
-}
-const layerOf = (b, e, f, i) => { const S = T[b.t]; if (e.plain) return S[4]; if (f === 0) { if (b.t === 6 && !(e.len > 2 && e.len < 9)) return L.PLASTER; if (i >= 0 && e.door === i) return L.DOOR; if ((b.t === 1 || b.t === 2) && b.id % 3 === 0 && e.door >= 0) return L.SHOP; return S[2]; } return S[3]; };
-const lerp = (a, c, t) => [a[0] + (c[0] - a[0]) * t, a[1] + (c[1] - a[1]) * t];
-function gable(b, F, e, ts) {                       // Giebelteile zwischen Parametern ts
-  if (!b.rs) return []; const cut = [...ts]; if (e.a[1] * e.c[1] < 0) cut.push(e.a[1] / (e.a[1] - e.c[1])); if (b.rs !== 1) cut.push(.5); cut.sort((x, y) => x - y); const o = [];
-  for (let i = 0; i < cut.length - 1; i++) { if (cut[i + 1] - cut[i] < 1e-3) continue; const p = lerp(e.a, e.c, cut[i]), q = lerp(e.a, e.c, cut[i + 1]), h = Math.max(0, F.H(...p)), g = Math.max(0, F.H(...q)); if (Math.max(h, g) > .15) o.push([p, q, h, g, cut[i], cut[i + 1]]); } return o;
-}
-const roofUV = (b, F, p) => { if (!b.rs) return p.map(([u, v]) => [u / 4, v / 4]); const g = b.rh / b.hv, s = Math.hypot(1, g); return p.map(([u, v]) => b.rs === 1 || p.reduce((m, q) => m + Math.abs(q[1]) / b.hv - Math.abs(q[0]) / b.hu, 0) > 0 ? [u / 2.2, -Math.abs(v) * s / 2.2] : [v / 2.2, -Math.abs(u) * s / 2.2]); };
-
+const tri = P => { const t = THREE.ShapeUtils.triangulateShape(P.map(q => new THREE.Vector2(q[0], q[1])), []); return t.length ? t : null; };
+function cross3(b) { const r = b.R.length && b.tower ? b.P.reduce((m, p) => p[1] > m[1] ? p : m) : null; if (!r) return []; const [x, y, z] = r, g = (hx, y0, y1) => [[x - b.ux * hx - b.uz * .06, y0, z - b.uz * hx + b.ux * .06], [x + b.ux * hx - b.uz * .06, y0, z + b.uz * hx + b.ux * .06], [x + b.ux * hx - b.uz * .06, y1, z + b.uz * hx + b.ux * .06], [x - b.ux * hx - b.uz * .06, y1, z - b.uz * hx + b.ux * .06]]; const E = [b.uz * .12, 0, -b.ux * .12]; return [[g(.07, y - .3, y + 2.4), E], [g(.55, y + 1.45, y + 1.6), E]]; }
+const UV1 = [[0, 0], [1, 0], [1, 1], [0, 1]], GOLD = lin('#8f7a45');
+const posts = b => { const o = [], n = b.pts.length, st = Math.max(2, Math.ceil(n / 12) * 2); for (let i = 0; i < n; i += st) { const x = b.pts[i] * .96 + b.cx * .04, z = b.pts[i + 1] * .96 + b.cz * .04, r = b.R.find(r => inPoly(new Float32Array(r.q.flatMap(p => [p[0], p[2]])), x, z)), t = (r ? r.y(x, z) : b.y0 + b.eave) - .05, y = Math.min(hBase(x, z), b.y0) - .3; if (t > y + 1) o.push([[[x - .08, y, z - .08], [x + .08, y, z - .08], [x + .08, t, z - .08], [x - .08, t, z - .08]], [0, 0, .16]]); } return o; };
 export function emit(b, o) {
   if (b.kind) return emitLinear(b, o); place(b);
-  const F = frame(b), S = T[b.t], y0 = b.y0, y1 = y0 + b.eave;
-  const wall = (e, t0, t1, a, c, u0, u1, v1, l, col) => { const p = lerp(e.a, e.c, t0), q = lerp(e.a, e.c, t1); o.poly([F.w(...p, a), F.w(...q, a), F.w(...q, c), F.w(...p, c)], e.n, [[u0, 0], [u1, 0], [u1, v1], [u0, v1]], l, col); };
-  for (const e of edges(b, F)) {
-    wall(e, 0, 1, b.ymin, y0, 0, e.len / 3, (y0 - b.ymin) / 3, L.CONCRETE, GREY);
-    const g = y0 + b.fh, k = e.k; if (e.door >= 0 && !e.plain) { const d = e.door, l = layerOf(b, e, 0, -1); if (d) wall(e, 0, d / k, y0, g, 0, d, 1, l, b.col); wall(e, d / k, (d + 1) / k, y0, g, 0, 1, 1, L.DOOR, b.col); if (d < k - 1) wall(e, (d + 1) / k, 1, y0, g, d + 1, k, 1, l, b.col); } else wall(e, 0, 1, y0, g, 0, k, 1, layerOf(b, e, 0, -1), b.col);
-    if (b.fl > 1) wall(e, 0, 1, g, y1, 0, k, b.fl - 1, layerOf(b, e, 1), b.col);
-    for (const [p, q, h, i, s, t] of gable(b, F, e, [0, 1])) { const P = [F.w(...p, y1), F.w(...q, y1), F.w(...q, y1 + i), F.w(...p, y1 + h)], U = [[s * k, 0], [t * k, 0], [t * k, i / b.fh], [s * k, h / b.fh]]; o.poly(P, e.n, U, S[4], b.col); }
-  }
-  for (const R of F.reg) {
-    let P = F.over; for (const h of R) P = clip(P, ...h); if (P.length < 3 || area(P) < .1) continue;
-    const pts = P.map(([u, v]) => F.w(u, v, y1 + F.H(u, v) + (b.rs ? .06 : .02))), c2 = P.map(q => new THREE.Vector2(q[0], q[1])); let tr = THREE.ShapeUtils.triangulateShape(c2, []); if (!tr.length) continue;
-    let n = [0, 1, 0]; if (b.rs) { const [i, j, k] = tr.reduce((m, t) => { const A = area(t.map(q => P[q])); return A > m[0] ? [A, t] : m; }, [0, tr[0]])[1]; n = norm(cross(sub(pts[j], pts[i]), sub(pts[k], pts[i]))); if (n[1] < 0) n = n.map(q => -q); }
-    o.poly(pts, n, roofUV(b, F, P), b.rs ? L.TILES : L.GRAVEL, b.rs ? b.rcol : WHITE, tr);
-  }
+  if (b.t !== 9) for (const w of b.W) for (const r of regions(b, w)) { const t = r.P.length > 3 ? tri(r.P) : [[0, 1, 2]]; if (t) o.poly(r.P.map(p => w.p(p[0], p[1])), w.n, r.P.map(r.uv), r.l, r.base ? GREY : b.col, t); }
+  for (const r of b.R) { const t = tri(r.o.map(p => [p[0], p[2]])); if (t) o.poly(r.o.map(p => [p[0], p[1] + .03, p[2]]), r.n, r.o.map(r.uv), r.l, r.col, t); }
+  if (b.t === 9) for (const [A, E] of posts(b)) prism(o, A, E, UV1, L.METAL, L.METAL, L.METAL, WHITE); for (const [A, E] of cross3(b)) prism(o, A, E, UV1, L.METAL, L.METAL, L.METAL, GOLD);
 }
+function frame(b) { const P = [], n = b.pts.length; for (let i = 0; i < n; i += 2) { const x = b.pts[i] - b.cx, z = b.pts[i + 1] - b.cz; P.push([x * b.ux + z * b.uz, -x * b.uz + z * b.ux]); } const { hu, hv } = b; return { P, w: (u, v, y) => [b.cx + u * b.ux - v * b.uz, y, b.cz + u * b.uz + v * b.ux], scale: (P, s) => P.map(([u, v]) => [u * Math.max(.5, hu + s) / hu, v * Math.max(.5, hv + s) / hv]) }; }
 // ---------- Bauteile ----------
 export function prism(o, A, E, uv, lA, lB, lS, col, off = [0, 0, 0]) {
   const a = A.map(p => sub(p, off)), c = a.map(p => [p[0] + E[0], p[1] + E[1], p[2] + E[2]]); let n = norm(cross(sub(a[1], a[0]), sub(a[2], a[0]))); if (dot(n, E) > 0) n = n.map(q => -q);
@@ -110,19 +119,18 @@ function mk(b, A, E, uv, lA, lB, lS, col, f, kind, hp, dens, ground) {
 }
 export function makePieces(b) {
   b.pieces = []; if (b.kind) return piecesLinear(b); place(b);
-  const F = frame(b), S = T[b.t], E = edges(b, F), y0 = b.y0, y1 = y0 + b.eave, hp = S[5], de = S[6], th = b.t === 5 ? .55 : b.t === 4 ? .18 : .3;
-  const inner = b.t === 4 ? L.METAL : b.t === 5 ? L.STONE : b.t === 7 ? L.WOOD : L.INNER, tot = E.reduce((s, e) => s + e.k, 0) * b.fl, m = Math.max(1, Math.ceil(tot / 130));
-  for (const e of E) {
-    const ts = [0]; for (let i = m; i < e.k; i += m) ts.push(i / e.k); if (e.door > 0) for (const d of [e.door, e.door + 1]) if (d < e.k && !ts.includes(d / e.k)) ts.push(d / e.k); ts.push(1); ts.sort((a, c) => a - c); const X = [-e.n[0] * th, 0, -e.n[2] * th];
-    for (let f = 0; f < b.fl; f++) for (let i = 0; i < ts.length - 1; i++) { if (ts[i + 1] - ts[i] < 1e-4) continue; const p = lerp(e.a, e.c, ts[i]), q = lerp(e.a, e.c, ts[i + 1]), a = y0 + f * b.fh, c = a + b.fh, d = f === 0 && e.door >= 0 && !e.plain && Math.abs(ts[i] * e.k - e.door) < .01 && ts[i + 1] * e.k - e.door < 1.01, u0 = d ? 0 : ts[i] * e.k, u1 = d ? 1 : ts[i + 1] * e.k; mk(b, [F.w(...p, a), F.w(...q, a), F.w(...q, c), F.w(...p, c)], X, [[u0, 0], [u1, 0], [u1, 1], [u0, 1]], d ? L.DOOR : layerOf(b, e, f, -1), inner, L.CONCRETE, b.col, f, 'w', hp, de, f === 0); }
-    for (const [p, q, h, i, s, t] of gable(b, F, e, ts)) { let A = [F.w(...p, y1), F.w(...q, y1), F.w(...q, y1 + i), F.w(...p, y1 + h)], U = [[s * e.k, 0], [t * e.k, 0], [t * e.k, i / b.fh], [s * e.k, h / b.fh]]; if (i < .05) { A.splice(2, 1); U.splice(2, 1); } else if (h < .05) { A.pop(); U.pop(); } mk(b, A, X, U, S[4], inner, L.CONCRETE, b.col, b.fl, 'g', hp * .8, de, false); }
-  }
-  const ar = area(F.P), box = 4 * b.hu * b.hv, inn = F.scale(F.P, -th * .9), cells = (P, sz, cb) => { const nu = Math.max(1, Math.round(2 * b.hu / sz)), nv = Math.max(1, Math.round(2 * b.hv / sz)), du = (2 * b.hu + 1.2) / nu, dv = (2 * b.hv + 1.2) / nv; for (let i = 0; i < nu; i++) { let C = clip(clip(P, 1, 0, b.hu + .6 - i * du), -1, 0, -(b.hu + .6) + (i + 1) * du); if (C.length < 3) continue; for (let j = 0; j < nv; j++) { const D = clip(clip(C, 0, 1, b.hv + .6 - j * dv), 0, -1, -(b.hv + .6) + (j + 1) * dv); if (D.length > 2 && area(D) > .25) cb(D); } } };
-  const sz = Math.max(3, Math.sqrt(ar * b.fl / 80));
-  if (b.fl > 1 || b.rs !== 4) for (let f = 1; f <= b.fl; f++) { const flat = f === b.fl && !b.rs, y = y0 + f * b.fh + (flat ? .02 : 0); if (f === b.fl && b.t === 6 && b.rs) continue; cells(inn, sz, D => mk(b, D.map(q => F.w(...q, y)), [0, -.24, 0], D.map(q => [q[0] / 4, q[1] / 4]), flat ? L.GRAVEL : b.t === 5 ? L.STONE : L.FLOOR, b.t === 4 ? L.METAL : L.INNER, L.CONCRETE, WHITE, f, 's', hp * 1.3, de, false)); }
-  if (b.rs) { const rz = Math.max(3, Math.sqrt(ar / 26)); for (const R of F.reg) { let P = F.over; for (const h of R) P = clip(P, ...h); if (P.length > 2) cells(P, rz, D => mk(b, D.map(([u, v]) => F.w(u, v, y1 + F.H(u, v) + .06)), [0, -.2, 0], roofUV(b, F, D), L.TILES, L.WOOD, L.WOOD, b.rcol, b.fl + 1, 'r', hp * .55, 600, false)); } }
-  if ((b.t < 3 || b.t === 8) && ar / box > .8 && b.hv > 2.6) { // Innenwände
-    const k = Math.max(1, Math.round(b.hu * 2 / 3.6)), a = b.hu - .35, wd = b.hv - .35; for (let f = 0; f < b.fl; f++) { const y = y0 + f * b.fh, c = y + b.fh - .25; for (let i = 0; i < k; i++) { const u = -a + 2 * a * i / k, v = -a + 2 * a * (i + 1) / k; mk(b, [F.w(u, 0, y), F.w(v, 0, y), F.w(v, 0, c), F.w(u, 0, c)], [b.uz * .14, 0, -b.ux * .14], [[0, 0], [1, 0], [1, 1], [0, 1]], L.INNER, L.INNER, L.CONCRETE, WHITE, f, 'i', hp * .5, 700, f === 0); } if (b.hu > 5) for (const s of [-1, 1]) { const x = s * b.hu * .2; mk(b, [F.w(x, s * .2, y), F.w(x, s * wd, y), F.w(x, s * wd, c), F.w(x, s * .2, c)], [b.ux * .14, 0, b.uz * .14], [[0, 0], [1, 0], [1, 1], [0, 1]], L.INNER, L.INNER, L.CONCRETE, WHITE, f, 'i', hp * .5, 700, f === 0); } }
+  const F = frame(b), S = T[b.t], y0 = b.y0, fh = b.fh, hp = S[5], de = S[6], th = b.t === 5 ? .5 : b.t === 4 ? .18 : .28, ar = area(F.P);
+  const inner = b.t === 4 || b.t === 10 ? L.METAL : b.t === 5 ? L.STONE : b.t === 7 ? L.WOOD : L.INNER;
+  if (b.t === 9) for (const [A, E] of posts(b)) mk(b, A, E, UV1, L.METAL, L.METAL, L.METAL, WHITE, 0, 'w', 40, 2500, true);
+  else { let tot = 0; for (const w of b.W) for (const r of regions(b, w)) if (!r.base) tot += area(r.P) / (S[1] * fh); const m = Math.max(1, Math.ceil(tot / 130));
+    for (const w of b.W) { const X = [-w.n[0] * th, 0, -w.n[2] * th], st = w.len / w.k * m; for (const r of regions(b, w)) { if (r.base) continue; const s0 = Math.min(...r.P.map(p => p[0])), s1 = Math.max(...r.P.map(p => p[0])), a = Math.min(...r.P.map(p => p[1])), c = Math.max(...r.P.map(p => p[1])), nf = Math.max(1, Math.round((c - a) / (fh * (m > 3 ? 2 : 1)))), ns = Math.max(1, Math.round((s1 - s0) / st)); for (let i = 0; i < ns; i++) { const C = span(r.P, s0 + (s1 - s0) * i / ns - (i ? 0 : 1), s0 + (s1 - s0) * (i + 1) / ns + (i < ns - 1 ? 0 : 1)); for (let j = 0; j < nf; j++) { const Q = nf === 1 ? C : band(C, a + (c - a) * j / nf - (j ? 0 : 1), a + (c - a) * (j + 1) / nf + (j < nf - 1 ? 0 : 1)); if (!big(Q)) continue; const lo = Math.min(...Q.map(p => p[1])), hi = Math.max(...Q.map(p => p[1])), f = Math.max(0, Math.min(b.fl, Math.floor(((lo + hi) / 2 - y0) / fh))), gr = lo < y0 + .15; mk(b, Q.map(p => w.p(p[0], p[1])), X, Q.map(r.uv), r.l, inner, L.CONCRETE, b.col, f, w.lo > y0 + .6 || f >= b.fl ? 'g' : 'w', hp, de, gr); } } } } }
+  const inn = F.scale(F.P, -th * .9), cells = (P, sz, cb, pad = .6) => { let u0 = 1e9, u1 = -1e9, v0 = 1e9, v1 = -1e9; for (const [u, v] of P) { u0 = Math.min(u0, u); u1 = Math.max(u1, u); v0 = Math.min(v0, v); v1 = Math.max(v1, v); } const nu = Math.max(1, Math.round((u1 - u0) / sz)), nv = Math.max(1, Math.round((v1 - v0) / sz)), du = (u1 - u0) / nu, dv = (v1 - v0) / nv; for (let i = 0; i < nu; i++) { const C = nu === 1 ? P : clip(clip(P, 1, 0, -(u0 + i * du)), -1, 0, u0 + (i + 1) * du); if (C.length < 3) continue; for (let j = 0; j < nv; j++) { const D = nv === 1 ? C : clip(clip(C, 0, 1, -(v0 + j * dv)), 0, -1, v0 + (j + 1) * dv); if (D.length > 2 && area(D) > .15) cb(D); } } };
+  const loc = p => [(p[0] - b.cx) * b.ux + (p[2] - b.cz) * b.uz, -(p[0] - b.cx) * b.uz + (p[2] - b.cz) * b.ux], roofY = (x, z) => { let m = -1; for (const r of b.R) if (inPoly(r.xz ||= new Float32Array(r.q.flatMap(p => [p[0], p[2]])), x, z)) m = Math.max(m, r.y(x, z)); return m; };
+  if (b.t !== 9 && b.t !== 10 && !(b.t === 5 && !b.tower)) { const sz = Math.max(3, Math.sqrt(ar * b.fl / 75)); for (let f = 1; f <= b.fl; f++) { const y = y0 + f * fh; cells(inn, sz, D => { const c = D.reduce((s, q) => [s[0] + q[0] / D.length, s[1] + q[1] / D.length], [0, 0]), w = F.w(c[0], c[1], 0); if (roofY(w[0], w[2]) < y + .7) return; mk(b, D.map(q => F.w(...q, y)), [0, -.22, 0], D.map(q => [q[0] / 4, q[1] / 4]), b.t === 5 ? L.STONE : L.FLOOR, L.INNER, L.CONCRETE, WHITE, f, 's', hp * 1.3, de, false); }); } }
+  const rz = Math.max(b.t === 5 ? 4 : 3, Math.sqrt(ar / 26)); for (const r of b.R) { const E = r.flat ? [0, -.24, 0] : r.n.map(q => -q * .16); if (r.n[1] < .45) { const y = r.o.map(p => p[1]), a = Math.min(...y), c = Math.max(...y), n = Math.max(1, Math.round((c - a) / 4)); let ax = Math.abs(r.n[0]) > Math.abs(r.n[2]) ? 2 : 0; const P = r.o.map(p => [p[ax], p[1]]), back = q => { const o = [0, q[1], 0]; o[ax] = q[0]; const ot = 2 - ax; o[ot] = r.c[ot] - (r.n[ax] * (q[0] - r.c[ax]) + r.n[1] * (q[1] - r.c[1])) / r.n[ot]; return o; }; for (let j = 0; j < n; j++) { const Q = n === 1 ? P : band(P, a + (c - a) * j / n, a + (c - a) * (j + 1) / n); if (big(Q)) { const A = Q.map(back); mk(b, A, E, A.map(r.uv), r.l, L.WOOD, L.WOOD, r.col, b.fl + 1 + j, 'r', hp * .55, 600, false); } } } else cells(r.o.map(loc), rz, D => { const A = D.map(([u, v]) => { const p = F.w(u, v, 0); p[1] = r.y(p[0], p[2]) + .03; return p; }); mk(b, A, E, A.map(r.uv), r.l, b.t === 4 ? L.METAL : L.WOOD, L.WOOD, r.col, b.fl + 1, 'r', hp * .55, r.flat ? de : 600, false); }); }
+  for (const [A, E] of cross3(b)) mk(b, A, E, UV1, L.METAL, L.METAL, L.METAL, GOLD, b.fl + 9, 'r', 40, 3000, false);
+  if ((b.t < 3 || b.t === 8) && ar / (4 * b.hu * b.hv) > .8 && b.hv > 2.6) { // Innenwände
+    const k = Math.max(1, Math.round(b.hu * 2 / 3.6)), a = b.hu - .35, wd = b.hv - .35; for (let f = 0; f < b.fl; f++) { const y = y0 + f * fh, c = y + fh - .24; for (let i = 0; i < k; i++) { const u = -a + 2 * a * i / k, v = -a + 2 * a * (i + 1) / k; mk(b, [F.w(u, 0, y), F.w(v, 0, y), F.w(v, 0, c), F.w(u, 0, c)], [b.uz * .14, 0, -b.ux * .14], UV1, L.INNER, L.INNER, L.CONCRETE, WHITE, f, 'i', hp * .5, 700, f === 0); } if (b.hu > 5) for (const s of [-1, 1]) { const x = s * b.hu * .2; mk(b, [F.w(x, s * .2, y), F.w(x, s * wd, y), F.w(x, s * wd, c), F.w(x, s * .2, c)], [b.ux * .14, 0, b.uz * .14], UV1, L.INNER, L.INNER, L.CONCRETE, WHITE, f, 'i', hp * .5, 700, f === 0); } }
   }
 }
 // ---------- Mauern, Hecken, Brücken ----------
@@ -161,7 +169,7 @@ export class City {
     for (let i = 0; i < N; i++) { const gi = bm.addGeometry(g, this.VC), ii = bm.addInstance(gi); bm.setVisibleAt(ii, false); this.slots.push({ gi, ii }); }
     this.M = new THREE.Matrix4(); this.one = new THREE.Vector3(1, 1, 1);
   }
-  init(raw) { raw.forEach((e, i) => this.add(initBuilding(e, i))); }
+  init(raw) { setBlocked((b, x, z) => { for (const o of this.query(x, z, x, z)) if (o !== b && o.pts && inPoly(o.pts, x, z)) return true; return false; }); raw.forEach((e, i) => this.add(initBuilding(e, i))); }
   initLinear() { initLinear().forEach(o => this.add(o)); }
   add(b) {
     this.all.push(b); const r = b.r + 1, c = [], a = v => Math.floor(v / CELL); for (let j = a(b.z - r); j <= a(b.z + r); j++) for (let i = a(b.x - r); i <= a(b.x + r); i++) { const k = i * 1e4 + j; (this.grid.get(k) || this.grid.set(k, []).get(k)).push(b); }
@@ -186,8 +194,9 @@ export class City {
     if (b.state) return; b.state = 1; this.active.add(b); if (b.cdr) { this.ph.remove(b.cdr); b.cdr = null; this.coll.delete(b); }
     const m = b.ch.mesh; if (m && b.v1 > b.v0) { const P = m.geometry.attributes.position; P.array.fill(0, b.v0 * 3, b.v1 * 3); for (let i = b.v0; i < b.v1; i++) { P.array[i * 3] = b.x; P.array[i * 3 + 1] = b.y0 ?? hBase(b.x, b.z); P.array[i * 3 + 2] = b.z; } P.addUpdateRange(b.v0 * 3, (b.v1 - b.v0) * 3); P.needsUpdate = true; }
     makePieces(b); const p = b.pieces, e = .16; b.total = p.length;
-    if (!b.kind) { const o = new Out(), F = frame(b); for (const g of edges(b, F)) o.poly([F.w(...g.a, b.ymin), F.w(...g.c, b.ymin), F.w(...g.c, b.y0), F.w(...g.a, b.y0)], g.n, [[0, 0], [g.len / 3, 0], [g.len / 3, 1], [0, 1]], L.CONCRETE, GREY); const c2 = F.P.map(q => new THREE.Vector2(q[0], q[1])); o.poly(F.P.map(q => F.w(...q, b.y0)), [0, 1, 0], F.P.map(q => [q[0] / 4, q[1] / 4]), L.FLOOR, WHITE, THREE.ShapeUtils.triangulateShape(c2, [])); b.found = o; b.fcol = this.ph.trimesh(o.p, o.i, { k: 'f', b }); }
+    if (!b.kind && b.t !== 9) { const o = new Out(), F = frame(b); for (const w of b.W) for (const r of regions(b, w)) if (r.base) { const t = tri(r.P); if (t) o.poly(r.P.map(p => w.p(p[0], p[1])), w.n, r.P.map(r.uv), r.l, GREY, t); } const t = tri(F.P); if (t) o.poly(F.P.map(q => F.w(...q, b.y0)), [0, 1, 0], F.P.map(q => [q[0] / 4, q[1] / 4]), L.FLOOR, WHITE, t); if (o.i.length) { b.found = o; b.fcol = this.ph.trimesh(o.p, o.i, { k: 'f', b }); } }
     for (let i = 0; i < p.length; i++) { const a = p[i]; for (let j = i + 1; j < p.length; j++) { const c = p[j]; if (a.lo[0] - e < c.hi[0] && a.hi[0] + e > c.lo[0] && a.lo[1] - e < c.hi[1] && a.hi[1] + e > c.lo[1] && a.lo[2] - e < c.hi[2] && a.hi[2] + e > c.lo[2]) { a.nb.push(c); c.nb.push(a); } } }
+    if (!p.some(a => a.ground)) { const m = Math.min(...p.map(a => a.lo[1])); for (const a of p) if (a.lo[1] < m + .4) a.ground = true; }
     this.costs(b); for (const a of p) { a.base = a.cost; a.pts = new Float32Array([...a.A, ...a.A.map(q => [q[0] + a.E[0], q[1] + a.E[1], q[2] + a.E[2]])].flatMap(q => sub(q, a.c))); a.col3 = this.ph.hull(a.pts, a.c, { k: 'p', p: a }); }
     b.dirty = true;
   }
@@ -200,7 +209,7 @@ export class City {
     if (!b.kind && !fall.length) for (let f = 0; f < b.fl; f++) { // Geschoss zu schwach oder Schwerpunkt nicht mehr gestützt
       let n = 0, al = 0, mx = 0, mz = 0, M = 0; const S = []; for (const p of b.pieces) { if (p.kind === 'w' && p.f === f) { n++; if (p.alive) { al++; S.push(p); } } if (p.alive && p.f > f) { M += p.mass; mx += p.mass * p.c[0]; mz += p.mass * p.c[2]; } } if (!M || !n) continue; mx /= M; mz /= M;
       let bad = al / n < .42; if (!bad) for (let k = 0; k < 8 && !bad; k++) { const c = Math.cos(k * .785), s = Math.sin(k * .785); let m = -1e9; for (const p of S) m = Math.max(m, (p.c[0] - mx) * c + (p.c[2] - mz) * s); if (m < b.hv * .12) bad = true; }
-      if (bad) { for (const p of b.pieces) if (p.alive && (p.f > f || p.f === f && p.kind !== 'w' || p.f === f && Math.random() < .6)) fall.push(p); this.fx.collapse(b, y => b.y0 + f * b.fh); break; }
+      if (bad) { for (const p of b.pieces) if (p.alive && (p.f > f || p.f === f && p.kind !== 'w' || p.f === f && Math.random() < .6)) fall.push(p); this.fx.collapse(b); break; }
     }
     if (fall.length) { for (const p of fall) this.detach(p, null); b.dirty = true; b.again = true; }
   }

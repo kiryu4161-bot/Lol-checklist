@@ -1,5 +1,8 @@
 // Gelände, Karte, Bodentexturen, Bäume – alles aus echten Geodaten (data/)
 import * as THREE from 'three';
+import { noiseTex } from './textures.js';
+export function groundMat(map) { // Boden mit feinem Oberflächendetail
+  const m = new THREE.MeshStandardMaterial({ map, roughness: .96 }); m.onBeforeCompile = s => { s.uniforms.nz = { value: noiseTex() }; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 vG;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvG=mod(position.xz,1024.);'); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec2 vG; uniform sampler2D nz; float dF;').replace('#include <map_fragment>', '#include <map_fragment>\nfloat zz=length(vViewPosition); dF=1.-smoothstep(12.,90.,zz); vec4 n0=texture2D(nz,vG*2.3), n1=texture2D(nz,vG*.75), n2=texture2D(nz,vG*.09375), n3=texture2D(nz,vG*.0078125); float gr=smoothstep(.0,.06,diffuseColor.g-max(diffuseColor.r,diffuseColor.b)); diffuseColor.rgb*=mix(1.,mix(mix(.7,1.3,n0.r)*mix(.84,1.16,n1.r),mix(.5,1.45,n1.g)*mix(.7,1.3,n0.g),gr),dF)*mix(.86,1.13,n2.g)*mix(.88,1.1,n3.b);').replace('#include <normal_fragment_maps>', 'normal=normalize(normal+(viewMatrix*vec4(n0.r-.5+n1.r*.5-.25,0.,n0.b-.5+n1.b*.5-.25,0.)).xyz*dF*.45);'); }; return m; }
 export const TS = 256, GN = 64, GS = 4;           // Kachelgröße, Gitter, Gitterweite (m)
 export const W = { areas: [], water: [], roads: [] };
 const V = GN + 1;
@@ -31,17 +34,18 @@ async function pixels(url) {
   return { w: im.width, h: im.height, d: g.getImageData(0, 0, im.width, im.height).data };
 }
 
-export async function loadWorld(progress) {
-  let done = 0; const step = p => p.then(r => { progress(++done / 4); return r; });
-  const [m, blds, dem, land] = await Promise.all([
+export async function loadWorld(progress, low) {
+  let done = 0; const img = async u => { const i = new Image(); i.src = u; await i.decode(); return i; }; const step = p => p.then(r => { progress(++done / 7); return r; });
+  const [m, blds, dem, land, tr3] = await Promise.all([
     step(fetch('data/map.json').then(r => r.json())), step(fetch('data/buildings.json').then(r => r.json())),
-    step(pixels('data/dem.png')), step(pixels('data/land.png'))]);
-  Object.assign(W, { x0: m.x0, x1: m.x1, z0: m.z0, z1: m.z1, step: m.step, names: m.names, places: m.places, cell: m.cell });
+    step(pixels('data/dem.png')), step(pixels('data/land.png')), step(pixels('data/trees.png')), step(img('data/far_s.webp')).then(i => W.farS = i), low ? 0 : step(img('data/far.webp')).then(i => W.farL = i)]);
+  Object.assign(W, { x0: m.x0, x1: m.x1, z0: m.z0, z1: m.z1, step: 4, names: m.names, places: m.places, cell: m.cell });
   W.nx = (W.x1 - W.x0) / TS; W.nz = (W.z1 - W.z0) / TS;
   W.dw = dem.w; W.dh = dem.h; W.dem = new Float32Array(dem.w * dem.h);
-  for (let i = 0; i < W.dem.length; i++) W.dem[i] = (dem.d[i * 4] * 256 + dem.d[i * 4 + 1]) / 100 + m.hmin;
+  for (let i = 0; i < W.dem.length; i++) W.dem[i] = (dem.d[i * 4] * 256 + dem.d[i * 4 + 1]) / 50 + 370;
   W.lw = land.w; W.lh = land.h; W.land = new Uint8Array(land.w * land.h);
   for (let i = 0; i < W.land.length; i++) W.land[i] = land.d[i * 4];
+  W.tree = tr3.d;
   const T = W.nx * W.nz, buckets = () => Array.from({ length: T }, () => []);
   W.tAreas = buckets(); W.tWater = buckets(); W.tStreams = buckets(); W.tRoads = buckets(); W.tTrees = buckets();
   const put = (bk, bb, pad, o) => {
@@ -103,7 +107,7 @@ export function groundRay(o, d, max) {             // Strahl gegen Höhenfeld
 }
 
 // ---------- Boden malen ----------
-const COL = { 0: '#7c9150', 1: '#b3a066', 2: '#83994f', 3: '#769a4a', 4: '#7d9449', 5: '#4c5a34', 6: '#6d8046', 7: '#87955f', 8: '#a19c8e', 9: '#7f9560', 10: '#5f9a48', 11: '#c2ad7e', 12: '#a89a7d', 13: '#77777a', 14: '#8b7f72', 15: '#a6957a', 16: '#b3a797', 17: '#3f6b78', 18: '#707074' };
+const COL = { 0: '#6d7a4a', 1: '#a09268', 2: '#6f8048', 3: '#677c42', 4: '#6a7a42', 5: '#40482b', 6: '#5f6c3c', 7: '#737e50', 8: '#8d8a80', 9: '#6d7d50', 10: '#56803f', 11: '#a8997a', 12: '#958a74', 13: '#67686a', 14: '#7c7369', 15: '#94866f', 16: '#9c9386', 17: '#3a4a40', 18: '#606064' };
 let noise;
 function noisePat() {
   if (noise) return noise; noise = document.createElement('canvas'); noise.width = noise.height = 256;
@@ -114,15 +118,23 @@ function noisePat() {
   return noise;
 }
 const path = (g, p, close) => { g.moveTo(p[0], p[1]); for (let i = 2; i < p.length; i += 2) g.lineTo(p[i], p[i + 1]); if (close) g.closePath(); };
+const packs = new Map(), chunks = new Map(); let onChunk = () => { };
+async function loadChunk(a, b) { // 512-m-Feld aus dem 2-km-Paket
+  const k = a + '_' + b, pk = (a >> 2) + '_' + (b >> 2); chunks.set(k, { t: performance.now() });
+  try { if (!packs.has(pk)) packs.set(pk, fetch(`data/ground/g_${pk}.bin`).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })); const buf = await packs.get(pk), h = new Uint32Array(buf, 0, 16), n = (b & 3) * 4 + (a & 3); let o = 64; for (let i = 0; i < n; i++) o += h[i]; if (!h[n]) return; const im = await createImageBitmap(new Blob([new Uint8Array(buf, o, h[n])], { type: 'image/webp' })); chunks.set(k, { im, t: performance.now() }); onChunk(a, b); } catch (e) { packs.delete(pk); setTimeout(() => chunks.delete(k), 4000); }
+}
+function photo(g, t, px) { const i = t % W.nx, j = t / W.nx | 0, a = i >> 1, b = j >> 1, k = a + '_' + b, c = chunks.get(k); if (!c) { loadChunk(a, b); return false; } if (!c.im) return false; c.t = performance.now(); const s = c.im.width / 2; g.setTransform(1, 0, 0, 1, 0, 0); g.imageSmoothingQuality = 'high'; g.drawImage(c.im, (i & 1) * s, (j & 1) * s, s, s, 0, 0, px, px); return true; }
+function trimChunks(max) { const L = [...chunks].filter(([, c]) => c.im).sort((a, b) => a[1].t - b[1].t); while (L.length > max) { const [k, c] = L.shift(); c.im.close(); chunks.delete(k); } if (packs.size > 5) packs.delete(packs.keys().next().value); }
 let bldQuery = () => []; export const setBldQuery = f => bldQuery = f;
 
 export function paint(g, t, px, far) {
+  if (!far && photo(g, t, px)) { const s = px / TS; g.setTransform(s, 0, 0, s, -(W.x0 + t % W.nx * TS) * s, -(W.z0 + (t / W.nx | 0) * TS) * s); (decals.get(t) || []).forEach(d => scorch(g, d)); return true; }
   const i = t % W.nx, j = (t / W.nx) | 0, X = W.x0 + i * TS, Z = W.z0 + j * TS, s = px / TS;
   g.setTransform(s, 0, 0, s, -X * s, -Z * s);
   g.fillStyle = COL[2]; g.fillRect(X, Z, TS, TS);
   for (const a of W.tAreas[t]) {
     g.beginPath(); a.r.forEach(r => path(g, r, 1)); g.fillStyle = COL[a.c];
-    if (a.c === 1) { const v = rnd(a.k, 3); g.fillStyle = v < .35 ? '#b9a566' : v < .6 ? '#8e7a55' : v < .8 ? '#93a35a' : '#c4b06b'; }
+    if (a.c === 1) { const v = rnd(a.k, 3); g.fillStyle = v < .35 ? '#a59668' : v < .6 ? '#7d6c50' : v < .8 ? '#7f8c50' : '#ab9d6e'; }
     g.fill('evenodd');
     if (!far && (a.c === 1 || a.c === 4)) {        // Ackerfurchen
       g.save(); g.clip('evenodd'); g.strokeStyle = 'rgba(60,45,15,.16)'; g.lineWidth = .7; const an = rnd(a.k, 9) * Math.PI, c = Math.cos(an), n = Math.sin(an), mx = X + 128, mz = Z + 128;
@@ -143,9 +155,9 @@ export function paint(g, t, px, far) {
   line(r => r.k === 9 || r.k === 11, r => r.w, '#b0a898');
   if (!far) { g.lineCap = 'butt'; line(r => r.k === 11, r => r.w, '#8c857a', [.3, .3]); g.lineCap = 'round'; }
   if (!far) line(r => r.k >= 3 && r.k <= 6, r => r.w + 3.4, '#8d8a84');
-  if (!far) line(r => r.k >= 3 && r.k <= 6, r => r.w + 3, '#b4b0a8');
+  if (!far) line(r => r.k >= 3 && r.k <= 6, r => r.w + 3, '#999690');
   line(r => r.k === 7, r => r.w, '#7b7a7a');
-  line(r => r.k === 6, r => r.w, '#a08f80'); line(r => r.k <= 5, r => r.w + (r.k < 3 ? .8 : 0), '#5d5e62');
+  line(r => r.k === 6, r => r.w, '#8d8278'); line(r => r.k <= 5, r => r.w + (r.k < 3 ? .8 : 0), '#5d5e62');
   if (!far) {
     line(r => r.k <= 2, r => r.w - .1, '#e8e8e2'); line(r => r.k <= 2, r => r.w - .45, '#5d5e62');
     g.lineCap = 'butt'; line(r => r.k <= 3, () => .16, '#eeeee8', [4, 5]); line(r => r.k === 5, () => .06, 'rgba(30,30,34,.5)');
@@ -169,25 +181,13 @@ const gridIdx = (() => {
 export class Ground {
   constructor(scene, Q, physics) {
     this.scene = scene; this.Q = Q; this.ph = physics; this.near = new Set(); this.dirtyTex = new Set();
-    this.waterMat = new THREE.MeshPhongMaterial({ color: 0x2f5f6b, transparent: true, opacity: .8, shininess: 120, specular: 0xbfd6dd });
-    // Fernsicht: eine Karte für alles
-    const s = Q.low ? 6 : 4, c = this.map = document.createElement('canvas'); c.width = (W.x1 - W.x0) / s; c.height = (W.z1 - W.z0) / s; this.mapScale = s;
-    this.mapQueue = [...Array(W.nx * W.nz).keys()]; this.mctx = c.getContext('2d');
-    this.farTex = new THREE.CanvasTexture(c); this.farTex.colorSpace = THREE.SRGBColorSpace; this.farTex.flipY = false; this.farTex.anisotropy = 4;
-    this.farMat = new THREE.MeshLambertMaterial({ map: this.farTex }); this.far = [];
-  }
-  paintMap(ms) {                                   // in Häppchen beim Laden
-    const t0 = performance.now(), px = TS / this.mapScale;
-    this.tmp ||= Object.assign(document.createElement('canvas'), { width: Math.ceil(px), height: Math.ceil(px) }); const g = this.tmp.getContext('2d');
-    while (this.mapQueue.length && performance.now() - t0 < ms) {
-      const t = this.mapQueue.pop(); paint(g, t, px, true); g.fillStyle = '#9d5a45'; g.beginPath();
-      const X = W.x0 + t % W.nx * TS, Z = W.z0 + (t / W.nx | 0) * TS; for (const b of bldQuery(X, Z, X + TS, Z + TS)) if (b.pts && b.t < 9) path(g, b.pts, 1); g.fill();
-      this.mctx.drawImage(this.tmp, (t % W.nx) * px, (t / W.nx | 0) * px);
-    }
-    return this.mapQueue.length / (W.nx * W.nz);
+    this.waterMat = new THREE.MeshStandardMaterial({ color: 0x2c3a30, transparent: true, opacity: .88, roughness: .08, metalness: .1 });
+    const s = this.mapScale = 4, c = this.map = document.createElement('canvas'); c.width = (W.x1 - W.x0) / s; c.height = (W.z1 - W.z0) / s; c.getContext('2d').drawImage(W.farS, 0, 0, c.width, c.height);
+    const t = this.farTex = new THREE.Texture(Q.low ? c : W.farL); t.colorSpace = THREE.SRGBColorSpace; t.flipY = false; t.anisotropy = 4; t.needsUpdate = true;
+    this.farMat = groundMat(this.farTex); this.far = []; onChunk = (a, b) => { for (let j = 0; j < 2; j++) for (let i = 0; i < 2; i++) { const T = tiles.get((b * 2 + j) * W.nx + a * 2 + i); if (T?.tex) T.px = 1; } };
   }
   buildFar() {
-    this.farTex.needsUpdate = true; const F = 4, C = 8;
+    const F = 4, C = 8;
     for (let b = 0; b < W.nz; b += F) for (let a = 0; a < W.nx; a += F) {
       const nx = Math.min(F, W.nx - a), nz = Math.min(F, W.nz - b), vx = nx * C + 1, vz = nz * C + 1, p = [], n = [], u = [];
       for (let j = 0; j < vz; j++) for (let i = 0; i < vx; i++) {
@@ -221,11 +221,11 @@ export class Ground {
   }
   texture(T, px) {
     if (!T.cv || T.cv.width !== px) { T.tex?.dispose(); T.cv = document.createElement('canvas'); T.cv.width = T.cv.height = px; T.tex = new THREE.CanvasTexture(T.cv); T.tex.flipY = false; T.tex.colorSpace = THREE.SRGBColorSpace; T.tex.anisotropy = this.Q.low ? 2 : 8; }
-    paint(T.cv.getContext('2d'), T.t, px); T.tex.needsUpdate = true; T.px = px; if (T.mesh) { T.mesh.material.map = T.tex; }
+    paint(T.cv.getContext('2d'), T.t, px); T.tex.needsUpdate = true; T.maskDirty = true; T.px = px; if (T.mesh) { T.mesh.material.map = T.tex; }
   }
   show(t, px) {
     heights(t); const T = tiles.get(t); if (!T.geo) this.geom(T); this.texture(T, px);
-    if (!T.mesh) { T.mesh = new THREE.Mesh(T.geo, new THREE.MeshLambertMaterial({ map: T.tex })); T.mesh.receiveShadow = true; T.mesh.matrixAutoUpdate = false; this.scene.add(T.mesh); }
+    if (!T.mesh) { T.mesh = new THREE.Mesh(T.geo, groundMat(T.tex)); T.mesh.receiveShadow = true; T.mesh.matrixAutoUpdate = false; this.scene.add(T.mesh); }
     if (T.wet && !T.wmesh) {                       // Wasserspiegel knapp unter Uferhöhe
       const p = [], ix = []; for (let b = 0; b <= 32; b++) for (let a = 0; a <= 32; a++) { const x = T.X + a * 8, z = T.Z + b * 8; p.push(x, hBase(x, z) - .75, z); }
       const wet = (a, b) => { for (let d = -1; d < 4; d++) for (let c = -1; c < 4; c++) { const x = Math.min(GN, Math.max(0, a * 2 + c)), z = Math.min(GN, Math.max(0, b * 2 + d)); if (T.H[z * V + x] < hBase(T.X + x * GS, T.Z + z * GS) - 1) return true; } };
@@ -252,7 +252,7 @@ export class Ground {
     for (const t of [...this.near]) { const i = t % W.nx - ci, j = (t / W.nx | 0) - cj; if (Math.max(Math.abs(i), Math.abs(j)) > R + 1) this.hide(t); }
     for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) this.collide(tileAt(x + i * 128, z + j * 128));
     if (work && this.dirtyTex.size) { const t = this.dirtyTex.values().next().value; this.dirtyTex.delete(t); const T = tiles.get(t); if (T?.cv) { const g = T.cv.getContext('2d'); g.setTransform(T.px / TS, 0, 0, T.px / TS, -T.X * T.px / TS, -T.Z * T.px / TS); (T.newDec || []).forEach(d => scorch(g, d)); T.newDec = []; T.tex.needsUpdate = true; } }
-    const now = performance.now();
+    trimChunks(this.Q.low ? 7 : 14); const now = performance.now();
     for (const [t, T] of tiles) if (!this.near.has(t) && now - T.lru > 60000 && Math.hypot(T.X + 128 - x, T.Z + 128 - z) > 900) { if (T.col) this.ph.remove(T.col); tiles.delete(t); }
   }
   crater(x, z, r, depth) {

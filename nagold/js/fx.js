@@ -7,7 +7,7 @@ class Parts {
     g.setAttribute('position', new THREE.BufferAttribute(this.P, 3)); g.setAttribute('col', new THREE.BufferAttribute(this.C, 4)); g.setAttribute('size', new THREE.BufferAttribute(this.S, 1));
     this.m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: add ? THREE.AdditiveBlending : THREE.NormalBlending, uniforms: { h: { value: 800 } },
       vertexShader: 'attribute vec4 col; attribute float size; uniform float h; varying vec4 c; void main(){ c=col; vec4 p=modelViewMatrix*vec4(position,1.); gl_Position=projectionMatrix*p; gl_PointSize=min(size*h/max(.5,-p.z),420.); }',
-      fragmentShader: 'varying vec4 c; void main(){ vec2 q=gl_PointCoord*2.-1.; float r=dot(q,q); if(r>1.) discard; gl_FragColor=vec4(c.rgb,c.a*(1.-r)*(1.-r*.4)); }' });
+      fragmentShader: 'varying vec4 c; void main(){ vec2 q=gl_PointCoord*2.-1.; float r=dot(q,q); if(r>1.) discard; gl_FragColor=vec4(pow(c.rgb,vec3(2.2)),c.a*(1.-r)*(1.-r*.4)); }' });
     this.o = new THREE.Points(g, this.m); this.o.frustumCulled = false; this.o.renderOrder = add ? 6 : 5; scene.add(this.o);
   }
   add(x, y, z, vx, vy, vz, l, s0, s1, r, g, b, a, grav = 0, drag = 1.5) { const p = this.d[this.i = (this.i + 1) % this.N]; Object.assign(p, { x, y, z, vx, vy, vz, l, L: l, s0, s1, r, g, b, a, grav, drag }); }
