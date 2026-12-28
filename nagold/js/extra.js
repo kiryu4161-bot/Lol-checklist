@@ -55,7 +55,7 @@ export class Extra {
   lv(x = this.S.xp) { return Math.floor(Math.sqrt(x / 120)) + 1; }
   rank() { return RANK[Math.min(RANK.length - 1, (this.lv() - 1) / 3 | 0)]; }
   day() { const D = this.S.day; return D.q.map(k => { const q = DAY.find(d => d[0] === k), b = k === 'brez' || k === 'seen' ? (D.b['_' + k] ??= this.n(k)) : D.b[k] || 0; return { k, t: q[2], n: q[1], pay: q[3], v: Math.min(q[1], this.n(k) - b), ok: D.d.includes(k) }; }); }
-  owned(i) { return i < 10 || !!this.S.it[i]; }
+  owned(i) { if (i === 16) return !!this.P.F?.p; return i < 10 || !!this.S.it[i]; }
   check() {
     for (const a of ACH) if (!this.S.ach[a.id] && this.n(a.s) >= a.k) { this.S.ach[a.id] = 1; this.miss.pay(a.p); this.xp(100 + a.p / 20); this.banner(a.n, `Erfolg: + ${eur(a.p)}`, 'win'); return; }
     for (const d of this.day()) if (!d.ok && d.v >= d.n) { this.S.day.d.push(d.k); this.add('daily'); this.miss.pay(d.pay); this.xp(150); this.banner('Tagesaufgabe geschafft', `+ ${eur(d.pay)}`, 'win'); return; }
