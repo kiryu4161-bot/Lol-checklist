@@ -5,6 +5,8 @@ Statische Seite ohne Build-Schritt. Zum Testen `python3 -m http.server` im Repo 
 
 - `js/world.js` Gelände, Bodentexturen, Straßen · `js/build.js` Gebäude, Bauteile, Statik · `js/vehicles.js` Fahrzeuge und Rammen
 - `js/web.js` Schwingen, Wandlauf, Netz-Zug · `js/hero.js` Spielfigur und Aussehen der Verwandlungen
+- `js/figur.js` zeichnet Figuren mit Haut, Stoff, Haaren, Augen und Fell; die Körper formt `tools/figuren.mjs` als Distanzfelder (`MESHOPT=<Pfad zu meshoptimizer/index.js> VOX=.0054 node tools/figuren.mjs [Namen]`, schreibt `data/figuren.bin`)
+- `js/regie.js` Vorspann, Filmmusik nach Spannung, Zeitlupe beim letzten Gegner, Fotomodus
 - `js/powers.js` Verwandlungen (Mensch, Tuchmacher, Tüftler, Komet, Burgriese, Eilbote, Kalte Sophie, Ultimate Cat), Kräfte, Auswahlrad
 - `js/ducks.js` Enten · `js/weapons.js` Waffenmodelle
 - `js/traffic.js` Straßennetz, Navi, Verkehr, Passanten, Polizei (Daten: `tools/bake5.py`) · `js/missions.js` Aufträge, Geld, goldene Enten · `js/radio.js` Autoradio
